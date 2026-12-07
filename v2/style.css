@@ -2,6 +2,7 @@
 /* ===== Base ===== */
 * {
   box-sizing: border-box;
+  font-family: 'Sedan', serif;
 }
 
 html {
@@ -12,7 +13,9 @@ body {
   margin: 0;
   background: #05060a;
   color: #e8e6e1;
-  font: 19px/1.7 'EB Garamond', serif;
+  font-family: 'Sedan', serif;
+  font-size: 17px;
+  line-height: 1.7;
 }
 
 body::before {
@@ -50,9 +53,6 @@ h3 {
   font-size: 1.8rem;
 }
 
-a {
-  color: #ffb35c;
-}
 
 /* ===== Navigation ===== */
 nav {
