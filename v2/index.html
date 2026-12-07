@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,29 +10,116 @@
   <link rel="icon" href="logos/favicon.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="logos/favicon.png">
 
-<link href="https://fonts.googleapis.com/css2?family=Croissant+One&family=EB+Garamond:wght@400;500;600;700&family=Petit+Formal+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=39">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Sedan&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=40">
 
   <style>
     /* Home page layout only */
-    .hero .top { align-items: center; gap: 3rem; }
-    .hero .intro .btn + .btn { margin-left: .4rem; }
-    .hero .intro .label { margin-top: 1.2rem; }
+    .hero .top {
+      align-items: center;
+      gap: 3rem;
+    }
 
-    .hero .stats { display: grid; grid-template-columns: 1fr; gap: .6rem; margin-top: 1rem; }
-    .hero .stats > div { padding: .7rem .9rem; border: 1px solid rgba(212,175,55,.35); border-radius: 8px; font-size: .9rem; line-height: 1.35; }
-    .hero .stats b { display: block; font-size: 1.05rem; margin-bottom: .1rem; }
+    .hero .intro .btn + .btn {
+      margin-left: .4rem;
+    }
 
-    .hero .block { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid rgba(212,175,55,.35); }
-    .hero .block > h2 { margin: 0 0 .4rem; }
-    .hero .block > p { max-width: 62ch; }
-    .hero .block .tag { margin-right: .5rem; }
+    .hero .intro .label {
+      margin-top: 1.2rem;
+    }
 
-    .hero .block .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.25rem; align-items: start; }
-    .hero .block .card { padding: 1.1rem 1.25rem; border: 1px solid rgba(255,255,255,.14); border-radius: 8px; background: rgba(255,255,255,.03); box-shadow: none; }
-    .hero .block .card h3 { margin: 0 0 .45rem; }
-    .hero .block .card p { margin: .5rem 0; }
+    /* Homepage title */
+    .hero .intro h1 {
+      font-family: 'Sedan', serif;
+      font-size: clamp(2.3rem, 4vw, 3.6rem);
+      line-height: 1.25;
+      letter-spacing: -.035em;
+      margin-bottom: .65em;
+    }
 
+    .hero .intro h1 .title-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .hero .stats {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: .6rem;
+      margin-top: 1rem;
+    }
+
+    .hero .stats > div {
+      padding: .7rem .9rem;
+      border: 1px solid rgba(212,175,55,.35);
+      border-radius: 8px;
+      font-size: .9rem;
+      line-height: 1.35;
+    }
+
+    .hero .stats b {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: .1rem;
+    }
+
+    .hero .block {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(212,175,55,.35);
+    }
+
+    .hero .block > h2 {
+      margin: 0 0 .4rem;
+    }
+
+    .hero .block > p {
+      max-width: 62ch;
+    }
+
+    .hero .block .tag {
+      margin-right: .5rem;
+    }
+
+    .hero .block .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+      align-items: start;
+    }
+
+    .hero .block .card {
+      padding: 1.1rem 1.25rem;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 8px;
+      background: rgba(255,255,255,.03);
+      box-shadow: none;
+    }
+
+    .hero .block .card h3 {
+      margin: 0 0 .45rem;
+    }
+
+    .hero .block .card p {
+      margin: .5rem 0;
+    }
+
+    /* Smaller screens */
+    @media(max-width:760px) {
+      .hero .intro h1 {
+        font-size: clamp(2rem, 6vw, 3rem);
+      }
+    }
+
+    @media(max-width:480px) {
+      .hero .intro h1 {
+        font-size: clamp(1.75rem, 7.2vw, 2.3rem);
+        letter-spacing: -.04em;
+      }
+    }
   </style>
 </head>
 
@@ -39,7 +127,9 @@
 
   <!-- Navigation -->
   <nav>
-    <a class="home" href="index.html"><img src="logos/logo.svg" alt="Home" width="36" height="36"></a>
+    <a class="home" href="index.html">
+      <img src="logos/logo.svg" alt="Home" width="36" height="36">
+    </a>
     <a href="about.html">About</a>
     <a href="research.html">Research</a>
     <a href="contact.html">Contact</a>
@@ -52,23 +142,45 @@
       <header class="top">
         <div class="intro">
           <p class="badge">Undergraduate Researcher</p>
-          <h1>Listening to the<br><span class="rb1">ring</span>&nbsp;<span class="rb2">of spacetime.</span></h1>
-          <p>My name is Miyauna Copeland, and I'm a physics undergraduate studying the final moments of a black-hole merger. I compute quasinormal-mode predictions for LIGO–Virgo catalog events and document every input and assumption. I bring the same care to instrument planning for lunar dust research.</p>
+
+          <h1>
+            <span class="title-line">Listening to the</span>
+            <span class="title-line">
+              <span class="rb1">ring</span>&nbsp;<span class="rb2">of spacetime.</span>
+            </span>
+          </h1>
+
+          <p>
+            My name is Miyauna Copeland, and I'm a physics undergraduate
+            studying the final moments of a black-hole merger. I compute
+            quasinormal-mode predictions for LIGO–Virgo catalog events and
+            document every input and assumption. I bring the same care to
+            instrument planning for lunar dust research.
+          </p>
+
           <p>
             <a class="btn" href="research.html">Explore My Research</a>
             <a class="btn ghost" href="about.html">About Me</a>
           </p>
-          <p class="label">Austin Community College · The University of Texas at Dallas</p>
+
+          <p class="label">
+            Austin Community College · The University of Texas at Dallas
+          </p>
         </div>
 
         <div class="signal">
-          <svg id="chirp" viewBox="0 0 380 200" aria-label="Gravitational wave chirp. Hover to replay.">
+          <svg id="chirp" viewBox="0 0 380 200"
+               aria-label="Gravitational wave chirp. Hover to replay.">
             <path/>
             <line x1="270" y1="55" x2="270" y2="145"/>
             <text x="276" y="62" fill="#ffffff">MERGER</text>
           </svg>
+
           <div class="stats">
-            <div><b>$10K</b>NASA seed funding, LUNA-CAST proposal team</div>
+            <div>
+              <b>$10K</b>
+              NASA seed funding, LUNA-CAST proposal team
+            </div>
           </div>
         </div>
       </header>
@@ -76,61 +188,78 @@
       <!-- Ringdown Spotlight -->
       <section class="block" id="ringdown">
         <h2>Ringdown Spotlight</h2>
-        <p><span class="tag">Ongoing</span><b>Black-hole ringdown from catalog data</b></p>
-        <p>An independent computational project that calculates Kerr black-hole ringdown predictions for observed gravitational-wave events. It is built in Python and Jupyter and documented on GitHub.</p>
-        <p><a href="research.html">Read the full research overview →</a></p>
+
+        <p>
+          <span class="tag">Ongoing</span>
+          <b>Black-hole ringdown from catalog data</b>
+        </p>
+
+        <p>
+          An independent computational project that calculates Kerr
+          black-hole ringdown predictions for observed gravitational-wave
+          events. It is built in Python and Jupyter and documented on GitHub.
+        </p>
+
+        <p>
+          <a href="research.html">Read the full research overview →</a>
+        </p>
       </section>
 
       <!-- Selected Projects -->
       <section class="block" id="projects">
         <h2>Selected Projects</h2>
+
         <div class="grid">
 
-          <article class="card">
-            <span class="tag">Ongoing</span>
-            <h3>LUNA-CAST</h3>
-            <b>Lunar Dust Nowcasting and Forecasting Architecture</b>
-            <p><i>Lead Scientist · Instrumentation Scientist · Data Scientist</i></p>
-            <p>
-              An interdisciplinary student research initiative investigating
-              lunar dust dynamics and developing monitoring and forecasting
-              methods to support safer lunar surface operations. The team's
-              proposal was selected for $10,000 in NASA seed funding through
-              L'SPACE NPWEE, and our experimental work is carried out at
-              NASA Marshall Space Flight Center.
-            </p>
-            <p>
-              My work spans experimental science, instrumentation planning,
-              computational image analysis, and data validation.
-            </p>
-            <a href="https://lunacast.org/team/" target="_blank" rel="noopener">
-              Meet the LUNA-CAST team →
-            </a>
-          </article>
+   <article class="card">
+  <span class="tag">Ongoing</span>
+  <h3>LUNA-CAST</h3>
+  <b>Lunar Dust Nowcasting and Forecasting Architecture</b>
 
-          <article class="card">
-            <h3>NASA Community College Aerospace Scholars (NCAS)</h3>
-            <p>Accepted participant, October 2026 – Present.</p>
-            <a href="https://nasa-ncas.org/" target="_blank" rel="noopener">NCAS website →</a>
-          </article>
+  <p><i>Lead Scientist · Instrumentation Scientist · Data Scientist</i></p>
 
-        </div>
-      </section>
+  <p>
+    A student research team developing monitoring and forecasting methods
+    for lunar dust, to support safer surface operations. I work on
+    instrumentation planning, computational image analysis, and
+    validation of experimental data.
+  </p>
 
-      <!-- Thank You -->
-      <section class="block" id="thanks">
-        <h2>Thank You</h2>
-        <p>
-          LUNA-CAST exists because of the people behind it. Thank you to my
-          teammates and to our Principal Investigator, Rishika Porandla, for
-          the collaboration, trust, and long hours that make this work possible.
-        </p>
-        <p>
-          We are grateful to the Lucy Student Pipeline Accelerator and Competency
-          Program (L'SPACE) NASA Proposal Writing and Evaluation Experience (NPWEE)
-          for the seed funding, and to the Space Environmental Effects Team at
-          NASA Marshall Space Flight Center for providing facilities, technical
-          expertise, and resources for our experimental campaign.
+  <a href="https://lunacast.org/team/" target="_blank" rel="noopener">
+    Meet the LUNA-CAST team →
+  </a>
+</article>
+
+<article class="card">
+  <h3>NASA Community College Aerospace Scholars (NCAS)</h3>
+  <p>
+    Accepted participant, October 2026 – April 2027. A NASA program that
+    connects community college students with aerospace career pathways.
+  </p>
+  <a href="https://nasa-ncas.org/" target="_blank" rel="noopener">
+    NCAS website →
+  </a>
+</article>
+
+<!-- Thank You -->
+<section class="block" id="thanks">
+  <h2>Thank You</h2>
+
+  <p>
+    Thank you to my teammates and to our Principal Investigator,
+    Rishika Porandla, for the collaboration, trust, and long hours behind
+    this work.
+  </p>
+
+  <p>
+    LUNA-CAST was selected for $10,000 in seed funding through the Lucy
+    Student Pipeline Accelerator and Competency Program (L'SPACE) NASA
+    Proposal Writing and Evaluation Experience (NPWEE). We are also grateful
+    to the Space Environmental Effects Team at NASA Marshall Space Flight
+    Center for the facilities, technical expertise, and resources for our
+    experimental campaign.
+  </p>
+</section>
         </p>
       </section>
 
