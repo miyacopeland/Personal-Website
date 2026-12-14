@@ -84,7 +84,6 @@ footer a{margin:0 .4rem}
 </head>
 <body data-page="home">
 <canvas id="sky" role="img" aria-label="Two black holes bending a spacetime grid, with a gravitational-wave signal below"></canvas>
-<button id="mergeBtn" class="fab"></button>
 <div class="wrap">
   <header>
     <a class="name" href="#home">miyauna copeland</a>
@@ -137,9 +136,7 @@ en: {
     ['October 2026 – present','NASA','Community College Aerospace Scholars (NCAS)','Accepted into a NASA program that connects community college students with aerospace career pathways.'],
     ['May 2026 – Aug 2026','NASA L’SPACE','NASA Proposal Writing and Evaluation Experience (NPWEE)','LUNA-CAST was selected for $10,000 in seed funding.'],
     ['Sept 2025 – Jan 2026','NASA L’SPACE','Mission Concept Academy',''],
-    ['Member','Professional membership','American Physical Society (APS)',''],
-    ['Member','Professional membership','American Astronomical Society (AAS)',''],
-    ['Member','Professional membership','Society of Physics Students (SPS)','']],
+   ['Member','Professional societies','Professional memberships','American Physical Society (APS)<br>American Astronomical Society (AAS)<br>Society of Physics Students (SPS)'],
   focusH: 'Academic focus',
   focus: [
     'Gravitational physics and general relativity',
@@ -210,9 +207,7 @@ fr: {
     ['Octobre 2026 – aujourd’hui','NASA','Community College Aerospace Scholars (NCAS)','Acceptée dans un programme de la NASA qui relie les étudiants des community colleges aux carrières aérospatiales.'],
     ['Mai 2026 – août 2026','NASA L’SPACE','NASA Proposal Writing and Evaluation Experience (NPWEE)','LUNA-CAST a été retenu pour 10 000 $ de financement initial.'],
     ['Sept. 2025 – janv. 2026','NASA L’SPACE','Mission Concept Academy',''],
-    ['Membre','Association professionnelle','American Physical Society (APS)',''],
-    ['Membre','Association professionnelle','American Astronomical Society (AAS)',''],
-    ['Membre','Association professionnelle','Society of Physics Students (SPS)','']],
+    ['Member','Professional societies','Professional memberships','American Physical Society (APS)<br>American Astronomical Society (AAS)<br>Society of Physics Students (SPS)'],
   focusH: 'Axes académiques',
   focus: [
     'Physique gravitationnelle et relativité générale',
@@ -275,10 +270,12 @@ function draw() {
   document.documentElement.lang = lang;
   document.body.dataset.page = here;
   document.title = 'Miyauna Copeland | ' + t.nav[IDS.indexOf(here)];
-  $('nav').innerHTML = IDS.map((id,i) => `<a href="#${id}" ${id===here?'aria-current="page"':''}>${t.nav[i]}</a>`).join('')
+   $('nav').innerHTML = IDS.map((id,i) => `<a href="#${id}" ${id===here?'aria-current="page"':''}>${t.nav[i]}</a>`).join('')
+    + `<button class="mergebtn" id="mergeBtn">${t.merge}</button>`
     + `<button class="lang" id="swap" aria-label="Switch language">${lang === 'en' ? 'FR' : 'EN'}</button>`;
   $('swap').onclick = () => { lang = lang === 'en' ? 'fr' : 'en'; draw(); };
-  $('foot').innerHTML = `<p>${t.foot}</p><a href="#home" onclick="scrollTo({top:0})">${t.top}</a>`;
+  $('mergeBtn').onclick = () => sim.merge();
+  $('foot').innerHTML = `<p>${t.foot}</p><a href="#home" onclick="scrollTo({top:0})">${t.top}</a>`;('foot').innerHTML = `<p>${t.foot}</p><a href="#home" onclick="scrollTo({top:0})">${t.top}</a>`;
 
   const views = {
     home: `<section class="hero"><p class="titles">${t.titles}</p><h1>${t.title}</h1><p style="max-width:44rem">${t.intro}</p>
@@ -311,8 +308,6 @@ function draw() {
   pg.innerHTML = views[here];
   pg.style.animation = 'none'; pg.offsetHeight; pg.style.animation = '';
   if (here === 'home') $('follow').onclick = () => $('focus').scrollIntoView({behavior:'smooth'});
-  $('mergeBtn').textContent = t.merge;
-  $('mergeBtn').onclick = () => sim.merge();
 }
 
 // ---------- BLACK HOLES + CHIRP (an illustration, not a simulation) ----------
