@@ -202,10 +202,21 @@ function draw() {
 // ---------- BLACK HOLES + CHIRP (an illustration, not a simulation) ----------
 function blackHoles(c) {
   const g = c.getContext('2d');
-  const stars = Array.from({length:220}, () => [Math.random(), Math.random(), Math.random()*1.4+.3]);
-  let W = 1, H = 1, D = 1;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 1, H = 1, D = 1, rot = 0;
   let sep = 1, angle = 0, held = null, falling = false, ring = 0, wave = [];
   const home = () => document.body.dataset.page === 'home';
+
+  // stars in polar form (angle, radius 0-1, size) so the whole field can rotate
+  const stars = Array.from({length:300}, () => [Math.random()*Math.PI*2, Math.sqrt(Math.random()), Math.random()*1.4+.3]);
+
+  // ambient black holes: x, y as fractions of the screen, r in px
+  const ambient = [
+    {fx:.10, fy:.30, r:14}, {fx:.90, fy:.24, r:18},
+    {fx:.82, fy:.66, r:12}, {fx:.16, fy:.74, r:16}
+  ].map(a => ({...a, glow:0, inside:false}));
+  let ripples = [];            // {x, y, age}
+  let mouse = {x:-999, y:-999};
 
   const size = () => {
     D = Math.min(devicePixelRatio || 1, 2);
@@ -223,6 +234,7 @@ function blackHoles(c) {
     const dx = Math.cos(angle)*reach, dy = Math.sin(angle)*reach*.45;
     return [[cx+dx, cy+dy, 26], [cx-dx, cy-dy, 20]];
   }
+
   c.onpointerdown = e => {
     if (!home()) return;
     if (ring) { reset(); return; }
@@ -236,6 +248,21 @@ function blackHoles(c) {
   };
   c.onpointerup = c.onpointercancel = () => { if (held !== null) { held = null; falling = true; } };
 
+  // hover tracking on the window, so it works even when content sits above the canvas
+  addEventListener('pointermove', e => { mouse = {x:e.clientX, y:e.clientY}; });
+  addEventListener('pointerdown', e => { mouse = {x:e.clientX, y:e.clientY}; });
+  addEventListener('pointerleave', () => { mouse = {x:-999, y:-999}; });
+
+  function checkHover() {
+    for (const a of ambient) {
+      const x = a.fx*W, y = a.fy*H;
+      const near = home() && Math.hypot(mouse.x - x, mouse.y - y) < a.r*2.8;
+      if (near && !a.inside && ripples.length < 8) ripples.push({x, y, age:0});
+      a.inside = near;
+      a.glow += ((near ? 1 : 0) - a.glow) * .12;
+    }
+  }
+
   function tick() {
     let h = 0;
     if (ring) { ring++; h = Math.exp(-ring/35)*Math.sin(ring*.7); }
@@ -246,23 +273,46 @@ function blackHoles(c) {
     }
     wave.push(h); if (wave.length > W/2) wave.shift();
 
-    const bh = holes();
+    checkHover();
+    ripples.forEach(r => r.age++);
+    ripples = ripples.filter(r => r.age < 160);
+    if (!still) rot += .00012;
+
+    const main = holes();
+    const amb = ambient.map(a => [a.fx*W, a.fy*H, a.r]);
+    const all = main.concat(amb);
+
     g.setTransform(D,0,0,D,0,0);
     g.clearRect(0, 0, W, H);
-    g.fillStyle = '#fff2e6';
-    for (const [sx, sy, r] of stars) g.fillRect(sx*W, sy*H, r, r);
 
-    const cx = W/2, cy = H*.6;
+    // rotating starfield around the screen centre
+    const cx = W/2, cy = H*.6, R = Math.hypot(W, H)*.62;
+    g.fillStyle = '#fff2e6';
+    for (const [a, rr, s] of stars) {
+      const x = W/2 + Math.cos(a+rot)*rr*R, y = H/2 + Math.sin(a+rot)*rr*R;
+      if (x < -4 || y < -4 || x > W+4 || y > H+4) continue;
+      g.fillRect(x, y, s, s);
+    }
+
+    // spacetime grid: pulled toward each hole, rippling with the merger waves and hover ripples
     const amp = ring ? 14*Math.exp(-ring/90) : 9*Math.min(1, .4/sep);
     const phase = ring ? ring*.25 : angle*2;
     const warp = (x, y) => {
-      for (const [hx, hy, R] of bh) {
-        const dx = hx-x, dy = hy-y, pull = Math.min(.6, R*R*1.6/(dx*dx+dy*dy+R*R));
+      for (const [hx, hy, Rh] of all) {
+        const dx = hx-x, dy = hy-y, pull = Math.min(.6, Rh*Rh*1.6/(dx*dx+dy*dy+Rh*Rh));
         x += dx*pull; y += dy*pull;
       }
+      let ox = 0, oy = 0;
       const dx = x-cx, dy = y-cy, d = Math.hypot(dx, dy)+1;
       const w = amp*Math.sin(d/24 - phase)*Math.min(1, d/120);
-      return [x + dx/d*w, y + dy/d*w];
+      ox += dx/d*w; oy += dy/d*w;
+      for (const r of ripples) {
+        const rx = x-r.x, ry = y-r.y, rd = Math.hypot(rx, ry)+1;
+        const front = r.age*3.2, k = (rd-front)/34;
+        const wr = 16*Math.exp(-r.age/70)*Math.exp(-k*k)*Math.sin((rd-front)/7);
+        ox += rx/rd*wr; oy += ry/rd*wr;
+      }
+      return [x+ox, y+oy];
     };
     const line = (x0, y0, x1, y1) => {
       const n = Math.ceil(Math.hypot(x1-x0, y1-y0)/14);
@@ -273,12 +323,25 @@ function blackHoles(c) {
     g.strokeStyle = 'rgba(255,143,163,.28)'; g.lineWidth = 1;
     for (let x = 0; x <= W; x += 44) line(x, 0, x, H);
     for (let y = 0; y <= H; y += 44) line(0, y, W, y);
-    for (const [x, y, R] of bh) {
-      const glow = g.createRadialGradient(x, y, R, x, y, R*1.9);
-      glow.addColorStop(0, 'rgba(255,190,90,.85)'); glow.addColorStop(.15, 'rgba(255,140,60,.35)'); glow.addColorStop(1, 'rgba(255,120,60,0)');
-      g.fillStyle = glow; g.beginPath(); g.arc(x, y, R*1.9, 0, 7); g.fill();
-      g.fillStyle = '#000'; g.beginPath(); g.arc(x, y, R, 0, 7); g.fill();
+
+    // expanding ring highlight on each ripple
+    for (const r of ripples) {
+      g.strokeStyle = `rgba(255,214,90,${.35*Math.exp(-r.age/50)})`;
+      g.lineWidth = 1.5; g.beginPath(); g.arc(r.x, r.y, r.age*3.2, 0, 7); g.stroke();
     }
+
+    // main pair, then ambient holes (brighter while hovered)
+    const drawHole = (x, y, Rh, boost) => {
+      const glow = g.createRadialGradient(x, y, Rh, x, y, Rh*(1.9 + boost*.6));
+      glow.addColorStop(0, `rgba(255,190,90,${.85*(.7+.3*boost)})`);
+      glow.addColorStop(.15, 'rgba(255,140,60,.35)');
+      glow.addColorStop(1, 'rgba(255,120,60,0)');
+      g.fillStyle = glow; g.beginPath(); g.arc(x, y, Rh*(1.9 + boost*.6), 0, 7); g.fill();
+      g.fillStyle = '#000'; g.beginPath(); g.arc(x, y, Rh, 0, 7); g.fill();
+    };
+    for (const [x, y, Rh] of main) drawHole(x, y, Rh, 0);
+    ambient.forEach(a => drawHole(a.fx*W, a.fy*H, a.r, a.glow));
+
     // gravitational-wave strain trace, scrolling left
     const wy = H*.74;
     g.strokeStyle = '#ffd65a'; g.lineWidth = 2; g.beginPath();
@@ -286,7 +349,7 @@ function blackHoles(c) {
     g.stroke();
     requestAnimationFrame(tick);
   }
-  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) falling = true;
+  if (!still) falling = true;
   tick();
   return { merge: () => { if (ring) reset(); falling = true; } };
 }
