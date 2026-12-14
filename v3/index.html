@@ -1,13 +1,14 @@
 <!doctype html>
+<!-- Miyauna Copeland · research portfolio · version 3 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Miyauna Copeland | Physics Student · Gravitational Waves</title>
-<meta name="description" content="Personal site of Miyauna Copeland, physics student at Austin Community College studying black hole ringdown with gravitational-wave data.">
+<title>Miyauna Copeland | Research Portfolio</title>
+<meta name="description" content="Research portfolio of Miyauna Copeland, physics undergraduate studying black-hole ringdown with gravitational-wave data.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Miyauna Copeland | Physics Student">
-<meta property="og:description" content="Listening to the ring of spacetime: black hole ringdown research.">
+<meta property="og:title" content="Miyauna Copeland | Research Portfolio">
+<meta property="og:description" content="Listening to the ring of spacetime: black-hole ringdown research.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%2307070c'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23ff8fa3'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <style>
@@ -56,8 +57,9 @@ h2{margin:3rem 0 1rem}
 .head{max-width:46rem;padding:2rem 0 .5rem}
 .head h1{font-size:clamp(2rem,5vw,3rem);margin:.3rem 0 .8rem}
 .lede{color:var(--dim);margin:0;text-shadow:0 1px 12px #000}
-.toplink{margin:-.4rem 0 1rem}
-.toplink a{text-decoration:underline;text-underline-offset:4px;text-shadow:0 1px 12px #000}
+.rowhead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.4rem 1rem;margin:3rem 0 1rem}
+.rowhead h2{margin:0}
+.rowhead a{text-decoration:underline;text-underline-offset:4px;text-shadow:0 1px 12px #000}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
 
 /* every card lifts on hover */
@@ -105,31 +107,30 @@ en: {
   merge: 'Merge them',
   spotH: 'Ringdown spotlight',
   spot: ['Ongoing','Black-hole ringdown from catalog data','An independent computational project that calculates Kerr black-hole ringdown predictions for observed gravitational-wave events (GW150914, GW200129 and GW170814, using public GWOSC data). Built in Python and Jupyter and documented on GitHub.','Read the full research overview →'],
-  highH: 'Highlights',
+  highH: 'Awards & honors',
   hl: [
-    ['Grant','AAS Mini Grant','American Astronomical Society'],
-    ['Project','LUNA-CAST','NASA seed funding ($10,000) through the L’SPACE NPWEE.']],
+    ['Grant','CSMA AAS Mini Grant','American Astronomical Society'],
+    ['NASA L’SPACE','NPWEE','NASA Proposal Writing and Evaluation Experience']],
   lunaH: 'LUNA-CAST',
-  luna: ['Ongoing','Lunar Dust Nowcasting and Forecasting Architecture','Lead Scientist · Instrumentation Scientist · Data Scientist. A student research team developing monitoring and forecasting methods for lunar dust, to support safer surface operations. I work on instrumentation planning, computational image analysis, and validation of experimental data.','Meet the LUNA-CAST team →','https://lunacast.org/team/'],
-  stat: ['$10K','NASA seed funding, LUNA-CAST proposal team'],
+  luna: ['Ongoing · $10K NASA seed funding','Lunar Dust Nowcasting and Forecasting Architecture','Lead Scientist · Instrumentation Scientist · Data Scientist. A student research team developing monitoring and forecasting methods for lunar dust, to support safer surface operations. I work on instrumentation planning, computational image analysis, and validation of experimental data.','Meet the LUNA-CAST team →','https://lunacast.org/team/'],
   thanksH: 'Thank you',
   thanks: 'Thank you to my teammates and to our Principal Investigator, Rishika Porandla, for the collaboration, trust, and long hours behind this work. LUNA-CAST was selected for $10,000 in seed funding through the Lucy Student Pipeline Accelerator and Competency Program (L’SPACE) NASA Proposal Writing and Evaluation Experience (NPWEE). We are also grateful to the Space Environmental Effects Team at NASA Marshall Space Flight Center for the facilities, technical expertise, and resources for our experimental campaign.',
 
   honorsH: 'Awards & honors',
   honors: [
-    'AAS Mini Grant',
+    'CSMA AAS Mini Grant',
     'NASA seed funding ($10,000) through the L’SPACE NPWEE, LUNA-CAST proposal team',
     'Accepted to NASA Community College Aerospace Scholars, October 2026',
+    'Valencia College President’s List, Spring 2023',
     'APS poster presentation, Atlanta, April 2027 (upcoming)',
     'Featured by Austin Community College and The Cosmic Current'],
 
   eduEyebrow: 'Transfer orbit', eduTitle: 'Education',
-  eduIntro: 'From community college physics in Austin to a bachelor’s degree at UT Dallas.',
+  eduIntro: 'From Florida to Austin to a bachelor’s degree at UT Dallas.',
   edu: [
     ['Fall 2027 (planned)','BS in Physics','The University of Texas at Dallas','Richardson, Texas','Admitted as a transfer student.'],
-    ['Current','Associate in Science in Physics','Austin Community College','Austin, Texas','']
-    // Valencia College: uncomment and fill in once you have your dates and program
-    // ,['20XX – 20XX','Your program','Valencia College','Orlando, Florida','']
+    ['Current','Associate in Science in Physics','Austin Community College','Austin, Texas',''],
+    ['Fall 2022 – Spring 2023','Coursework toward an AS in Computer Programming Analysis','Valencia College','Orlando, Florida','18 credit hours · 3.33 GPA · President’s List, Spring 2023']
   ],
   expH: 'Programs & experience',
   exp: [
@@ -179,29 +180,30 @@ fr: {
   merge: 'Fusionner',
   spotH: 'Projet phare : ringdown',
   spot: ['En cours','Ringdown de trous noirs à partir du catalogue','Un projet de calcul indépendant qui prédit le ringdown de Kerr pour des événements d’ondes gravitationnelles observés (GW150914, GW200129 et GW170814, avec les données publiques du GWOSC). Développé en Python et Jupyter, documenté sur GitHub.','Lire la présentation complète →'],
-  highH: 'Points forts',
+  highH: 'Distinctions',
   hl: [
-    ['Bourse','AAS Mini Grant','American Astronomical Society'],
-    ['Projet','LUNA-CAST','Financement NASA (10 000 $) via le L’SPACE NPWEE.']],
+    ['Bourse','CSMA AAS Mini Grant','American Astronomical Society'],
+    ['NASA L’SPACE','NPWEE','NASA Proposal Writing and Evaluation Experience']],
   lunaH: 'LUNA-CAST',
-  luna: ['En cours','Architecture de prévision de la poussière lunaire','Scientifique principale · Scientifique instrumentation · Scientifique des données. Une équipe étudiante développe des méthodes de suivi et de prévision de la poussière lunaire pour des opérations de surface plus sûres. Je travaille sur la planification instrumentale, l’analyse d’images et la validation des données expérimentales.','Rencontrer l’équipe LUNA-CAST →','https://lunacast.org/team/'],
-  stat: ['10 K$','de financement NASA, équipe de la proposition LUNA-CAST'],
+  luna: ['En cours · 10 K$ de financement NASA','Architecture de prévision de la poussière lunaire','Scientifique principale · Scientifique instrumentation · Scientifique des données. Une équipe étudiante développe des méthodes de suivi et de prévision de la poussière lunaire pour des opérations de surface plus sûres. Je travaille sur la planification instrumentale, l’analyse d’images et la validation des données expérimentales.','Rencontrer l’équipe LUNA-CAST →','https://lunacast.org/team/'],
   thanksH: 'Remerciements',
   thanks: 'Merci à mes coéquipiers et à notre responsable scientifique (PI), Rishika Porandla, pour la collaboration, la confiance et les longues heures derrière ce travail. LUNA-CAST a été retenu pour 10 000 $ de financement initial via le NASA Proposal Writing and Evaluation Experience (NPWEE) du programme L’SPACE. Nous remercions aussi l’équipe Space Environmental Effects du NASA Marshall Space Flight Center pour les installations, l’expertise technique et les ressources de notre campagne expérimentale.',
 
   honorsH: 'Distinctions',
   honors: [
-    'AAS Mini Grant',
+    'CSMA AAS Mini Grant',
     'Financement NASA (10 000 $) via le L’SPACE NPWEE, équipe de la proposition LUNA-CAST',
     'Acceptée au NASA Community College Aerospace Scholars, octobre 2026',
+    'Liste du président, Valencia College, printemps 2023',
     'Poster à l’APS, Atlanta, avril 2027 (à venir)',
     'Portraits par l’Austin Community College et The Cosmic Current'],
 
   eduEyebrow: 'Orbite de transfert', eduTitle: 'Formation',
-  eduIntro: 'De la physique en community college à Austin à un baccalauréat à UT Dallas.',
+  eduIntro: 'De la Floride à Austin, puis à un baccalauréat à UT Dallas.',
   edu: [
     ['Automne 2027 (prévu)','BS en physique','The University of Texas at Dallas','Richardson, Texas','Admise en transfert.'],
-    ['En cours','Associate in Science en physique','Austin Community College','Austin, Texas','']
+    ['En cours','Associate in Science en physique','Austin Community College','Austin, Texas',''],
+    ['Automne 2022 – printemps 2023','Cours en vue d’un AS en analyse-programmation informatique','Valencia College','Orlando, Floride','18 crédits · GPA 3,33 · Liste du président, printemps 2023']
   ],
   expH: 'Programmes et expériences',
   exp: [
@@ -282,13 +284,11 @@ function draw() {
     home: `<section class="hero"><p class="titles">${t.titles}</p><h1>${t.title}</h1><p style="max-width:44rem">${t.intro}</p>
       <div class="actions"><button class="yellow" id="follow">${t.cta1}</button><a class="btn" href="#education">${t.cta2}</a></div>
       <div class="bottom"><p class="note">${t.how}</p></div></section>
-      <h2 id="focus">${t.spotH}</h2>
-      <p class="toplink"><a href="#research">${t.spot[3]}</a></p>
+      <div class="rowhead"><h2 id="focus">${t.spotH}</h2><a href="#research">${t.spot[3]}</a></div>
       <div class="grid" style="grid-template-columns:1fr">${card([t.spot[0], t.spot[1], t.spot[2]])}</div>
       <h2>${t.highH}</h2><div class="grid">${t.hl.map(card).join('')}</div>
       <h2>${t.lunaH}</h2>
-      <div class="grid">${card(t.luna)}
-        <div class="card" style="text-align:center;display:grid;align-content:center"><h2 style="margin:0;color:var(--yellow);font-size:2.6rem">${t.stat[0]}</h2><p>${t.stat[1]}</p></div></div>
+      <div class="grid" style="grid-template-columns:1fr">${card(t.luna)}</div>
       <h2>${t.thanksH}</h2><div class="card"><p>${t.thanks}</p></div>`,
 
     education: head(t.eduEyebrow, t.eduTitle, t.eduIntro)
