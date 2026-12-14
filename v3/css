@@ -1,0 +1,100 @@
+/* style.css · Miyauna Copeland · research portfolio · version 3 */
+
+/* ---- change colors here ---- */
+:root{--bg:#07070c;--card:#17121f;--ink:#fbf5ee;--dim:#c9bcc4;--teal:#ff8fa3;--violet:#ffb38a;--yellow:#ffd65a;--line:#3a2c3f}
+
+/* base */
+html{background:var(--bg);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:1.05rem/1.6 Karla,system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+code{background:rgba(255,255,255,.08);padding:.05rem .35rem;border-radius:.3rem}
+
+/* background canvas: one fixed layer behind every page */
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;transition:opacity .6s}
+body:not([data-page="home"]) canvas{opacity:.6}
+
+/* page frame */
+.wrap{max-width:60rem;margin:auto;padding:0 1.25rem 1.25rem;pointer-events:none}
+.wrap a,.wrap button,.wrap .card,.wrap .tl time,footer{pointer-events:auto}
+
+/* header and nav */
+header{position:sticky;top:.6rem;z-index:10;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1rem;margin-top:.6rem;padding:.55rem 1.2rem;border:1px solid var(--line);border-radius:2rem;background:rgba(23,18,31,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:auto}
+.name{font:2.2rem/1 'Reenie Beanie',cursive;color:var(--ink)}
+.name:hover{text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center}
+nav a{color:var(--dim);padding:.1rem 0;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink);text-decoration:none}
+nav a[aria-current]{color:var(--yellow);border-bottom-color:var(--yellow)}
+
+/* buttons */
+button{font:inherit;cursor:pointer;background:none;color:var(--ink);border:1px solid var(--dim);border-radius:2rem;padding:.6rem 1.3rem;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px)}
+.lang{padding:.1rem .7rem}
+.yellow{background:var(--yellow);border-color:var(--yellow);color:#1a1630;font-weight:700}
+.btn{display:inline-block;border:1px solid var(--dim);border-radius:2rem;padding:.6rem 1.3rem;color:var(--ink);transition:transform .2s}
+.btn:hover{transform:translateY(-2px);text-decoration:none}
+.fab{position:fixed;right:1rem;bottom:1rem;z-index:20;pointer-events:auto;background:rgba(23,18,31,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--yellow);color:var(--yellow);padding:.55rem 1.1rem;font-size:.95rem}
+
+/* page fade-in */
+main{animation:pf .5s ease both}
+@keyframes pf{from{opacity:0;transform:translateY(16px)}}
+
+/* home hero */
+.hero{text-align:center;padding:2rem 0 1rem;min-height:calc(100svh - 6rem);display:flex;flex-direction:column;align-items:center}
+.hero .bottom{margin-top:auto;padding-bottom:1.2rem}
+.hero p{text-shadow:0 1px 12px #000}
+.titles{color:var(--teal);letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:.5rem 0 1rem;text-shadow:0 2px 20px #000}
+h2{margin:3rem 0 1rem}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:1.5rem}
+.note{font:1.6rem/1.2 'Reenie Beanie',cursive;color:var(--violet);text-align:center;margin:0 0 .8rem}
+
+/* labels and page headers */
+.eyebrow{display:block;color:var(--teal);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.3rem}
+.head{max-width:46rem;padding:2rem 0 .5rem}
+.head h1{font-size:clamp(2rem,5vw,3rem);margin:.3rem 0 .8rem}
+.lede{color:var(--dim);margin:0;text-shadow:0 1px 12px #000}
+.rowhead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.4rem 1rem;margin:3rem 0 1rem}
+.rowhead h2{margin:0}
+.rowhead a{text-decoration:underline;text-underline-offset:4px;text-shadow:0 1px 12px #000}
+
+/* cards (every card lifts on hover) */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.card{background:rgba(23,18,31,.88);border:1px solid var(--line);border-radius:1rem;padding:1.2rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-5px);border-color:var(--teal);box-shadow:0 14px 32px -14px rgba(255,143,163,.45)}
+.card h3{margin:0 0 .4rem}
+.card p{margin:0;color:var(--dim)}
+.card p+p{margin-top:.8rem}
+.card b{color:var(--ink)}
+.stack{margin-bottom:1rem}
+.org{color:var(--ink)!important;font-weight:600;margin:.2rem 0 .6rem!important}
+.small{font-size:.88rem;margin-top:.6rem!important}
+
+/* bullet list */
+.list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.list li{padding-left:1.2rem;position:relative;color:var(--dim)}
+.list li::before{content:"";position:absolute;left:0;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--teal)}
+
+/* timeline rows (education tab) */
+.tl{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:1.1rem;margin-bottom:1rem}
+.tl time{color:var(--teal);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding-top:1.3rem;text-shadow:0 1px 12px #000}
+
+/* research tab */
+.principle{border-left:3px solid var(--yellow);padding:.2rem 0 .2rem 1rem}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#1a1630;background:var(--yellow);border-radius:2rem;padding:.1rem .65rem;margin-right:.5rem;font-weight:700}
+.steps{counter-reset:s;list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.8rem}
+.steps li{counter-increment:s;position:relative;padding-left:2.6rem;color:var(--dim)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:1.9rem;height:1.9rem;border-radius:50%;border:1px solid var(--teal);color:var(--teal);display:grid;place-items:center;font-size:.85rem}
+.steps b{color:var(--ink)}
+
+/* contact links and footer */
+.links{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1rem}
+footer{margin-top:4rem;padding:2rem 0 4rem;border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:.9rem}
+footer a{margin:0 .4rem}
+
+/* small screens and reduced motion */
+@media (max-width:640px){.tl{grid-template-columns:1fr;gap:.3rem}.tl time{padding-top:0}}
+@media (prefers-reduced-motion:reduce){main{animation:none}*{transition:none!important}}
