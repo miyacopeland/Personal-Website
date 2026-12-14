@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Miyauna Copeland · research portfolio · version 3.1 -->
+<!-- Miyauna Copeland · research portfolio · version 3 (final) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -46,13 +46,14 @@ main{animation:pf .5s ease both}
 @keyframes pf{from{opacity:0;transform:translateY(16px)}}
 
 .hero{text-align:center;padding:2rem 0 1rem;min-height:calc(100svh - 6rem);display:flex;flex-direction:column;align-items:center}
-.hero .bottom{margin-top:auto;padding-bottom:1.2rem}
+.hero .bottom{margin-top:auto;padding-bottom:1.2rem;max-width:40rem}
 .titles{color:var(--teal);letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
 h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:.5rem 0 1rem;text-shadow:0 2px 20px #000}
 h2{margin:3rem 0 1rem}
 .hero p{text-shadow:0 1px 12px #000}
 .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:1.5rem}
-.note{font:1.6rem/1.2 'Reenie Beanie',cursive;color:var(--violet);text-align:center;margin:0 0 .8rem}
+.note{font:1.6rem/1.2 'Reenie Beanie',cursive;color:var(--violet);text-align:center;margin:0 0 .4rem}
+.fine{font-size:.8rem;color:var(--dim);margin:0}
 .eyebrow{display:block;color:var(--teal);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.3rem}
 .head{max-width:46rem;padding:2rem 0 .5rem}
 .head h1{font-size:clamp(2rem,5vw,3rem);margin:.3rem 0 .8rem}
@@ -68,6 +69,7 @@ h2{margin:3rem 0 1rem}
 .card.static:hover{transform:none;border-color:var(--line);box-shadow:none}
 .card h3{margin:0 0 .4rem}
 .card p{margin:0;color:var(--dim)}
+.card p+p{margin-top:.8rem}
 .stack{margin-bottom:1rem}
 .org{color:var(--ink)!important;font-weight:600;margin:.2rem 0 .6rem!important}
 .small{font-size:.88rem;margin-top:.6rem!important}
@@ -95,52 +97,70 @@ footer a{margin:0 .4rem}
 </div>
 
 <script>
+// ---------- SWITCHES ----------
+const SHOW_CONFERENCE = false;   // set true once the APS poster is formally accepted
+const SHOW_FEATURES   = false;   // set true once the ACC / The Cosmic Current features are published
+
 // ---------- YOUR WORDS (English, then French) ----------
 const T = {
 en: {
   nav: ['Home','Education','Research','About','Contact'],
-  titles: 'Undergraduate Researcher',
+  titles: 'Undergraduate Researcher · Physicist · Gravitational-Wave Astrophysics',
   title: 'Listening to the ring of spacetime.',
   intro: 'My name is Miyauna (Miya) Copeland, and I’m a physics undergraduate studying the final moments of a black-hole merger. I compute quasinormal-mode predictions for LIGO–Virgo catalog events and document every input and assumption.',
-  cta1: 'Follow my signal ↓', cta2: 'My education',
-  how: 'Drag a black hole to move it, then let go and the pair keeps orbiting. Press merge whenever you want them to collide.',
+  cta1: 'Follow my signal ↓', cta2: 'About me',
+  how: 'Drag the large pair to move them, then let go and they keep orbiting. Hover the small black holes to send ripples through spacetime. Press Merge to watch the chirp and the ringdown.',
+  caption: 'An illustration, not a simulation.',
   merge: 'Merge them',
-  spotH: 'Ringdown spotlight',
-  spot: ['Ongoing','Black-hole ringdown from catalog data','An independent computational project that calculates Kerr black-hole ringdown predictions for observed gravitational-wave events (GW150914, GW200129 and GW170814, using public GWOSC data). Built in Python and Jupyter and documented on GitHub.','Read the full research overview →'],
-  highH: 'Awards & honors',
-  hl: [
-    ['Grant','CSMA AAS Mini Grant','American Astronomical Society'],
-    ['NASA L’SPACE','NPWEE','NASA Proposal Writing and Evaluation Experience']],
-  lunaH: 'LUNA-CAST',
-  luna: ['Ongoing · $10K NASA seed funding','Lunar Dust Nowcasting and Forecasting Architecture','Lead Scientist · Instrumentation Scientist · Data Scientist. A student research team developing monitoring and forecasting methods for lunar dust, to support safer surface operations. I work on instrumentation planning, computational image analysis, and validation of experimental data.','Meet the LUNA-CAST team →','https://lunacast.org/team/'],
+
+  focusH: 'Research focus',
+  focusLink: 'See my research timeline →',
+  focus: [
+    ['01 / Ringdown','Kerr ringdown','After two black holes merge, the new one rings like a struck bell. I calculate Kerr quasinormal-mode predictions for GW150914, GW200129 and GW170814 using public GWOSC data.'],
+    ['02 / Instrumentation','LUNA-CAST','I serve as Lead Scientist for the science sub-team, working on instrumentation function, measurables and outputs for lunar dust research.','Visit the LUNA-CAST website →','https://lunacast.org/']],
+
+  peaksH: 'Signal peaks',
+  peaksLink: 'Education →',
+  peaks: [
+    ['Grant · $867','CSMA AAS Mini Grant','American Astronomical Society'],
+    ['Team funding · $10,000','NASA L’SPACE seed funding','Awarded to the LUNA-CAST proposal team through the NPWEE.']],
+
+  commH: 'In community',
+  memb: ['Professional memberships','American Astronomical Society (AAS) · American Physical Society (APS) · Society of Physics Students (SPS)'],
+  feat: ['Outreach & media','Featured by Austin Community College and The Cosmic Current'],
+  featLine: 'Featured by Austin Community College and The Cosmic Current',
+
   thanksH: 'Thank you',
   thanks: 'Thank you to my teammates and to our Principal Investigator, Rishika Porandla, for the collaboration, trust, and long hours behind this work. LUNA-CAST was selected for $10,000 in seed funding through the Lucy Student Pipeline Accelerator and Competency Program (L’SPACE) NASA Proposal Writing and Evaluation Experience (NPWEE). We are also grateful to the Space Environmental Effects Team at NASA Marshall Space Flight Center for the facilities, technical expertise, and resources for our experimental campaign.',
+  mentors: '',   // e.g. 'Thank you to Dr. Meredith [Last name] and Jana [Last name] for mentoring my early research.' (get their permission first)
 
   honorsH: 'Awards & honors',
   honors: [
-    'CSMA AAS Mini Grant',
-    'NASA seed funding ($10,000) through the L’SPACE NPWEE, LUNA-CAST proposal team',
+    'CSMA AAS Mini Grant ($867)',
+    'Team seed funding, NASA L’SPACE ($10,000), LUNA-CAST proposal team',
     'Accepted to NASA Community College Aerospace Scholars, October 2026',
-    'Valencia College President’s List, Spring 2023',
-    'APS poster presentation, Atlanta, April 2027 (upcoming)',
-    'Featured by Austin Community College and The Cosmic Current'],
+    'Valencia College President’s List, Spring 2023'],
+  conf: 'APS poster presentation (accepted), Atlanta, April 2027',
 
   eduEyebrow: 'Transfer orbit', eduTitle: 'Education',
-  eduIntro: 'From Florida to Austin to a bachelor’s degree at UT Dallas.',
+  eduIntro: 'From Pensacola to Austin to a bachelor’s degree at UT Dallas.',
   edu: [
-    ['Fall 2027 (planned)','BS in Physics','The University of Texas at Dallas','Richardson, Texas','Admitted as a transfer student.'],
-    ['Current','Associate in Science in Physics','Austin Community College','Austin, Texas',''],
-    ['Fall 2022 – Spring 2023','Coursework toward an AS in Computer Programming Analysis','Valencia College','Orlando, Florida','18 credit hours · 3.33 GPA · President’s List, Spring 2023']
+    ['Aug 23, 2027 (planned)','Bachelor of Science in Physics','The University of Texas at Dallas','Richardson, Texas','Admitted as a transfer student.'],
+    ['May 5, 2024 – present','Associate of Science in Physics','Austin Community College','Austin, Texas',''],
+    ['April 17, 2023','Moved to Austin, Texas','From Pensacola, Florida','',''],
+    ['2022 – 2023','Associate of Science in Computer Programming and Analysis','Valencia College','','Coursework completed · 18 credit hours · 3.33 GPA · President’s List, Spring 2023']
   ],
   expH: 'Programs & experience',
   exp: [
-    ['October 2026 – present','NASA','Community College Aerospace Scholars (NCAS)','Accepted into a NASA program that connects community college students with aerospace career pathways.'],
-    ['May 2026 – Aug 2026','NASA L’SPACE','NASA Proposal Writing and Evaluation Experience (NPWEE)','LUNA-CAST was selected for $10,000 in seed funding.'],
-    ['Sept 2025 – Jan 2026','NASA L’SPACE','Mission Concept Academy',''],
-    ['Member','Professional societies','Professional memberships','American Physical Society (APS)<br>American Astronomical Society (AAS)<br>Society of Physics Students (SPS)']
+    ['October – December 2026','NASA','Community College Aerospace Scholars (NCAS)','Accepted into a NASA program that connects community college students with aerospace career pathways.'],
+    ['May 2026 – Aug 2026','NASA L’SPACE','Proposal Writing and Evaluation Experience (NPWEE)','Instrument Development Team, Engineering Physicist: probes, electric-field sensor and calibration. Modeling and Data Analysis, Computational Scientist: patch-charge modeling, field reconstruction and algorithms. LUNA-CAST was selected for $10,000 in seed funding.'],
+    ['Sept 2025 – Jan 2026','NASA L’SPACE','Mission Concept Academy (MCA)','Began as Astrobiologist on the science team and stepped in as Chief Scientist.'],
+    ['Member','Professional societies','Professional memberships','American Astronomical Society (AAS)<br>American Physical Society (APS)<br>Society of Physics Students (SPS)']
+    // Add once your dates and title are confirmed:
+    // ,['20XX','NASA Marshall Space Flight Center','Visiting student, LUNA-CAST experimental campaign','']
   ],
-  focusH: 'Academic focus',
-  focus: [
+  focusAH: 'Academic focus',
+  focusA: [
     'Gravitational physics and general relativity',
     'Black holes and gravitational waves',
     'Astrophysics and cosmology',
@@ -150,67 +170,77 @@ en: {
   resEyebrow: 'Research experiences', resTitle: 'Research',
   resIntro: 'My research spans black-hole ringdown from gravitational-wave data and instrument planning for lunar dust.',
   res: [
-    ['Ongoing','Kerr ringdown predictions from LIGO–Virgo catalog events','Independent research · Austin, Texas','I calculate Kerr quasinormal-mode ringdown predictions for GW150914, GW200129 and GW170814 using public GWOSC data. I record every input and assumption so each result can be reproduced.','Python · Jupyter · GWOSC · GitHub'],
-    ['Ongoing','LUNA-CAST: Lunar Dust Nowcasting and Forecasting Architecture','NASA L’SPACE NPWEE · NASA Marshall Space Flight Center','I work on instrumentation planning, ultraviolet imaging analysis, optical flow methods, dust tracking and validation of experimental data for a student team developing monitoring and forecasting methods for lunar dust.','Roles: Lead Scientist · Instrumentation Scientist · Data Scientist']],
+    ['October 2026 – present','Kerr ringdown predictions from LIGO–Virgo catalog events','Independent research · Austin, Texas','I calculate Kerr quasinormal-mode ringdown predictions for GW150914, GW200129 and GW170814 using public GWOSC data. I record every input and assumption so each result can be reproduced.','Python · Jupyter · GWOSC · GitHub'],
+    ['September 2026 – present','LUNA-CAST: Lunar Dust Nowcasting and Forecasting Architecture','NASA L’SPACE NPWEE · NASA Marshall Space Flight Center','I serve as Lead Scientist for the science sub-team and as Experimental / Instrumentation Scientist. I specialize in science instrumentation function, measurables and outputs, and I help coordinate the experimental setup with the engineering team and the instrumentation selection for our science goals.','Ultraviolet imaging analysis · Optical flow · Dust tracking · Experimental design','Visit the LUNA-CAST website →','https://lunacast.org/']],
 
   aboutH: 'About me',
   about: [
-    'I am a physics student at Austin Community College, pursuing an Associate in Science in Physics, and I have been admitted to The University of Texas at Dallas for fall 2027. I am based in Austin, Texas, and I am originally from Florida.',
+    'I am a physics student at Austin Community College, pursuing an Associate of Science in Physics, and I have been admitted to The University of Texas at Dallas for fall 2027. I live in Austin, Texas, and moved here from Pensacola, Florida in April 2023.',
     'I conduct independent research on black-hole ringdown. Using public GWOSC data, I compute Kerr quasinormal-mode predictions for GW150914, GW200129 and GW170814, and I document every input and assumption so each result can be reproduced.',
-    'I am a member of LUNA-CAST, a NASA L’SPACE proposal team awarded $10,000 in seed funding for lunar dust research. As Lead Scientist, Instrumentation Scientist and Data Scientist, I work on ultraviolet imaging analysis, optical flow methods, dust tracking and experimental design.',
+    'I am a member of LUNA-CAST, a NASA L’SPACE proposal team awarded $10,000 in seed funding for lunar dust research. As Lead Scientist for the science sub-team and Experimental / Instrumentation Scientist, I work on ultraviolet imaging analysis, optical flow methods, dust tracking and experimental design.',
     'Looking ahead, I am interested in continuing in gravitational physics and black-hole astrophysics through graduate study.'],
-  commH: 'Features',
-  comm: [
-    ['Outreach & media','Featured by Austin Community College and The Cosmic Current']],
+  featH: 'Features',
   contactH: 'Contact',
   contactText: 'Say hello:',
-  foot: '© 2026 Miyauna Copeland.',
+  foot: '© 2026 Miyauna Copeland',
   top: 'Back to top'
 },
 fr: {
   nav: ['Accueil','Formation','Recherche','À propos','Contact'],
-  titles: 'Chercheuse de premier cycle',
+  titles: 'Chercheuse de premier cycle · Physicienne · Astrophysique des ondes gravitationnelles',
   title: 'À l’écoute de la résonance de l’espace-temps.',
   intro: 'Je m’appelle Miyauna (Miya) Copeland, étudiante de premier cycle en physique. J’étudie les derniers instants de la fusion de deux trous noirs. Je calcule des prédictions de modes quasi normaux pour des événements du catalogue LIGO–Virgo et je documente chaque donnée d’entrée et chaque hypothèse.',
-  cta1: 'Suivre mon signal ↓', cta2: 'Ma formation',
-  how: 'Faites glisser un trou noir, puis relâchez : la paire continue d’orbiter. Appuyez sur fusion quand vous voulez qu’ils entrent en collision.',
+  cta1: 'Suivre mon signal ↓', cta2: 'À propos de moi',
+  how: 'Faites glisser la grande paire pour la déplacer, puis relâchez : elle continue d’orbiter. Survolez les petits trous noirs pour envoyer des ondulations dans l’espace-temps. Appuyez sur Fusionner pour voir le chirp et le ringdown.',
+  caption: 'Une illustration, pas une simulation.',
   merge: 'Fusionner',
-  spotH: 'Projet phare : ringdown',
-  spot: ['En cours','Ringdown de trous noirs à partir du catalogue','Un projet de calcul indépendant qui prédit le ringdown de Kerr pour des événements d’ondes gravitationnelles observés (GW150914, GW200129 et GW170814, avec les données publiques du GWOSC). Développé en Python et Jupyter, documenté sur GitHub.','Lire la présentation complète →'],
-  highH: 'Distinctions',
-  hl: [
-    ['Bourse','CSMA AAS Mini Grant','American Astronomical Society'],
-    ['NASA L’SPACE','NPWEE','NASA Proposal Writing and Evaluation Experience']],
-  lunaH: 'LUNA-CAST',
-  luna: ['En cours · 10 K$ de financement NASA','Architecture de prévision de la poussière lunaire','Scientifique principale · Scientifique instrumentation · Scientifique des données. Une équipe étudiante développe des méthodes de suivi et de prévision de la poussière lunaire pour des opérations de surface plus sûres. Je travaille sur la planification instrumentale, l’analyse d’images et la validation des données expérimentales.','Rencontrer l’équipe LUNA-CAST →','https://lunacast.org/team/'],
+
+  focusH: 'Axes de recherche',
+  focusLink: 'Voir ma chronologie de recherche →',
+  focus: [
+    ['01 / Ringdown','Ringdown de Kerr','Après la fusion de deux trous noirs, le nouveau résonne comme une cloche. Je calcule des prédictions de modes quasi normaux de Kerr pour GW150914, GW200129 et GW170814 avec les données publiques du GWOSC.'],
+    ['02 / Instrumentation','LUNA-CAST','Scientifique principale de l’équipe scientifique, je travaille sur la fonction des instruments, les grandeurs mesurables et les sorties pour la recherche sur la poussière lunaire.','Visiter le site de LUNA-CAST →','https://lunacast.org/']],
+
+  peaksH: 'Pics du signal',
+  peaksLink: 'Formation →',
+  peaks: [
+    ['Bourse · 867 $','CSMA AAS Mini Grant','American Astronomical Society'],
+    ['Financement d’équipe · 10 000 $','Financement initial NASA L’SPACE','Obtenu par l’équipe de la proposition LUNA-CAST via le NPWEE.']],
+
+  commH: 'Dans la communauté',
+  memb: ['Associations professionnelles','American Astronomical Society (AAS) · American Physical Society (APS) · Society of Physics Students (SPS)'],
+  feat: ['Médiation et presse','Portraits par l’Austin Community College et The Cosmic Current'],
+  featLine: 'Portraits par l’Austin Community College et The Cosmic Current',
+
   thanksH: 'Remerciements',
   thanks: 'Merci à mes coéquipiers et à notre responsable scientifique (PI), Rishika Porandla, pour la collaboration, la confiance et les longues heures derrière ce travail. LUNA-CAST a été retenu pour 10 000 $ de financement initial via le NASA Proposal Writing and Evaluation Experience (NPWEE) du programme L’SPACE. Nous remercions aussi l’équipe Space Environmental Effects du NASA Marshall Space Flight Center pour les installations, l’expertise technique et les ressources de notre campagne expérimentale.',
+  mentors: '',
 
   honorsH: 'Distinctions',
   honors: [
-    'CSMA AAS Mini Grant',
-    'Financement NASA (10 000 $) via le L’SPACE NPWEE, équipe de la proposition LUNA-CAST',
+    'CSMA AAS Mini Grant (867 $)',
+    'Financement d’équipe NASA L’SPACE (10 000 $), équipe de la proposition LUNA-CAST',
     'Acceptée au NASA Community College Aerospace Scholars, octobre 2026',
-    'Liste du président, Valencia College, printemps 2023',
-    'Poster à l’APS, Atlanta, avril 2027 (à venir)',
-    'Portraits par l’Austin Community College et The Cosmic Current'],
+    'Liste du président, Valencia College, printemps 2023'],
+  conf: 'Poster à l’APS (accepté), Atlanta, avril 2027',
 
   eduEyebrow: 'Orbite de transfert', eduTitle: 'Formation',
-  eduIntro: 'De la Floride à Austin, puis à un baccalauréat à UT Dallas.',
+  eduIntro: 'De Pensacola à Austin, puis à un baccalauréat à UT Dallas.',
   edu: [
-    ['Automne 2027 (prévu)','BS en physique','The University of Texas at Dallas','Richardson, Texas','Admise en transfert.'],
-    ['En cours','Associate in Science en physique','Austin Community College','Austin, Texas',''],
-    ['Automne 2022 – printemps 2023','Cours en vue d’un AS en analyse-programmation informatique','Valencia College','Orlando, Floride','18 crédits · GPA 3,33 · Liste du président, printemps 2023']
+    ['23 août 2027 (prévu)','Baccalauréat en physique (BS)','The University of Texas at Dallas','Richardson, Texas','Admise en transfert.'],
+    ['5 mai 2024 – aujourd’hui','Associate of Science en physique','Austin Community College','Austin, Texas',''],
+    ['17 avril 2023','Déménagement à Austin, Texas','Depuis Pensacola, Floride','',''],
+    ['2022 – 2023','Associate of Science en programmation et analyse informatiques','Valencia College','','Cours terminés · 18 crédits · GPA 3,33 · Liste du président, printemps 2023']
   ],
   expH: 'Programmes et expériences',
   exp: [
-    ['Octobre 2026 – aujourd’hui','NASA','Community College Aerospace Scholars (NCAS)','Acceptée dans un programme de la NASA qui relie les étudiants des community colleges aux carrières aérospatiales.'],
-    ['Mai 2026 – août 2026','NASA L’SPACE','NASA Proposal Writing and Evaluation Experience (NPWEE)','LUNA-CAST a été retenu pour 10 000 $ de financement initial.'],
-    ['Sept. 2025 – janv. 2026','NASA L’SPACE','Mission Concept Academy',''],
-    ['Membre','Sociétés professionnelles','Adhésions professionnelles','American Physical Society (APS)<br>American Astronomical Society (AAS)<br>Society of Physics Students (SPS)']
+    ['Octobre – décembre 2026','NASA','Community College Aerospace Scholars (NCAS)','Acceptée dans un programme de la NASA qui relie les étudiants des community colleges aux carrières aérospatiales.'],
+    ['Mai 2026 – août 2026','NASA L’SPACE','Proposal Writing and Evaluation Experience (NPWEE)','Équipe de développement d’instruments, physicienne-ingénieure : sondes, capteur de champ électrique et étalonnage. Modélisation et analyse de données, scientifique en calcul : modélisation de charges, reconstruction de champ et algorithmes. LUNA-CAST a été retenu pour 10 000 $ de financement initial.'],
+    ['Sept. 2025 – janv. 2026','NASA L’SPACE','Mission Concept Academy (MCA)','Astrobiologiste de l’équipe scientifique au départ, puis scientifique en chef.'],
+    ['Membre','Sociétés professionnelles','Adhésions professionnelles','American Astronomical Society (AAS)<br>American Physical Society (APS)<br>Society of Physics Students (SPS)']
   ],
-  focusH: 'Axes académiques',
-  focus: [
+  focusAH: 'Axes académiques',
+  focusA: [
     'Physique gravitationnelle et relativité générale',
     'Trous noirs et ondes gravitationnelles',
     'Astrophysique et cosmologie',
@@ -220,29 +250,27 @@ fr: {
   resEyebrow: 'Expériences de recherche', resTitle: 'Recherche',
   resIntro: 'Ma recherche couvre le ringdown de trous noirs à partir des ondes gravitationnelles et la planification d’instruments pour la poussière lunaire.',
   res: [
-    ['En cours','Prédictions de ringdown de Kerr à partir du catalogue LIGO–Virgo','Recherche indépendante · Austin, Texas','Je calcule des prédictions de ringdown (modes quasi normaux de Kerr) pour GW150914, GW200129 et GW170814 avec les données publiques du GWOSC. Je consigne chaque donnée et chaque hypothèse pour que chaque résultat soit reproductible.','Python · Jupyter · GWOSC · GitHub'],
-    ['En cours','LUNA-CAST : architecture de prévision de la poussière lunaire','NASA L’SPACE NPWEE · NASA Marshall Space Flight Center','Je travaille sur la planification instrumentale, l’analyse d’images ultraviolettes, le flux optique, le suivi de poussière et la validation des données pour une équipe étudiante qui développe des méthodes de suivi et de prévision de la poussière lunaire.','Rôles : scientifique principale · scientifique instrumentation · scientifique des données']],
+    ['Octobre 2026 – aujourd’hui','Prédictions de ringdown de Kerr à partir du catalogue LIGO–Virgo','Recherche indépendante · Austin, Texas','Je calcule des prédictions de ringdown (modes quasi normaux de Kerr) pour GW150914, GW200129 et GW170814 avec les données publiques du GWOSC. Je consigne chaque donnée et chaque hypothèse pour que chaque résultat soit reproductible.','Python · Jupyter · GWOSC · GitHub'],
+    ['Septembre 2026 – aujourd’hui','LUNA-CAST : architecture de prévision de la poussière lunaire','NASA L’SPACE NPWEE · NASA Marshall Space Flight Center','Je suis scientifique principale de l’équipe scientifique et scientifique expérimentale / instrumentation. Je me spécialise dans la fonction des instruments, les grandeurs mesurables et les sorties, et j’aide à coordonner le montage expérimental avec l’équipe d’ingénierie et le choix des instruments selon nos objectifs scientifiques.','Analyse d’images ultraviolettes · Flux optique · Suivi de poussière · Conception expérimentale','Visiter le site de LUNA-CAST →','https://lunacast.org/']],
 
   aboutH: 'À propos de moi',
   about: [
-    'Je suis étudiante en physique à l’Austin Community College, où je prépare un Associate in Science en physique, et j’ai été admise à The University of Texas at Dallas pour l’automne 2027. Je vis à Austin, au Texas, et je suis originaire de Floride.',
+    'Je suis étudiante en physique à l’Austin Community College, où je prépare un Associate of Science en physique, et j’ai été admise à The University of Texas at Dallas pour l’automne 2027. Je vis à Austin, au Texas, où j’ai déménagé en avril 2023 depuis Pensacola, en Floride.',
     'Je mène une recherche indépendante sur le ringdown des trous noirs. Avec les données publiques du GWOSC, je calcule des prédictions de modes quasi normaux de Kerr pour GW150914, GW200129 et GW170814, et je documente chaque donnée et chaque hypothèse pour que chaque résultat soit reproductible.',
-    'Je fais partie de LUNA-CAST, une équipe de proposition NASA L’SPACE dotée de 10 000 $ de financement initial pour la recherche sur la poussière lunaire. Comme scientifique principale, scientifique instrumentation et scientifique des données, je travaille sur l’analyse d’images ultraviolettes, le flux optique, le suivi de poussière et la conception expérimentale.',
+    'Je fais partie de LUNA-CAST, une équipe de proposition NASA L’SPACE dotée de 10 000 $ de financement initial pour la recherche sur la poussière lunaire. Scientifique principale de l’équipe scientifique et scientifique expérimentale / instrumentation, je travaille sur l’analyse d’images ultraviolettes, le flux optique, le suivi de poussière et la conception expérimentale.',
     'À l’avenir, je souhaite poursuivre en physique gravitationnelle et en astrophysique des trous noirs par des études supérieures.'],
-  commH: 'Presse',
-  comm: [
-    ['Médiation et presse','Portraits par l’Austin Community College et The Cosmic Current']],
+  featH: 'Presse',
   contactH: 'Contact',
   contactText: 'Écrivez-moi :',
-  foot: '© 2026 Miyauna Copeland.',
+  foot: '© 2026 Miyauna Copeland',
   top: 'Haut de page'
 }};
 const EMAIL = 'copelandmiya958@gmail.com';
 const LINKS = [                            // [label, url]; empty urls are hidden
-  ['LinkedIn','https://www.linkedin.com/feed/foryou/'],   // <-- swap for your profile URL
-  ['GitHub','https://github.com/miyacopeland'],           // <-- confirm your username
+  ['LinkedIn','https://www.linkedin.com/feed/foryou/'],   // <-- swap for your public profile URL (linkedin.com/in/...)
+  ['GitHub','https://github.com/miyacopeland'],
   ['ORCID','https://orcid.org/0009-0005-7592-6021'],
-  ['CV (PDF)','cv.pdf']
+  ['CV (PDF)','Miyauna-Copeland-CV.pdf']                  // <-- add once your CV is final
 ];
 
 // ---------- PAGES ----------
@@ -258,10 +286,12 @@ const pairs = a => '<div class="grid">' + a.map(([eb,p]) =>
 const head = (e, t, i) => `<div class="head"><span class="eyebrow">${e}</span><h1>${t}</h1><p class="lede">${i}</p></div>`;
 const ul = a => `<ul class="list">${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
 const tlRow = (d, inner) => `<div class="tl"><time>${d}</time><article class="card">${inner}</article></div>`;
-const resCard = ([d, t, org, desc, small]) =>
-  `<article class="card stack"><span class="eyebrow">${d}</span><h3>${t}</h3><p class="org">${org}</p><p>${desc}</p>${small ? `<p class="small">${small}</p>` : ''}</article>`;
+const resCard = ([d, t, org, desc, small, lt, lh]) =>
+  `<article class="card stack"><span class="eyebrow">${d}</span><h3>${t}</h3><p class="org">${org}</p><p>${desc}</p>${small ? `<p class="small">${small}</p>` : ''}${lk(lt, lh)}</article>`;
 const linkRow = () => LINKS.filter(l => l[1]).map(([n,u]) =>
   `<a class="btn" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('');
+const honorsList = t => t.honors.concat(SHOW_FEATURES ? [t.featLine] : [], SHOW_CONFERENCE ? [t.conf] : []);
+const featCards = t => SHOW_FEATURES ? [t.feat] : [];
 
 function draw() {
   const t = T[lang];
@@ -278,28 +308,28 @@ function draw() {
 
   const views = {
     home: `<section class="hero"><p class="titles">${t.titles}</p><h1>${t.title}</h1><p style="max-width:44rem">${t.intro}</p>
-      <div class="actions"><button class="yellow" id="follow">${t.cta1}</button><a class="btn" href="#education">${t.cta2}</a></div>
-      <div class="bottom"><p class="note">${t.how}</p></div></section>
-      <div class="rowhead"><h2 id="focus">${t.spotH}</h2><a href="#research">${t.spot[3]}</a></div>
-      <div class="grid" style="grid-template-columns:1fr">${card([t.spot[0], t.spot[1], t.spot[2]])}</div>
-      <h2>${t.highH}</h2><div class="grid">${t.hl.map(card).join('')}</div>
-      <h2>${t.lunaH}</h2>
-      <div class="grid" style="grid-template-columns:1fr">${card(t.luna)}</div>
-      <h2>${t.thanksH}</h2><div class="card static"><p>${t.thanks}</p></div>`,
+      <div class="actions"><button class="yellow" id="follow">${t.cta1}</button><a class="btn" href="#about">${t.cta2}</a></div>
+      <div class="bottom"><p class="note">${t.how}</p><p class="fine">${t.caption}</p></div></section>
+      <div class="rowhead"><h2 id="focus">${t.focusH}</h2><a href="#research">${t.focusLink}</a></div>
+      <div class="grid">${t.focus.map(card).join('')}</div>
+      <div class="rowhead"><h2>${t.peaksH}</h2><a href="#education">${t.peaksLink}</a></div>
+      <div class="grid">${t.peaks.map(card).join('')}</div>
+      <h2>${t.commH}</h2>${pairs([t.memb].concat(featCards(t)))}
+      <h2>${t.thanksH}</h2><div class="card static"><p>${t.thanks}</p>${t.mentors ? `<p>${t.mentors}</p>` : ''}</div>`,
 
     education: head(t.eduEyebrow, t.eduTitle, t.eduIntro)
       + t.edu.map(([d, deg, sch, place, note]) => tlRow(d,
-          `<h3>${deg}</h3><p class="org">${sch}</p><p>${place}</p>${note ? `<p class="small">${note}</p>` : ''}`)).join('')
+          `<h3>${deg}</h3><p class="org" ${place || note ? '' : 'style="margin-bottom:0!important"'}>${sch}</p>${place ? `<p>${place}</p>` : ''}${note ? `<p class="small">${note}</p>` : ''}`)).join('')
       + `<h2>${t.expH}</h2>`
       + t.exp.map(([d, org, title, note]) => tlRow(d,
           `<h3>${title}</h3><p class="org" ${note ? '' : 'style="margin-bottom:0!important"'}>${org}</p>${note ? `<p>${note}</p>` : ''}`)).join('')
-      + `<h2>${t.honorsH}</h2><div class="card">${ul(t.honors)}</div>`
-      + `<h2>${t.focusH}</h2><div class="card">${ul(t.focus)}</div>`,
+      + `<h2>${t.honorsH}</h2><div class="card">${ul(honorsList(t))}</div>`
+      + `<h2>${t.focusAH}</h2><div class="card">${ul(t.focusA)}</div>`,
 
     research: head(t.resEyebrow, t.resTitle, t.resIntro) + t.res.map(resCard).join(''),
 
-    about: `<h2>${t.aboutH}</h2>${t.about.map(p => `<div class="card stack"><p style="color:var(--ink)">${p}</p></div>`).join('')}
-      <h2>${t.commH}</h2>${pairs(t.comm)}`,
+    about: `<h2>${t.aboutH}</h2>${t.about.map(p => `<div class="card stack"><p style="color:var(--ink)">${p}</p></div>`).join('')}`
+      + (SHOW_FEATURES ? `<h2>${t.featH}</h2>${pairs([t.feat])}` : ''),
 
     contact: `<h2>${t.contactH}</h2><div class="card"><p>${t.contactText} <a href="mailto:${EMAIL}">${EMAIL}</a></p><div class="links">${linkRow()}</div></div>`
   };
