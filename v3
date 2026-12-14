@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miyauna Copeland | Physics Student · Gravitational Waves</title>
+<meta name="description" content="Personal site of Miyauna Copeland, physics student at Austin Community College studying black hole ringdown with gravitational-wave data.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Miyauna Copeland | Physics Student">
+<meta property="og:description" content="Listening to the ring of spacetime: black hole ringdown research.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%2307070c'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23ff8fa3'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+/* ---- change colors here ---- */
+:root{--bg:#07070c;--card:#17121f;--ink:#fbf5ee;--dim:#c9bcc4;--teal:#ff8fa3;--violet:#ffb38a;--yellow:#ffd65a;--line:#3a2c3f}
+html{background:var(--bg);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:1.05rem/1.6 Karla,system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+
+/* background canvas: one fixed layer behind every page */
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;touch-action:pan-y;pointer-events:auto;transition:opacity .6s}
+body:not([data-page="home"]) canvas{opacity:.3;pointer-events:none}
+
+.wrap{max-width:60rem;margin:auto;padding:0 1.25rem 1.25rem;pointer-events:none}
+.wrap a,.wrap button,.wrap .card,.wrap .time,.wrap input,footer{pointer-events:auto}
+
+header{position:sticky;top:.6rem;z-index:10;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1rem;margin-top:.6rem;padding:.55rem 1.2rem;border:1px solid var(--line);border-radius:2rem;background:rgba(23,18,31,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:auto}
+.name{font:2.2rem/1 'Reenie Beanie',cursive;color:var(--ink)}
+.name:hover{text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center}
+nav a{color:var(--dim);padding:.1rem 0;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink);text-decoration:none}
+nav a[aria-current]{color:var(--yellow);border-bottom-color:var(--yellow)}
+button{font:inherit;cursor:pointer;background:none;color:var(--ink);border:1px solid var(--dim);border-radius:2rem;padding:.6rem 1.3rem;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px)}
+.lang{padding:.1rem .7rem}
+.yellow{background:var(--yellow);border-color:var(--yellow);color:#1a1630;font-weight:700}
+.btn{display:inline-block;border:1px solid var(--dim);border-radius:2rem;padding:.6rem 1.3rem;color:var(--ink);transition:transform .2s}
+.btn:hover{transform:translateY(-2px);text-decoration:none}
+
+main{animation:pf .5s ease both}
+@keyframes pf{from{opacity:0;transform:translateY(16px)}}
+
+.hero{text-align:center;padding:2rem 0 1rem;min-height:calc(100svh - 6rem);display:flex;flex-direction:column;align-items:center}
+.hero .bottom{margin-top:auto;padding-bottom:1.2rem}
+.titles{color:var(--teal);letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:.5rem 0 1rem;text-shadow:0 2px 20px #000}
+h2{margin:3rem 0 1rem}
+.hero p{text-shadow:0 1px 12px #000}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:1.5rem}
+.note{font:1.6rem/1.2 'Reenie Beanie',cursive;color:var(--violet);text-align:center;margin:0 0 .8rem}
+.eyebrow{display:block;color:var(--teal);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.card{background:rgba(23,18,31,.88);border:1px solid var(--line);border-radius:1rem;padding:1.2rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.card h3{margin:0 0 .4rem}
+.card p{margin:0;color:var(--dim)}
+.time{border-left:2px solid var(--violet);padding-left:1.2rem;background:rgba(7,7,12,.55);border-radius:0 .6rem .6rem 0}
+.time p{margin:.6rem 0}
+.links{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1rem}
+footer{margin-top:4rem;padding:2rem 0;border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:.9rem}
+footer a{margin:0 .4rem}
+@media (prefers-reduced-motion:reduce){main{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body data-page="home">
+<canvas id="sky" role="img" aria-label="Two black holes bending a spacetime grid, with a gravitational-wave signal below"></canvas>
+<div class="wrap">
+  <header>
+    <a class="name" href="#home">miyauna copeland</a>
+    <nav id="nav" aria-label="Main"></nav>
+  </header>
+  <main id="page"></main>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+// ---------- YOUR WORDS (English, then French) ----------
+const T = {
+en: {
+  nav: ['Home','Education','Research','About Me','Contact'],
+  titles: 'Researcher · Physicist · Gravitational Wave Explorer',
+  title: 'Listening to the ring of spacetime.',
+  intro: 'I’m Miyauna, a physics student at Austin Community College, studying how black holes ring after they merge.',
+  follow: 'Follow my signal ↓', about: 'About me',
+  how: 'Drag a black hole to move it. Let go and the pair spirals together. Tap after the merger to restart.',
+  merge: 'Merge them for me',
+  caption: 'An illustration, not a simulation.',
+  focusH: 'Research focus',
+  focus: [
+    ['01 / Ringdown','Kerr ringdown','After two black holes merge, the new one rings like a struck bell. I study that ringing.'],
+    ['02 / Data','The events','GW150914, GW200129 and GW170814, using public GWOSC data.'],
+    ['03 / Imaging','LUNA-CAST','Ultraviolet imaging analysis, optical flow and dust tracking for a lunar dust project.']],
+  timeline: 'See my research timeline →',
+  peaksH: 'Signal peaks', edu: 'Education →',
+  peaks: [
+    ['Grant','AAS Mini Grant','Awarded to support my research.'],
+    ['Conference','APS poster','Atlanta, April 2027 (upcoming)']],
+  commH: 'In community',
+  comm: [
+    ['Professional memberships','American Astronomical Society (AAS), American Physical Society (APS), Society of Physics Students (SPS)'],
+    ['Outreach & media','Featured by ACC and The Cosmic Current']],
+  education: [
+    ['Planned: fall 2027','BS in Physics, UT Dallas (transfer)'],
+    ['Current','AS in Physics, Austin Community College']],
+  research: [
+    ['April 2027 (upcoming)','Poster at APS, Atlanta, Georgia'],
+    ['Current','Independent research: Kerr ringdown with GW150914, GW200129 and GW170814'],
+    ['Current','LUNA-CAST: ultraviolet imaging analysis, optical flow methods, dust tracking and experimental design']],
+  aboutText: 'I’m a physics student based in Austin, Texas, originally from Florida.',
+  contactText: 'Say hello:',
+  cv: 'Download my CV',
+  foot: '© 2026 Miyauna Copeland · Looking up, asking questions.',
+  top: 'Back to top'
+},
+fr: {
+  nav: ['Accueil','Formation','Recherche','À propos','Contact'],
+  titles: 'Chercheuse · Physicienne · Exploratrice des ondes gravitationnelles',
+  title: 'À l’écoute de la résonance de l’espace-temps.',
+  intro: 'Je m’appelle Miyauna, étudiante en physique à l’Austin Community College. J’étudie comment les trous noirs résonnent après leur fusion.',
+  follow: 'Suivre mon signal ↓', about: 'À propos de moi',
+  how: 'Faites glisser un trou noir. Relâchez-le et la paire se rapproche en spirale. Touchez après la fusion pour recommencer.',
+  merge: 'Fusionnez-les pour moi',
+  caption: 'Une illustration, pas une simulation.',
+  focusH: 'Axes de recherche',
+  focus: [
+    ['01 / Ringdown','Ringdown de Kerr','Après la fusion de deux trous noirs, le nouveau résonne comme une cloche. J’étudie ce signal.'],
+    ['02 / Données','Les événements','GW150914, GW200129 et GW170814, avec les données publiques du GWOSC.'],
+    ['03 / Imagerie','LUNA-CAST','Analyse d’images ultraviolettes, flux optique et suivi de poussière pour un projet sur la poussière lunaire.']],
+  timeline: 'Voir ma chronologie de recherche →',
+  peaksH: 'Pics du signal', edu: 'Formation →',
+  peaks: [
+    ['Bourse','AAS Mini Grant','Obtenue pour soutenir ma recherche.'],
+    ['Conférence','Poster à l’APS','Atlanta, avril 2027 (à venir)']],
+  commH: 'Dans la communauté',
+  comm: [
+    ['Associations professionnelles','American Astronomical Society (AAS), American Physical Society (APS), Society of Physics Students (SPS)'],
+    ['Médiation et presse','Portraits par l’ACC et The Cosmic Current']],
+  education: [
+    ['Prévu : automne 2027','BS en physique, UT Dallas (transfert)'],
+    ['En cours','AS en physique, Austin Community College']],
+  research: [
+    ['Avril 2027 (à venir)','Poster à l’APS, Atlanta, Géorgie'],
+    ['En cours','Recherche indépendante : ringdown de Kerr avec GW150914, GW200129 et GW170814'],
+    ['En cours','LUNA-CAST : analyse d’images ultraviolettes, flux optique, suivi de poussière et conception expérimentale']],
+  aboutText: 'Étudiante en physique à Austin, au Texas, je suis originaire de Floride.',
+  contactText: 'Écrivez-moi :',
+  cv: 'Télécharger mon CV',
+  foot: '© 2026 Miyauna Copeland · Lever les yeux, poser des questions.',
+  top: 'Haut de page'
+}};
+const EMAIL = 'your.email@example.com';   // <-- add yours
+const LINKS = [                            // <-- fill in; empty ones are hidden
+  ['LinkedIn',''], ['GitHub',''], ['ORCID',''], ['CV (PDF)','cv.pdf']
+];
+
+// ---------- PAGES ----------
+const IDS = ['home','education','research','about','contact'];
+const $ = id => document.getElementById(id);
+let lang = 'en', sim;
+const cards = a => '<div class="grid">' + a.map(c => c.length === 3
+  ? `<div class="card"><span class="eyebrow">${c[0]}</span><h3>${c[1]}</h3><p>${c[2]}</p></div>`
+  : `<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('') + '</div>';
+const timeline = a => '<div class="time">' + a.map(([w,p]) => `<p><strong>${w}</strong><br>${p}</p>`).join('') + '</div>';
+const linkRow = () => LINKS.filter(l => l[1]).map(([n,u]) =>
+  `<a class="btn" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('');
+
+function draw() {
+  const t = T[lang];
+  const here = IDS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  document.documentElement.lang = lang;
+  document.body.dataset.page = here;
+  document.title = 'Miyauna Copeland | ' + t.nav[IDS.indexOf(here)];
+  $('nav').innerHTML = IDS.map((id,i) => `<a href="#${id}" ${id===here?'aria-current="page"':''}>${t.nav[i]}</a>`).join('')
+    + `<button class="lang" id="swap" aria-label="Switch language">${lang === 'en' ? 'FR' : 'EN'}</button>`;
+  $('swap').onclick = () => { lang = lang === 'en' ? 'fr' : 'en'; draw(); };
+  $('foot').innerHTML = `<p>${t.foot}</p><a href="#home" onclick="scrollTo({top:0})">${t.top}</a>`;
+
+  const views = {
+    home: `<section class="hero"><p class="titles">${t.titles}</p><h1>${t.title}</h1><p>${t.intro}</p>
+      <div class="actions"><button class="yellow" id="follow">${t.follow}</button><a class="btn" href="#about">${t.about}</a></div>
+      <div class="bottom"><p class="note">${t.how}</p><button id="auto">${t.merge}</button></div></section>
+      <h2 id="focus">${t.focusH}</h2>${cards(t.focus)}<p><a href="#research">${t.timeline}</a></p>
+      <h2>${t.peaksH}</h2>${cards(t.peaks)}<p><a href="#education">${t.edu}</a></p>
+      <h2>${t.commH}</h2>${cards(t.comm)}`,
+    education: `<h2>${t.nav[1]}</h2>${timeline(t.education)}`,
+    research: `<h2>${t.nav[2]}</h2>${timeline(t.research)}`,
+    about: `<h2>${t.nav[3]}</h2><div class="card"><p>${t.aboutText}</p></div>`,
+    contact: `<h2>${t.nav[4]}</h2><div class="card"><p>${t.contactText} <a href="mailto:${EMAIL}">${EMAIL}</a></p><div class="links">${linkRow()}</div></div>`
+  };
+  const pg = $('page');
+  pg.innerHTML = views[here];
+  pg.style.animation = 'none'; pg.offsetHeight; pg.style.animation = '';
+  if (here === 'home') {
+    $('follow').onclick = () => $('focus').scrollIntoView({behavior:'smooth'});
+    $('auto').onclick = () => sim.merge();
+  }
+}
+
+// ---------- BLACK HOLES + CHIRP (an illustration, not a simulation) ----------
+function blackHoles(c) {
+  const g = c.getContext('2d');
+  const stars = Array.from({length:220}, () => [Math.random(), Math.random(), Math.random()*1.4+.3]);
+  let W = 1, H = 1, D = 1;
+  let sep = 1, angle = 0, held = null, falling = false, ring = 0, wave = [];
+  const home = () => document.body.dataset.page === 'home';
+
+  const size = () => {
+    D = Math.min(devicePixelRatio || 1, 2);
+    W = c.clientWidth; H = c.clientHeight;
+    c.width = Math.round(W*D); c.height = Math.round(H*D);
+  };
+  size(); addEventListener('resize', size);
+
+  const reset = () => { ring = 0; sep = 1; wave = []; falling = false; };
+  const baseR = () => Math.min(W*.32, 170);
+
+  function holes() {
+    const cx = W/2, cy = H*.6, reach = baseR()*sep;
+    if (ring) return [[cx, cy, 36]];
+    const dx = Math.cos(angle)*reach, dy = Math.sin(angle)*reach*.45;
+    return [[cx+dx, cy+dy, 26], [cx-dx, cy-dy, 20]];
+  }
+  c.onpointerdown = e => {
+    if (!home()) return;
+    if (ring) { reset(); return; }
+    held = e.pointerId; c.setPointerCapture(held); falling = false;
+  };
+  c.onpointermove = e => {
+    if (held !== e.pointerId) return;
+    const x = e.clientX - W/2, y = (e.clientY - H*.6)/.45;
+    sep = Math.max(.25, Math.min(1.4, Math.hypot(x,y)/baseR()));
+    angle = Math.atan2(y,x);
+  };
+  c.onpointerup = c.onpointercancel = () => { if (held !== null) { held = null; falling = true; } };
+
+  function tick() {
+    let h = 0;
+    if (ring) { ring++; h = Math.exp(-ring/35)*Math.sin(ring*.7); }
+    else if (held === null) {
+      angle += .015/Math.pow(sep, 1.5);
+      if (falling) { sep -= .0016/Math.pow(sep, 2); if (sep <= .18) { ring = 1; falling = false; } }
+      if (falling || ring) h = Math.sin(angle*2)*Math.min(1, .3/sep);
+    }
+    wave.push(h); if (wave.length > W/2) wave.shift();
+
+    const bh = holes();
+    g.setTransform(D,0,0,D,0,0);
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = '#fff2e6';
+    for (const [sx, sy, r] of stars) g.fillRect(sx*W, sy*H, r, r);
+
+    const cx = W/2, cy = H*.6;
+    const amp = ring ? 14*Math.exp(-ring/90) : 9*Math.min(1, .4/sep);
+    const phase = ring ? ring*.25 : angle*2;
+    const warp = (x, y) => {
+      for (const [hx, hy, R] of bh) {
+        const dx = hx-x, dy = hy-y, pull = Math.min(.6, R*R*1.6/(dx*dx+dy*dy+R*R));
+        x += dx*pull; y += dy*pull;
+      }
+      const dx = x-cx, dy = y-cy, d = Math.hypot(dx, dy)+1;
+      const w = amp*Math.sin(d/24 - phase)*Math.min(1, d/120);
+      return [x + dx/d*w, y + dy/d*w];
+    };
+    const line = (x0, y0, x1, y1) => {
+      const n = Math.ceil(Math.hypot(x1-x0, y1-y0)/14);
+      g.beginPath();
+      for (let i = 0; i <= n; i++) g.lineTo(...warp(x0+(x1-x0)*i/n, y0+(y1-y0)*i/n));
+      g.stroke();
+    };
+    g.strokeStyle = 'rgba(255,143,163,.28)'; g.lineWidth = 1;
+    for (let x = 0; x <= W; x += 44) line(x, 0, x, H);
+    for (let y = 0;
