@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Miyauna Copeland</title>
+<meta name="description" content="Black-hole ringdown from gravitational-wave data and instrumentation for lunar dust research, by Miyauna Copeland.">
+<link rel="canonical" href="https://miyacopeland.github.io/research.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Research | Miyauna Copeland">
+<meta property="og:description" content="What the final moments of a black-hole merger can tell us.">
+<meta property="og:url" content="https://miyacopeland.github.io/research.html">
+<meta property="og:image" content="https://miyacopeland.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%2307070c'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23ff8fa3'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* standalone page: no canvas, so give it a quiet starfield */
+  body{background:
+    radial-gradient(1.5px 1.5px at 12% 18%,#fff2e6 50%,transparent 51%),
+    radial-gradient(1px 1px at 28% 62%,#fff2e6 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 46% 30%,#fff2e6 50%,transparent 51%),
+    radial-gradient(1px 1px at 63% 78%,#fff2e6 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 81% 22%,#fff2e6 50%,transparent 51%),
+    radial-gradient(1px 1px at 92% 55%,#fff2e6 50%,transparent 51%),
+    radial-gradient(ellipse at 70% 0%,#1d1530 0,var(--bg) 60%);
+    background-attachment:fixed}
+  .page{max-width:60rem;margin:auto;padding:0 1.25rem 1.25rem}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <a class="name" href="index.html#home">miyauna copeland</a>
+    <nav aria-label="Main">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#education">Education</a>
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="head">
+      <span class="eyebrow">Research</span>
+      <h1>What the final moments of a merger can tell us.</h1>
+      <p class="lede">My research interests span gravitational physics, black-hole astrophysics, and planetary surface environments. I approach these questions through computational analysis and experimental investigation, with an emphasis on connecting theoretical predictions to measurable physical behavior.</p>
+    </div>
+
+    <h2>Black-hole ringdown</h2>
+    <div class="card stack">
+      <p>When two black holes merge, the resulting remnant settles toward a stable Kerr state through a process known as ringdown. During this stage, it emits gravitational waves with characteristic oscillation frequencies and damping times determined by its mass and spin.</p>
+      <p>My independent computational research examines Kerr quasinormal-mode (QNM) predictions in the context of publicly available gravitational-wave observations. I investigate how remnant properties influence theoretical ringdown behavior and how those predictions relate to catalog measurements.</p>
+      <p class="principle"><b>Guiding principle.</b> A theoretical prediction is not an observational measurement. I keep model-derived quantities, catalog parameters, and observational results distinct throughout the analysis.</p>
+    </div>
+
+    <h2>Computational Approach</h2>
+    <div class="card stack">
+      <p><span class="tag">Ongoing</span>Independent Research · October 2026–present</p>
+      <ol class="steps">
+        <li><b>Event selection.</b> Identify gravitational-wave events using publicly available catalog information from the Gravitational Wave Open Science Center (GWOSC).</li>
+        <li><b>Remnant characterization.</b> Use catalog remnant mass, spin, and redshift parameters as inputs for theoretical calculations.</li>
+        <li><b>QNM calculations.</b> Calculate Kerr (2,2,0) quasinormal-mode frequencies and damping times using the Python <code>qnm</code> package.</li>
+        <li><b>Frame conversion.</b> Apply source-frame to detector-frame conversions using catalog redshift information.</li>
+        <li><b>Reproducibility.</b> Maintain event-specific Jupyter notebooks and document computational methods, assumptions, and results through GitHub.</li>
+      </ol>
+    </div>
+
+    <h2>Gravitational-wave case studies</h2>
+    <div class="grid">
+      <div class="card"><h3>GW150914</h3><p>The first direct detection of gravitational waves from a binary black-hole merger.</p></div>
+      <div class="card"><h3>GW200129</h3><p>A binary black-hole merger examined through its catalog remnant parameters and predicted ringdown properties.</p></div>
+      <div class="card"><h3>GW170814</h3><p>A binary black-hole merger observed by three gravitational-wave detectors.</p></div>
+    </div>
+
+    <h2>Experimental research and instrumentation</h2>
+    <div class="card stack">
+      <p><span class="tag">Ongoing</span><b>LUNA-CAST: Lunar Dust Nowcasting and Forecasting Architecture</b></p>
+      <p><i>Lead Scientist |Instrumentation Scientist| Data Scientist</i></p>
+      <p>LUNA-CAST is an interdisciplinary research initiative investigating lunar dust behavior and the development of monitoring and forecasting methods for lunar surface operations. My work connects scientific objectives with experimental requirements, instrumentation, computational analysis, and data interpretation.</p>
+      <p><b>My contributions include:</b></p>
+      <ul class="list">
+        <li>Translating scientific objectives into measurable quantities, instrument functions, and expected experimental outputs.</li>
+        <li>Supporting experimental planning and measurement strategies for laboratory investigations of lunar dust under ultraviolet illumination and simulated lunar conditions.</li>
+        <li>Contributing computational image-analysis workflows, including optical-flow analysis and particle tracking, to investigate dust movement and surface behavior.</li>
+        <li>Supporting data validation, experimental documentation, campaign logbooks, and reporting tools.</li>
+        <li>Coordinating scientific considerations across instrumentation and engineering activities to maintain consistency between research objectives and project architecture.</li>
+      </ul>
+      <p style="margin-top:1rem">The LUNA-CAST proposal was selected as a Phase I winner through NASA’s L’SPACE NPWEE competition, receiving $10,000 in seed funding for the project team.</p>
+      <p style="margin-top:.8rem"><a href="https://lunacast.org/team/miyauna-copeland/" target="_blank" rel="noopener">View my LUNA-CAST profile →</a></p>
+    </div>
+
+    <h2>Previous research programs</h2>
+    <p class="lede" style="margin-bottom:1rem">My earlier research experiences include interdisciplinary mission concept development and proposal design through NASA’s L’SPACE program.</p>
+
+    <div class="card stack">
+      <h3>NASA L’SPACE Mission Concept Academy (MCA)</h3>
+      <p class="org"><i>Chief Scientist · Fall 2025</i></p>
+      <p>Served as Chief Scientist for a student-developed mission concept investigating the scientific potential of Martian subsurface cave environments. Collaborated with the student Lead Systems Engineer to connect science objectives with engineering requirements, mission risks, schedule, and cost.</p>
+      <p style="margin-top:.8rem"><a href="https://www.lspace.asu.edu/mission-concept-academy" target="_blank" rel="noopener">Learn about MCA →</a></p>
+    </div>
+
+    <div class="card stack">
+      <h3>NASA L’SPACE Proposal Writing and Evaluation Experience (NPWEE)</h3>
+      <p class="org"><i>Instrumentation / Computational Scientist · Summer 2026</i></p>
+      <p>Contributed scientific and technical content to the LUNA-CAST proposal, collaborating across science and engineering disciplines to develop an experimental and computational research architecture.</p>
+      <p style="margin-top:.8rem"><a href="https://www.lspace.asu.edu/proposal-writing-academy" target="_blank" rel="noopener">Learn about NPWEE →</a></p>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Miyauna Copeland.</p>
+    <a href="index.html#home">Back to home</a>
+  </footer>
+</div>
+</body>
+</html>
