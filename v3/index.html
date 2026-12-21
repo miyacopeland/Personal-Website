@@ -172,7 +172,8 @@ en: {
   res: [
     ['October 2026 – present','Kerr ringdown predictions from LIGO–Virgo catalog events','Independent research · Austin, Texas','I calculate Kerr quasinormal-mode ringdown predictions for GW150914, GW200129 and GW170814 using public GWOSC data. I record every input and assumption so each result can be reproduced.','Python · Jupyter · GWOSC · GitHub'],
     ['September 2026 – present','LUNA-CAST: Lunar Dust Nowcasting and Forecasting Architecture','NASA L’SPACE NPWEE · NASA Marshall Space Flight Center','I serve as Lead Scientist for the science sub-team and as Experimental / Instrumentation Scientist. I specialize in science instrumentation function, measurables and outputs, and I help coordinate the experimental setup with the engineering team and the instrumentation selection for our science goals.','Ultraviolet imaging analysis · Optical flow · Dust tracking · Experimental design','Visit the LUNA-CAST website →','https://lunacast.org/'],
-    ['November 2026 – present','Lunar Grounding Challenge (NASA)','Team entry in preparation','I serve as Computational Scientist on the science subteam and as Mission Operations Specialist in programmatics. Science covers the lunar environment, plasma and charge transport, regolith properties, dust mobilization and computational modeling. Programmatics covers the concept of operations, human factors, mission assurance, risk and requirements tracking, and proposal organization.','Computational modeling · Literature review · Risk and requirements tracking']],
+    ['November 2026 – present','Lunar Grounding Challenge (NASA)','Team entry in preparation','I serve as Computational Scientist on the science subteam and as Mission Operations Specialist in programmatics. Science covers the lunar environment, plasma and charge transport, regolith properties, dust mobilization and computational modeling. Programmatics covers the concept of operations, human factors, mission assurance, risk and requirements tracking, and proposal organization.','Computational modeling · Literature review · Risk and requirements tracking'],
+    ['April 14, 2027','APS Global Physics Summit · Poster #342 (accepted)','Atlanta, Georgia','LUNA-CAST Phase 1A: Experimental Design for Lunar Dust Nowcasting and Forecasting Architecture. Poster Session II: Instrument and Measurement Science (GIMS), sponsored by the APS Topical Group on Instrument and Measurement Science.']],
 
   aboutH: 'About me',
   about: [
@@ -252,7 +253,8 @@ fr: {
   res: [
     ['Octobre 2026 – aujourd’hui','Prédictions de ringdown de Kerr à partir du catalogue LIGO–Virgo','Recherche indépendante · Austin, Texas','Je calcule des prédictions de ringdown (modes quasi normaux de Kerr) pour GW150914, GW200129 et GW170814 avec les données publiques du GWOSC. Je consigne chaque donnée et chaque hypothèse pour que chaque résultat soit reproductible.','Python · Jupyter · GWOSC · GitHub'],
     ['Septembre 2026 – aujourd’hui','LUNA-CAST : architecture de prévision de la poussière lunaire','NASA L’SPACE NPWEE · NASA Marshall Space Flight Center','Je suis scientifique principale de l’équipe scientifique et scientifique expérimentale / instrumentation. Je me spécialise dans la fonction des instruments, les grandeurs mesurables et les sorties, et j’aide à coordonner le montage expérimental avec l’équipe d’ingénierie et le choix des instruments selon nos objectifs scientifiques.','Analyse d’images ultraviolettes · Flux optique · Suivi de poussière · Conception expérimentale','Visiter le site de LUNA-CAST →','https://lunacast.org/'],
-    ['Novembre 2026 – aujourd’hui','Lunar Grounding Challenge (NASA)','Participation de l’équipe en préparation','Je suis scientifique en calcul de l’équipe scientifique et spécialiste des opérations de mission en programmatique. La science couvre l’environnement lunaire, le plasma et le transport de charges, les propriétés du régolithe, la mobilisation de la poussière et la modélisation numérique. La programmatique couvre le concept d’opérations, les facteurs humains, l’assurance mission, le suivi des risques et des exigences, et l’organisation de la proposition.','Modélisation numérique · Revue de littérature · Suivi des risques et des exigences']],
+    ['Novembre 2026 – aujourd’hui','Lunar Grounding Challenge (NASA)','Participation de l’équipe en préparation','Je suis scientifique en calcul de l’équipe scientifique et spécialiste des opérations de mission en programmatique. La science couvre l’environnement lunaire, le plasma et le transport de charges, les propriétés du régolithe, la mobilisation de la poussière et la modélisation numérique. La programmatique couvre le concept d’opérations, les facteurs humains, l’assurance mission, le suivi des risques et des exigences, et l’organisation de la proposition.','Modélisation numérique · Revue de littérature · Suivi des risques et des exigences'],
+    ['14 avril 2027','APS Global Physics Summit · Poster n° 342 (accepté)','Atlanta, Géorgie','LUNA-CAST Phase 1A : conception expérimentale pour une architecture de prévision de la poussière lunaire. Session de posters II : Instrument and Measurement Science (GIMS), parrainée par le groupe thématique de l’APS sur l’instrumentation et la science de la mesure.']],
 
   aboutH: 'À propos de moi',
   about: [
@@ -346,6 +348,8 @@ function blackHoles(c) {
   const g = c.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let W = 1, H = 1, D = 1, rot = 0;
+  let dragging = false;
+  addEventListener('selectstart', e => { if (dragging) e.preventDefault(); });
   let sep = 1, angle = 0, held = null, falling = false, ring = 0, wave = [];
 
   const stars = Array.from({length:300}, () => [Math.random()*Math.PI*2, Math.sqrt(Math.random()), Math.random()*1.4+.3]);
@@ -384,22 +388,23 @@ function blackHoles(c) {
     if (e.button > 0 || !free(e)) return;
     if (ring) { reset(); return; }
     if (!nearHole(e.clientX, e.clientY)) return;
-    held = e.pointerId; falling = false;
+    held = e.pointerId; falling = false; dragging = true;
     document.documentElement.style.cursor = 'grabbing';
   });
   addEventListener('pointermove', e => {
     mouse = {x:e.clientX, y:e.clientY};
     if (held === e.pointerId) {
       const x = e.clientX - W/2, y = (e.clientY - H*.6)/.45;
-      sep = Math.max(.25, Math.min(1.4, Math.hypot(x,y)/baseR()));
+      sep = Math.max(.12, Math.min(1.4, Math.hypot(x,y)/baseR()));
       angle = Math.atan2(y,x);
+      if (sep <= .18) { held = null; falling = false; ring = 1; document.documentElement.style.cursor = ''; }  // dragged together: merge
     } else if (held === null && e.pointerType === 'mouse') {
       document.documentElement.style.cursor = (free(e) && !ring && nearHole(e.clientX, e.clientY)) ? 'grab' : '';
     }
   });
   const release = e => { if (held === e.pointerId) { held = null; document.documentElement.style.cursor = ''; } };
-  addEventListener('pointerup', release);
-  addEventListener('pointercancel', release);
+  addEventListener('pointerup', e => { dragging = false; release(e); });
+  addEventListener('pointercancel', e => { dragging = false; release(e); });
   addEventListener('touchmove', e => { if (held !== null) e.preventDefault(); }, {passive:false});
   document.addEventListener('pointerleave', () => { mouse = {x:-999, y:-999}; });
 
