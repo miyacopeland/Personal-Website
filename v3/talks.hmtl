@@ -62,7 +62,7 @@
     <div class="head">
       <span class="eyebrow">Conference presentations</span>
       <h1>Talks and posters.</h1>
-      <p class="lede">Conference presentations of research I have contributed to.</p>
+      <p class="lede">Team presentations of LUNA-CAST research. I contribute as a co-author.</p>
     </div>
 
     <h2>Recent &amp; upcoming</h2>
@@ -81,7 +81,7 @@
     <article class="card stack">
       <span class="eyebrow">April 14, 2027</span>
       <h3>LUNA-CAST Phase 1A: Experimental Design for Lunar Dust Nowcasting and Forecasting Architecture</h3>
-      <p class="org">Presented by Rishika Porandla</p>
+      <p class="org">Led and presented by Rishika Porandla, Principal Investigator</p>
 
       <dl class="meta">
         <div><dt>Date</dt><dd>April 14, 2027<br>12:15 – 2:15 PM</dd></div>
@@ -93,7 +93,7 @@
       <p>Electrostatic mobilization of lunar dust presents a challenge for sustained lunar exploration, as fine regolith particles can contaminate spacesuits, solar arrays, and scientific instruments. Although laboratory studies support the patch charge model, which attributes dust motion to localized charging within interparticle microcavities, observed particle mobilization is insufficiently characterized for predictive lunar dust monitoring. LUNA-CAST addresses this gap through a staged laboratory sensing approach. In Phase 1A at NASA Marshall Space Flight Center, we use vacuum ultraviolet (VUV) illumination and high-magnification imaging to investigate mobilization of NUW-LHT-5M, a high-fidelity lunar highland and south polar regolith simulant. By characterizing incident VUV illumination and observing particle motion under controlled vacuum conditions, Phase 1A aims to establish a repeatable baseline for VUV-induced dust mobilization, informing future investigations of photoelectric charging and the development of predictive lunar dust-monitoring capabilities. This initial effort prioritizes feasibility and calibration to support synchronized measurements and the identification of dust-lofting thresholds that support technical risk reduction for long-term lunar environmental monitoring and surface exploration.</p>
 
       <h3 style="margin-top:1rem">Authors</h3>
-      <p>Rishika Porandla (presenter), Cailin Stauffer, Miyauna Copeland, Jennifer Reyes, Catherine Funcion, Priyanka Cingirikonda, Anna Hulett, Jenan Alsaeed, Shagun Sain, Ethan Phan, Srija Tamidela</p>
+      <p><strong>Rishika Porandla (presenter)</strong>, Cailin Stauffer, Miyauna Copeland, Jennifer Reyes, Catherine Funcion, Priyanka Cingirikonda, Anna Hulett, Jenan Alsaeed, Shagun Sain, Ethan Phan, Srija Tamidela</p>
       <p class="small">Rishika Porandla (Princeton University), Cailin Stauffer (The University of Alabama), Miyauna Copeland (Austin Community College), Jennifer Reyes (ASRC FEDERAL), Catherine Funcion (Colorado State University - Global), Priyanka Cingirikonda (Cornell University), Anna Hulett (Southwestern University), Jenan Alsaeed (University of Florida), Shagun Sain (Texas A&amp;M University), Ethan Phan (University of California Santa Barbara), Srija Tamidela (Villanova)</p>
 
       <h3 style="margin-top:1rem">Funding acknowledgement</h3>
@@ -107,18 +107,7 @@
       <p class="updated">Last updated December 2026</p>
     </article>
 
-    <h2>My role</h2>
-    <div class="card stack">
-      <div class="authors">
-        <div class="dot" aria-hidden="true"></div>
-        <div>
-          <h3>Miyauna Copeland</h3>
-          <p>Co-author · Lead Scientist, LUNA-CAST</p>
-          <p class="small">Poster presented by Rishika Porandla, Principal Investigator.</p>
-        </div>
-      </div>
-      <p style="margin-top:.8rem"><a href="research.html">More about my research →</a></p>
-    </div>
+    <p class="small" style="margin-top:1rem">This poster is led and presented by Rishika Porandla. I am a co-author and contribute as Lead Scientist on the science sub-team. <a href="https://lunacast.org/" target="_blank" rel="noopener">Visit the LUNA-CAST website →</a></p>
   </main>
 
   <footer>
