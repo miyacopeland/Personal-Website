@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talks and Posters | Miyauna Copeland</title>
+<meta name="description" content="Conference talks and posters by Miyauna Copeland, including LUNA-CAST at the APS Global Physics Summit.">
+<link rel="canonical" href="https://miyacopeland.github.io/talks.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Talks and Posters | Miyauna Copeland">
+<meta property="og:description" content="Conference presentations on lunar dust instrumentation and gravitational-wave ringdown.">
+<meta property="og:url" content="https://miyacopeland.github.io/talks.html">
+<meta property="og:image" content="https://miyacopeland.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%2307070c'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23ff8fa3'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* standalone page: no canvas, so give it a quiet starfield */
+  body{background:
+    radial-gradient(1.5px 1.5px at 12% 18%,#fff2e6 50%,transparent 51%),
+    radial-gradient(1px 1px at 28% 62%,#fff2e6 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 46% 30%,#fff2e6 50%,transparent 51%),
+    radial-gradient(1px 1px at 63% 78%,#fff2e6 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 81% 22%,#fff2e6 50%,transparent 51%),
+    radial-gradient(1px 1px at 92% 55%,#fff2e6 50%,transparent 51%),
+    radial-gradient(ellipse at 70% 0%,#1d1530 0,var(--bg) 60%);
+    background-attachment:fixed}
+  .page{max-width:60rem;margin:auto;padding:0 1.25rem 1.25rem}
+  .talk-list{display:grid;gap:.8rem;margin:0;padding:0;list-style:none}
+  .talk-list a.card{display:block;color:inherit}
+  .talk-list a.card:hover{text-decoration:none}
+  .talk-list .when{color:var(--teal);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+  .talk-list h3{margin:.2rem 0 .3rem}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin:1rem 0}
+  .meta div{border-left:2px solid var(--line);padding-left:.8rem}
+  .meta dt{color:var(--teal);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .2rem}
+  .meta dd{margin:0;color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+  .chips span{border:1px solid var(--line);border-radius:2rem;padding:.15rem .7rem;font-size:.82rem;color:var(--dim)}
+  .authors{display:flex;gap:1rem;align-items:center}
+  .authors .dot{flex:none;width:3rem;height:3rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8fa3,#3a2c3f 75%)}
+  .authors h3{margin:0}
+  .updated{color:var(--dim);font-size:.85rem;margin-top:1rem}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <a class="name" href="index.html#home">miyauna copeland</a>
+    <nav aria-label="Main">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#education">Education</a>
+      <a href="research.html">Research</a>
+      <a href="talks.html" aria-current="page">Conferences</a>
+      <a href="index.html#about">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="head">
+      <span class="eyebrow">Conference presentations</span>
+      <h1>Talks and posters.</h1>
+      <p class="lede">Conference presentations of research I have contributed to.</p>
+    </div>
+
+    <h2>Recent &amp; upcoming</h2>
+    <ul class="talk-list">
+      <li>
+        <a class="card" href="#aps-2027">
+          <span class="when">April 14, 2027 · Upcoming</span>
+          <h3>LUNA-CAST Phase 1A: Experimental Design for Lunar Dust Nowcasting and Forecasting Architecture</h3>
+          <p>Poster #340 · APS Global Physics Summit · Atlanta, Georgia</p>
+        </a>
+      </li>
+    </ul>
+
+    <!-- ===== Talk detail ===== -->
+    <h2 id="aps-2027">Poster #340</h2>
+    <article class="card stack">
+      <span class="eyebrow">April 14, 2027</span>
+      <h3>LUNA-CAST Phase 1A: Experimental Design for Lunar Dust Nowcasting and Forecasting Architecture</h3>
+      <p class="org">Presented by Rishika Porandla</p>
+
+      <dl class="meta">
+        <div><dt>Date</dt><dd>April 14, 2027<br>12:15 – 2:15 PM</dd></div>
+        <div><dt>Event</dt><dd>American Physical Society (APS) Global Physics Summit<br>Poster Session II: Instrument and Measurement Science (GIMS)</dd></div>
+        <div><dt>Location</dt><dd>Georgia World Congress Center<br>Building B, Exhibit Hall<br>Atlanta, Georgia</dd></div>
+      </dl>
+
+      <h3>Abstract</h3>
+      <p>Electrostatic mobilization of lunar dust presents a challenge for sustained lunar exploration, as fine regolith particles can contaminate spacesuits, solar arrays, and scientific instruments. Although laboratory studies support the patch charge model, which attributes dust motion to localized charging within interparticle microcavities, observed particle mobilization is insufficiently characterized for predictive lunar dust monitoring. LUNA-CAST addresses this gap through a staged laboratory sensing approach. In Phase 1A at NASA Marshall Space Flight Center, we use vacuum ultraviolet (VUV) illumination and high-magnification imaging to investigate mobilization of NUW-LHT-5M, a high-fidelity lunar highland and south polar regolith simulant. By characterizing incident VUV illumination and observing particle motion under controlled vacuum conditions, Phase 1A aims to establish a repeatable baseline for VUV-induced dust mobilization, informing future investigations of photoelectric charging and the development of predictive lunar dust-monitoring capabilities. This initial effort prioritizes feasibility and calibration to support synchronized measurements and the identification of dust-lofting thresholds that support technical risk reduction for long-term lunar environmental monitoring and surface exploration.</p>
+
+      <h3 style="margin-top:1rem">Authors</h3>
+      <p>Rishika Porandla (presenter), Cailin Stauffer, Miyauna Copeland, Jennifer Reyes, Catherine Funcion, Priyanka Cingirikonda, Anna Hulett, Jenan Alsaeed, Shagun Sain, Ethan Phan, Srija Tamidela</p>
+      <p class="small">Rishika Porandla (Princeton University), Cailin Stauffer (The University of Alabama), Miyauna Copeland (Austin Community College), Jennifer Reyes (ASRC FEDERAL), Catherine Funcion (Colorado State University - Global), Priyanka Cingirikonda (Cornell University), Anna Hulett (Southwestern University), Jenan Alsaeed (University of Florida), Shagun Sain (Texas A&amp;M University), Ethan Phan (University of California Santa Barbara), Srija Tamidela (Villanova)</p>
+
+      <h3 style="margin-top:1rem">Funding acknowledgement</h3>
+      <p class="small">We extend our gratitude to the Lucy Student Pipeline Accelerator and Competency Program (L’SPACE) NASA Proposal Writing and Evaluation Experience (NPWEE) for providing us with $10,000 in seed funding to support this experiment. Further, we are also grateful to the Space Environmental Effects Team at NASA Marshall Space Flight Center for providing the facilities, technical expertise, and resources to facilitate our experimental campaign.</p>
+
+      <p class="small">The session is sponsored by the APS Topical Group on Instrument and Measurement Science (GIMS).</p>
+
+      <div class="chips" aria-label="Topics">
+        <span>Granular Matter</span><span>Imaging</span><span>Sensing</span><span>Measurement</span><span>Geophysics</span>
+      </div>
+      <p class="updated">Last updated December 2026</p>
+    </article>
+
+    <h2>My role</h2>
+    <div class="card stack">
+      <div class="authors">
+        <div class="dot" aria-hidden="true"></div>
+        <div>
+          <h3>Miyauna Copeland</h3>
+          <p>Co-author · Lead Scientist, LUNA-CAST</p>
+          <p class="small">Poster presented by Rishika Porandla, Principal Investigator.</p>
+        </div>
+      </div>
+      <p style="margin-top:.8rem"><a href="research.html">More about my research →</a></p>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Miyauna Copeland.</p>
+    <a href="index.html#home">Back to home</a>
+  </footer>
+</div>
+</body>
+</html>
