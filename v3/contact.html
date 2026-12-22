@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Miyauna Copeland</title>
+<meta name="description" content="Get in touch with Miyauna Copeland about research collaboration, advice, or instrumentation and mission concepts.">
+<link rel="canonical" href="https://miyacopeland.github.io/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact | Miyauna Copeland">
+<meta property="og:description" content="Let's talk about the physics.">
+<meta property="og:url" content="https://miyacopeland.github.io/contact.html">
+<meta property="og:image" content="https://miyacopeland.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%2307070c'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23ff8fa3'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* standalone page: no canvas, so give it a quiet starfield */
+  body{background:
+    radial-gradient(1.5px 1.5px at 12% 18%,#fff2e6 50%,transparent 51%),
+    radial-gradient(1px 1px at 28% 62%,#fff2e6 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 46% 30%,#fff2e6 50%,transparent 51%),
+    radial-gradient(1px 1px at 63% 78%,#fff2e6 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 81% 22%,#fff2e6 50%,transparent 51%),
+    radial-gradient(1px 1px at 92% 55%,#fff2e6 50%,transparent 51%),
+    radial-gradient(ellipse at 70% 0%,#1d1530 0,var(--bg) 60%);
+    background-attachment:fixed}
+  .page{max-width:60rem;margin:auto;padding:0 1.25rem 1.25rem}
+  .form{display:grid;gap:.8rem}
+  .form label{display:grid;gap:.3rem;color:var(--dim);font-size:.9rem}
+  .form input,.form select,.form textarea{font:inherit;color:var(--ink);background:rgba(7,7,12,.6);border:1px solid var(--line);border-radius:.7rem;padding:.65rem .8rem;width:100%}
+  .form select option{background:#17121f;color:var(--ink)}
+  .form input::placeholder,.form textarea::placeholder{color:var(--dim);opacity:.7}
+  .form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--yellow);outline-offset:1px}
+  .form .row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+  @media (max-width:640px){.form .row{grid-template-columns:1fr}}
+  .form button{justify-self:start;cursor:pointer}
+  .form button.yellow{background:var(--yellow);border-color:var(--yellow);color:#1a1630;font-weight:700}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <a class="name" href="index.html#home">miyauna copeland</a>
+    <nav aria-label="Main">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#education">Education</a>
+      <a href="research.html">Research</a>
+      <a href="talks.html">Conferences</a>
+      <a href="index.html#about">About</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="head">
+      <span class="eyebrow">Contact</span>
+      <h1>Let’s talk about the physics.</h1>
+      <p class="lede">Feel free to reach out. I’m always glad to hear from fellow students and researchers, and I welcome advice and help as I keep learning.</p>
+    </div>
+
+    <h2>Find me online</h2>
+    <div class="card stack">
+      <p>Email: <a href="mailto:copelandmiya958@gmail.com">copelandmiya958@gmail.com</a></p>
+      <div class="links">
+        <a class="btn" href="https://www.linkedin.com/in/miyauna-copeland-aa10552ab/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/miyacopeland" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://orcid.org/0009-0005-7592-6021" target="_blank" rel="noopener">ORCID</a>
+      </div>
+    </div>
+
+    <h2>Send a message</h2>
+    <div class="card stack">
+      <form class="form" action="https://formsubmit.co/copelandmiya958@gmail.com" method="POST">
+        <div class="row">
+          <label>Name<input name="name" placeholder="Your name" required></label>
+          <label>Email<input name="email" type="email" placeholder="you@example.com" required></label>
+        </div>
+        <div class="row">
+          <label>Affiliation (optional)<input name="affiliation" placeholder="School, lab, or organization"></label>
+          <label>Topic
+            <select name="topic">
+              <option>Research collaboration</option>
+              <option>Advice or feedback</option>
+              <option>Instrumentation or mission concept</option>
+              <option>Something else</option>
+            </select>
+          </label>
+        </div>
+        <label>Message<textarea name="message" rows="6" placeholder="Write your message here" required></textarea></label>
+        <input type="hidden" name="_next" value="https://miyacopeland.github.io/contact.html">
+        <button class="btn yellow" type="submit">Send message</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Miyauna Copeland.</p>
+    <a href="index.html#home">Back to home</a>
+  </footer>
+</div>
+</body>
+</html>
