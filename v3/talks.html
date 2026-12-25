@@ -17,7 +17,7 @@
 <style>
 /* site styles (same as index.html) */
 /* ---- change colors here ---- */
-:root{--bg:#07070c;--card:#17121f;--ink:#fbf5ee;--dim:#c9bcc4;--teal:#ff8fa3;--violet:#ffb38a;--yellow:#ffd65a;--line:#3a2c3f}
+:root{--bg:#0a0706;--card:#17121f;--ink:#fdf3ea;--dim:#d1bfb2;--teal:#ff9f5a;--violet:#f4c27a;--yellow:#9be3ff;--line:#43302a;--cr:28,18,15;--ar:255,159,90;--glow:#2e1a10}
 html{background:var(--bg);scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font:1.05rem/1.6 Karla,system-ui,sans-serif}
@@ -29,7 +29,7 @@ body:not([data-page="home"])
 .wrap{max-width:60rem;margin:auto;padding:0 1.25rem 1.25rem;pointer-events:none}
 .wrap a,.wrap button,.wrap .card,.wrap .tl time,footer{pointer-events:auto}
 
-header{position:sticky;top:.6rem;z-index:10;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1rem;margin-top:.6rem;padding:.55rem 1.2rem;border:1px solid var(--line);border-radius:2rem;background:rgba(23,18,31,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:auto}
+header{position:sticky;top:.6rem;z-index:10;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1rem;margin-top:.6rem;padding:.55rem 1.2rem;border:1px solid var(--line);border-radius:2rem;background:rgba(var(--cr),.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:auto}
 .name{font:2.2rem/1 'Reenie Beanie',cursive;color:var(--ink)}
 .name:hover{text-decoration:none}
 nav{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center}
@@ -67,8 +67,8 @@ h2{margin:3rem 0 1rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
 
 /* every card lifts on hover (except .static) */
-.card{background:rgba(23,18,31,.88);border:1px solid var(--line);border-radius:1rem;padding:1.2rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-.card:hover{transform:translateY(-5px);border-color:var(--teal);box-shadow:0 14px 32px -14px rgba(255,143,163,.45)}
+.card{background:rgba(var(--cr),.88);border:1px solid var(--line);border-radius:1rem;padding:1.2rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-5px);border-color:var(--teal);box-shadow:0 14px 32px -14px rgba(var(--ar),.45)}
 .card.static:hover{transform:none;border-color:var(--line);box-shadow:none}
 .card h3{margin:0 0 .4rem}
 .card p{margin:0;color:var(--dim)}
@@ -86,8 +86,6 @@ h2{margin:3rem 0 1rem}
 .meta div{border-left:2px solid var(--line);padding-left:.8rem}
 .meta dt{color:var(--teal);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .2rem}
 .meta dd{margin:0;color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
-.chips span{border:1px solid var(--line);border-radius:2rem;padding:.15rem .7rem;font-size:.82rem;color:var(--dim)}
 footer{margin-top:4rem;padding:2rem 0 4rem;border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:.9rem}
 footer a{margin:0 .4rem}
 @media (max-width:640px){.tl{grid-template-columns:1fr;gap:.3rem}.tl time{padding-top:0}}
@@ -102,7 +100,7 @@ footer a{margin:0 .4rem}
     radial-gradient(1px 1px at 63% 78%,#fff2e6 50%,transparent 51%),
     radial-gradient(1.5px 1.5px at 81% 22%,#fff2e6 50%,transparent 51%),
     radial-gradient(1px 1px at 92% 55%,#fff2e6 50%,transparent 51%),
-    radial-gradient(ellipse at 70% 0%,#1d1530 0,var(--bg) 60%);
+    radial-gradient(ellipse at 70% 0%,var(--glow) 0,var(--bg) 60%);
     background-attachment:fixed}
   .page{max-width:60rem;margin:auto;padding:0 1.25rem 1.25rem}
   .talk-list{display:grid;gap:.8rem;margin:0;padding:0;list-style:none}
@@ -114,9 +112,16 @@ footer a{margin:0 .4rem}
   .meta div{border-left:2px solid var(--line);padding-left:.8rem}
   .meta dt{color:var(--teal);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .2rem}
   .meta dd{margin:0;color:var(--ink)}
-  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
-  .chips span{border:1px solid var(--line);border-radius:2rem;padding:.15rem .7rem;font-size:.82rem;color:var(--dim)}
-  .authors{display:flex;gap:1rem;align-items:center}
+  .scribble{font:2.1rem/1.45 'Reenie Beanie',cursive;color:var(--violet);margin:.2rem 0 0}
+  .scribble i{font-style:normal;color:var(--yellow);margin:0 .55em;font-size:.7em;vertical-align:.12em}
+  .scribble.sm{font-size:1.5rem;margin-top:1rem}
+  details{margin-top:1rem;border-top:1px solid var(--line);padding-top:.7rem}
+  details summary{cursor:pointer;color:var(--teal);font-weight:600;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"+";display:inline-block;width:1.2rem;color:var(--yellow)}
+  details[open] summary::before{content:"–"}
+  details p{margin-top:.6rem!important}
+    .authors{display:flex;gap:1rem;align-items:center}
   .authors .dot{flex:none;width:3rem;height:3rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8fa3,#3a2c3f 75%)}
   .authors h3{margin:0}
   .updated{color:var(--dim);font-size:.85rem;margin-top:1rem}
@@ -172,16 +177,15 @@ footer a{margin:0 .4rem}
 
       <h3 style="margin-top:1rem">Authors</h3>
       <p><strong>Rishika Porandla (presenter)</strong>, Cailin Stauffer, Miyauna Copeland, Jennifer Reyes, Catherine Funcion, Priyanka Cingirikonda, Anna Hulett, Jenan Alsaeed, Shagun Sain, Ethan Phan, Srija Tamidela</p>
-      <p class="small">Rishika Porandla (Princeton University), Cailin Stauffer (The University of Alabama), Miyauna Copeland (Austin Community College), Jennifer Reyes (ASRC FEDERAL), Catherine Funcion (Colorado State University - Global), Priyanka Cingirikonda (Cornell University), Anna Hulett (Southwestern University), Jenan Alsaeed (University of Florida), Shagun Sain (Texas A&amp;M University), Ethan Phan (University of California Santa Barbara), Srija Tamidela (Villanova)</p>
+      <details><summary>Author affiliations</summary>
+      <p class="small">Rishika Porandla (Princeton University), Cailin Stauffer (The University of Alabama), Miyauna Copeland (Austin Community College), Jennifer Reyes (ASRC FEDERAL), Catherine Funcion (Colorado State University - Global), Priyanka Cingirikonda (Cornell University), Anna Hulett (Southwestern University), Jenan Alsaeed (University of Florida), Shagun Sain (Texas A&amp;M University), Ethan Phan (University of California Santa Barbara), Srija Tamidela (Villanova)</p></details>
 
-      <h3 style="margin-top:1rem">Funding acknowledgement</h3>
-      <p class="small">We extend our gratitude to the Lucy Student Pipeline Accelerator and Competency Program (L’SPACE) NASA Proposal Writing and Evaluation Experience (NPWEE) for providing us with $10,000 in seed funding to support this experiment. Further, we are also grateful to the Space Environmental Effects Team at NASA Marshall Space Flight Center for providing the facilities, technical expertise, and resources to facilitate our experimental campaign.</p>
+      <details><summary>Funding acknowledgement</summary>
+      <p class="small">We extend our gratitude to the Lucy Student Pipeline Accelerator and Competency Program (L’SPACE) NASA Proposal Writing and Evaluation Experience (NPWEE) for providing us with $10,000 in seed funding to support this experiment. Further, we are also grateful to the Space Environmental Effects Team at NASA Marshall Space Flight Center for providing the facilities, technical expertise, and resources to facilitate our experimental campaign.</p></details>
 
       <p class="small">The session is sponsored by the APS Topical Group on Instrument and Measurement Science (GIMS).</p>
 
-      <div class="chips" aria-label="Topics">
-        <span>Granular Matter</span><span>Imaging</span><span>Sensing</span><span>Measurement</span><span>Geophysics</span>
-      </div>
+      <p class="scribble sm" aria-label="Topics">Granular Matter<i>✦</i>Imaging<i>✦</i>Sensing<i>✦</i>Measurement<i>✦</i>Geophysics</p>
       <p class="updated">Last updated December 24, 2026</p>
     </article>
 
