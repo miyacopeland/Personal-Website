@@ -205,7 +205,7 @@ en: {
   intH: 'Interests',
   ints: ['Black holes','Gravitational waves','General relativity','Lunar dust','Instrumentation','Computational physics'],
   talksH: 'On the horizon', talksLink: 'All conferences →', stubTop: 'Next signal', stubDays: 'days to go', stubDone: 'presented',
-  beyondH: 'Beyond the lab',
+  beyondH: 'Beyond the lab', beyondLink: 'See photos →',
   beyond: [['Languages','I speak conversational French and I’m working toward B2. Try the FR button to see this site en français.']],
 
   thanksH: 'Thank you',
@@ -300,8 +300,8 @@ en: {
     tags: ['Granular Matter','Imaging','Sensing','Measurement','Geophysics'],
     updated: 'Last updated December 24, 2026'},
 
-  mediaEyebrow: 'Snapshots', mediaTitle: 'Me, Tux and a lot of food.',
-  mediaIntro: 'A little montage: the vet clinic, the dog who supervises everything, and whatever I was eating at the time.',
+  mediaEyebrow: 'Media', mediaTitle: 'Beyond the lab.',
+  mediaIntro: 'What I get up to outside of physics: time outdoors, good food, and appreciating other cultures.',
   mediaEmpty: 'Photos coming soon.',
 
   aboutH: 'About me',
@@ -346,7 +346,7 @@ fr: {
   intH: 'Centres d’intérêt',
   ints: ['Trous noirs','Ondes gravitationnelles','Relativité générale','Poussière lunaire','Instrumentation','Physique numérique'],
   talksH: 'À l’horizon', talksLink: 'Toutes les conférences →', stubTop: 'Prochain signal', stubDays: 'jours restants', stubDone: 'présenté',
-  beyondH: 'En dehors du labo',
+  beyondH: 'En dehors du labo', beyondLink: 'Voir les photos →',
   beyond: [['Langues','Je parle français de façon conversationnelle et je travaille vers le niveau B2. Essayez le bouton EN / FR pour voir ce site en anglais.']],
 
   thanksH: 'Remerciements',
@@ -439,8 +439,8 @@ fr: {
     tags: ['Matière granulaire','Imagerie','Détection','Mesure','Géophysique'],
     updated: 'Dernière mise à jour : 24 décembre 2026'},
 
-  mediaEyebrow: 'Instantanés', mediaTitle: 'Moi, Tux et beaucoup de nourriture.',
-  mediaIntro: 'Un petit montage : la clinique vétérinaire, le chien qui supervise tout, et ce que j’étais en train de manger.',
+  mediaEyebrow: 'Médias', mediaTitle: 'En dehors du labo.',
+  mediaIntro: 'Ce que je fais en dehors de la physique : du temps dehors, de la bonne cuisine et l’appréciation d’autres cultures.',
   mediaEmpty: 'Photos à venir.',
 
   aboutH: 'À propos de moi',
@@ -459,16 +459,12 @@ fr: {
 // Leave a caption as '' for no caption. A photo that isn't uploaded simply doesn't show.
 const PHOTO_DIR = 'photos/';   // folder inside v3 that holds the pictures (use '' for the main folder)
 const PHOTOS = [
-  ['image000005.jpg', '', ''],
-  ['IMG_5872.jpeg', '', ''],
-  ['3513541127685635705.jpg', '', ''],
-  ['IMG_0434.jpeg', '', ''],
-  ['IMG_1693248708667.jpeg', '', ''],
-  ['IMG_0063.jpeg', '', ''],
-  ['IMG_0082.jpeg', '', ''],
-  ['IMG_4293.jpeg', '', ''],
-  ['image000000.jpg', '', ''],
-  ['IMG_2831.jpeg', '', '']
+  ['Celebrating Bangladeshi culture.jpeg', 'Celebrating Bangladeshi culture',  'Célébrer la culture bangladaise'],
+  ['hiking.jpg',                           'Out on a hike',                    'En randonnée'],
+  ['lady-bird-lake-caneoing.jpg',          'Canoeing on Lady Bird Lake',       'En canoë sur le lac Lady Bird'],
+  ['irish-pub!.jpg',                       'At an Irish pub',                  'Dans un pub irlandais'],
+  ['ramen.jpeg',                           'Ramen',                            'Ramen'],
+  ['sushi.jpeg',                           'Sushi',                            'Sushi']
 ];
 function mediaErr(img) {
   img.closest('figure').remove();
@@ -548,7 +544,7 @@ function draw() {
       <div class="grid">${t.focus.map(card).join('')}</div>
       <div class="rowhead"><h2>${t.peaksH}</h2><a href="#education">${t.peaksLink}</a></div>
       <div class="grid">${t.peaks.map(card).join('')}</div>
-      <h2>${t.beyondH}</h2>${pairs(t.beyond.concat(featCards(t)))}
+      <div class="rowhead"><h2>${t.beyondH}</h2><a href="#media">${t.beyondLink}</a></div>${pairs(t.beyond.concat(featCards(t)))}
       <h2>${t.thanksH}</h2><div class="card static"><p>${t.thanks}</p>${t.mentors ? `<p>${t.mentors}</p>` : ''}</div>
       <h2>${t.contactH}</h2><div class="icons">${iconRow()}</div>`,
 
@@ -567,7 +563,7 @@ function draw() {
       + `<h2>${t.confUpH}</h2><article class="card stack"><span class="eyebrow">${t.confTalk.when} · ${t.confTalk.status}</span><h3>${t.confTalk.title}</h3><p class="org">${t.confTalk.num} · ${t.confTalk.presenter}</p><dl class="meta">${t.confTalk.meta.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><h3>${t.confTalk.abstractH}</h3><p>${t.confTalk.abstract}</p><h3 style="margin-top:1rem">${t.confTalk.authorsH}</h3><p>${t.confTalk.authors}</p><details><summary>${t.confTalk.affilH}</summary><p class="small">${t.confTalk.affil}</p></details><details><summary>${t.confTalk.fundH}</summary><p class="small">${t.confTalk.fund}</p></details><p class="small">${t.confTalk.note}</p><div class="floaters sm">${t.confTalk.tags.map(x => `<span>${x}</span>`).join('')}</div><p class="small">${t.confTalk.updated}</p></article>`,
 
     media: head(t.mediaEyebrow, t.mediaTitle, t.mediaIntro)
-      + `<div class="montage">${PHOTOS.map(([f, en, fr]) => { const c = lang === 'en' ? en : fr; return `<figure><img src="${PHOTO_DIR}${f}" alt="${c || 'Photo'}" onerror="mediaErr(this)">${c ? `<figcaption>${c}</figcaption>` : ''}</figure>`; }).join('')}</div><p class="lede" id="mediaEmpty" hidden>${t.mediaEmpty}</p>`,
+      + `<div class="montage">${PHOTOS.map(([f, en, fr]) => { const c = lang === 'en' ? en : fr; return `<figure><img src="${encodeURI(PHOTO_DIR + f)}" alt="${c || 'Photo'}" onerror="mediaErr(this)">${c ? `<figcaption>${c}</figcaption>` : ''}</figure>`; }).join('')}</div><p class="lede" id="mediaEmpty" hidden>${t.mediaEmpty}</p>`,
 
     about: `<h2>${t.aboutH}</h2>${t.about.map(p => `<div class="card stack"><p style="color:var(--ink)">${p}</p></div>`).join('')}`
       + (SHOW_FEATURES ? `<h2>${t.featH}</h2>${pairs([t.feat])}` : ''),
