@@ -583,7 +583,7 @@ function draw() {
   $('nav').innerHTML = IDS.map((id,i) => id === 'home' ? '' : `<a href="#${id}" ${id===here?'aria-current="page"':''}>${t.nav[i]}</a>`).join('')
     + `<button class="lang" id="swap" aria-label="Switch language">${lang === 'en' ? 'FR' : 'EN'}</button>`;
   $('swap').onclick = () => { lang = lang === 'en' ? 'fr' : 'en'; draw(); };
-  $('foot').innerHTML = `<p>${t.foot}</p><a href="#home" onclick="scrollTo({top:0})">${t.top}</a>`;
+  $('foot').innerHTML = `<p>${t.foot}</p><a href="#" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'})">${t.top}</a>`;
 
   const views = {
     home: `<section class="hero"><p class="titles">${t.titles}</p><h1>${t.title}</h1><p style="max-width:44rem">${t.intro}</p>
