@@ -128,8 +128,9 @@ ul.meta li:before{content:'— ';color:var(--teal)}
 .rpic figcaption{color:var(--dim);font-size:.82rem;padding:.5rem .3rem .1rem;text-align:center}
 @media (max-width:760px){.split,.split.flip{grid-template-columns:1fr}.split.flip .rpic{order:0}}
 /* media montage (floating cards + viewer) */
-.montage{columns:3 15rem;column-gap:1.4rem;padding:.8rem 0 1rem}
-.montage figure{break-inside:avoid;margin:0 0 1.6rem;padding:.55rem .55rem .5rem;background:rgba(var(--cr),.92);border:1px solid var(--line);border-radius:.6rem;box-shadow:0 14px 30px -16px #000;cursor:zoom-in;pointer-events:auto;rotate:var(--r,0deg);animation:drift 6s ease-in-out infinite alternate;transition:rotate .3s ease,scale .3s ease,border-color .25s ease}
+.montage{display:flex;gap:1.4rem;align-items:flex-start;padding:.8rem 0 1rem}
+.mcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:1.6rem}
+.montage figure{margin:0;padding:.55rem .55rem .5rem;background:rgba(var(--cr),.92);border:1px solid var(--line);border-radius:.6rem;box-shadow:0 14px 30px -16px #000;cursor:zoom-in;pointer-events:auto;rotate:var(--r,0deg);animation:drift 6s ease-in-out infinite alternate;transition:rotate .3s ease,scale .3s ease,border-color .25s ease}
 .montage figure:nth-child(4n+1){--r:-1.6deg}
 .montage figure:nth-child(4n+2){--r:1.2deg;animation-duration:7.4s;animation-delay:-2s}
 .montage figure:nth-child(4n+3){--r:-.6deg;animation-duration:6.6s;animation-delay:-4s}
@@ -685,7 +686,7 @@ function draw() {
       + `<h2>${t.confUpH}</h2><article class="card stack"><span class="eyebrow">${t.confTalk.when} · ${t.confTalk.status}</span><h3>${t.confTalk.title}</h3><p class="org">${t.confTalk.num} · ${t.confTalk.presenter}</p><dl class="meta">${t.confTalk.meta.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><h3>${t.confTalk.abstractH}</h3><p>${t.confTalk.abstract}</p><h3 style="margin-top:1rem">${t.confTalk.authorsH}</h3><p>${t.confTalk.authors}</p><details><summary>${t.confTalk.affilH}</summary><p class="small">${t.confTalk.affil}</p></details><details><summary>${t.confTalk.fundH}</summary><p class="small">${t.confTalk.fund}</p></details><p class="small">${t.confTalk.note}</p><div class="floaters sm">${t.confTalk.tags.map(x => `<span>${x}</span>`).join('')}</div>${lk(lang === 'en' ? 'APS Global Physics Summit 2027: official website →' : 'APS Global Physics Summit 2027 : site officiel →', 'https://www.aps.org/events/2027/summit')}<p class="small">${t.confTalk.updated}</p></article>`,
 
     media: head(t.mediaEyebrow, t.mediaTitle, t.mediaIntro)
-      + `<div class="montage">${PHOTOS.map(([f, cEn, cFr, dEn, dFr]) => { const c = lang === 'en' ? cEn : cFr, d = lang === 'en' ? dEn : dFr; return `<figure data-cap="${c.replace(/"/g,'&quot;')}" data-desc="${d.replace(/"/g,'&quot;')}"><img src="${encodeURI(PHOTO_DIR + f)}" alt="${c || 'Photo'}" onerror="mediaErr(this)"><button class="view" type="button">${t.view}</button></figure>`; }).join('')}</div><p class="lede" id="mediaEmpty" hidden>${t.mediaEmpty}</p>`,
+      + `<div class="montage">${PHOTOS.map(([f, cEn, cFr, dEn, dFr], idx) => { const c = lang === 'en' ? cEn : cFr, d = lang === 'en' ? dEn : dFr; return `<figure data-i="${idx}" data-cap="${c.replace(/"/g,'&quot;')}" data-desc="${d.replace(/"/g,'&quot;')}"><img src="${encodeURI(PHOTO_DIR + f)}" alt="${c || 'Photo'}" decoding="async" onerror="mediaErr(this)"><button class="view" type="button">${t.view}</button></figure>`; }).join('')}</div><p class="lede" id="mediaEmpty" hidden>${t.mediaEmpty}</p>`,
 
     about: head(t.aboutEyebrow, t.aboutTitle, '')
       + split(`<div class="card stack">${t.about.map(p => `<p style="color:var(--ink)">${p}</p>`).join('')}<div class="links" style="margin-top:1rem"><a class="btn" href="mailto:${EMAIL}">Email</a>${linkRow()}</div></div>`, [['../photos/miya.jpeg', t.aboutCap]], true)
@@ -910,7 +911,7 @@ function blackHoles(c) {
 // photo viewer: View button or click on a photo, then arrows (buttons, keyboard or swipe)
 let lbI = 0;
 const FIG_SEL = '.montage figure, .rpic figure';
-const figs = () => [...document.querySelectorAll(FIG_SEL)];
+const figs = () => [...document.querySelectorAll(FIG_SEL)].sort((a, b) => (a.dataset.i || 0) - (b.dataset.i || 0));
 function lbShow(i) {
   const f = figs(); if (!f.length) return;
   lbI = (i + f.length) % f.length;
@@ -940,6 +941,19 @@ $('lb').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {pas
 $('lb').addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 50) lbShow(lbI + (dx < 0 ? 1 : -1)); });
 addEventListener('hashchange', () => { $('lb').hidden = true; });
 addEventListener('hashchange', () => { draw(); scrollTo({top:0, behavior:'instant'}); });
+// photo columns: plain flex columns (no CSS multi-column), so the grid stays even while big photos load
+function layoutMontage() {
+  const box = document.querySelector('.montage'); if (!box) return;
+  const items = [...box.querySelectorAll('figure')].sort((a, b) => a.dataset.i - b.dataset.i);
+  const n = innerWidth < 560 ? 1 : innerWidth < 900 ? 2 : 3;
+  if (box.dataset.n == n && box.dataset.c == items.length) return;
+  box.dataset.n = n; box.dataset.c = items.length;
+  box.innerHTML = '';
+  const cols = Array.from({length: n}, () => box.appendChild(Object.assign(document.createElement('div'), {className: 'mcol'})));
+  items.forEach((f, i) => cols[i % n].appendChild(f));
+}
+let _mt; addEventListener('resize', () => { clearTimeout(_mt); _mt = setTimeout(layoutMontage, 150); });
+{ const _d = draw; draw = function () { _d(); layoutMontage(); }; }
 sim = blackHoles($('sky'));
 draw();
 </script>
