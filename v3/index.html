@@ -454,21 +454,21 @@ fr: {
   foot: '© 2026 Miyauna Copeland',
   top: 'Haut de page'
 }};
-// ---- YOUR PHOTOS (Media tab): [file in the same folder as index.html, English caption, French caption] ----
-// A photo that isn't uploaded yet simply doesn't show. Add, remove or reorder lines freely.
+// ---- YOUR PHOTOS (Media tab): ['file name', 'English caption', 'French caption'] ----
+// Upload the photos into the folder named in PHOTO_DIR (inside v3). File names must match exactly (capital letters count).
+// Leave a caption as '' for no caption. A photo that isn't uploaded simply doesn't show.
+const PHOTO_DIR = 'photos/';   // folder inside v3 that holds the pictures (use '' for the main folder)
 const PHOTOS = [
-  ['vet-tech.jpg', 'On the job as a vet tech',       'Au travail comme technicienne vétérinaire'],
-  ['tux.jpg',      'Tux, supervising',               'Tux, en pleine supervision'],
-  ['food-1.jpg',   'Fuel for physics',               'Du carburant pour la physique'],
-  ['me-1.jpg',     'Me, mid-adventure',              'Moi, en pleine aventure'],
-  ['food-2.jpg',   'Exhibit A: dinner',              'Pièce à conviction n° 1 : le dîner'],
-  ['tux-2.jpg',    'Tux, again',                     'Tux, encore'],
-  ['food-3.jpg',   'Second helping',                 'Un deuxième service'],
-  ['me-2.jpg',     'Me, very happy',                 'Moi, très heureuse'],
-  ['food-4.jpg',   'Research snacks',                'Collations de recherche'],
-  ['food-5.jpg',   'Worth it',                       'Ça en valait la peine'],
-  ['me-3.jpg',     'Me, again',                      'Moi, encore'],
-  ['food-6.jpg',   'Dessert is a core subject',      'Le dessert est une matière principale']
+  ['image000005.jpg', '', ''],
+  ['IMG_5872.jpeg', '', ''],
+  ['3513541127685635705.jpg', '', ''],
+  ['IMG_0434.jpeg', '', ''],
+  ['IMG_1693248708667.jpeg', '', ''],
+  ['IMG_0063.jpeg', '', ''],
+  ['IMG_0082.jpeg', '', ''],
+  ['IMG_4293.jpeg', '', ''],
+  ['image000000.jpg', '', ''],
+  ['IMG_2831.jpeg', '', '']
 ];
 function mediaErr(img) {
   img.closest('figure').remove();
@@ -567,7 +567,7 @@ function draw() {
       + `<h2>${t.confUpH}</h2><article class="card stack"><span class="eyebrow">${t.confTalk.when} · ${t.confTalk.status}</span><h3>${t.confTalk.title}</h3><p class="org">${t.confTalk.num} · ${t.confTalk.presenter}</p><dl class="meta">${t.confTalk.meta.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><h3>${t.confTalk.abstractH}</h3><p>${t.confTalk.abstract}</p><h3 style="margin-top:1rem">${t.confTalk.authorsH}</h3><p>${t.confTalk.authors}</p><details><summary>${t.confTalk.affilH}</summary><p class="small">${t.confTalk.affil}</p></details><details><summary>${t.confTalk.fundH}</summary><p class="small">${t.confTalk.fund}</p></details><p class="small">${t.confTalk.note}</p><div class="floaters sm">${t.confTalk.tags.map(x => `<span>${x}</span>`).join('')}</div><p class="small">${t.confTalk.updated}</p></article>`,
 
     media: head(t.mediaEyebrow, t.mediaTitle, t.mediaIntro)
-      + `<div class="montage">${PHOTOS.map(([f, en, fr]) => { const c = lang === 'en' ? en : fr; return `<figure><img src="${f}" alt="${c}" onerror="mediaErr(this)"><figcaption>${c}</figcaption></figure>`; }).join('')}</div><p class="lede" id="mediaEmpty" hidden>${t.mediaEmpty}</p>`,
+      + `<div class="montage">${PHOTOS.map(([f, en, fr]) => { const c = lang === 'en' ? en : fr; return `<figure><img src="${PHOTO_DIR}${f}" alt="${c || 'Photo'}" onerror="mediaErr(this)">${c ? `<figcaption>${c}</figcaption>` : ''}</figure>`; }).join('')}</div><p class="lede" id="mediaEmpty" hidden>${t.mediaEmpty}</p>`,
 
     about: `<h2>${t.aboutH}</h2>${t.about.map(p => `<div class="card stack"><p style="color:var(--ink)">${p}</p></div>`).join('')}`
       + (SHOW_FEATURES ? `<h2>${t.featH}</h2>${pairs([t.feat])}` : ''),
