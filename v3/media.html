@@ -111,8 +111,9 @@ footer a{margin:0 .4rem}
   .headshot{float:right;width:min(11rem,38vw);aspect-ratio:1;object-fit:cover;border-radius:50%;border:1px solid var(--line);margin:0 0 .8rem 1.2rem}
   .quote{border-left:3px solid var(--yellow);padding-left:1rem;color:var(--ink)}
 /* media montage (floating cards + viewer) */
-.montage{columns:3 15rem;column-gap:1.4rem;padding:.8rem 0 1rem}
-.montage figure{break-inside:avoid;margin:0 0 1.6rem;padding:.55rem .55rem .5rem;background:rgba(var(--cr),.92);border:1px solid var(--line);border-radius:.6rem;box-shadow:0 14px 30px -16px #000;cursor:zoom-in;pointer-events:auto;rotate:var(--r,0deg);animation:drift 6s ease-in-out infinite alternate;transition:rotate .3s ease,scale .3s ease,border-color .25s ease}
+.montage{display:flex;gap:1.4rem;align-items:flex-start;padding:.8rem 0 1rem}
+.mcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:1.6rem}
+.montage figure{margin:0;padding:.55rem .55rem .5rem;background:rgba(var(--cr),.92);border:1px solid var(--line);border-radius:.6rem;box-shadow:0 14px 30px -16px #000;cursor:zoom-in;pointer-events:auto;rotate:var(--r,0deg);animation:drift 6s ease-in-out infinite alternate;transition:rotate .3s ease,scale .3s ease,border-color .25s ease}
 .montage figure:nth-child(4n+1){--r:-1.6deg}
 .montage figure:nth-child(4n+2){--r:1.2deg;animation-duration:7.4s;animation-delay:-2s}
 .montage figure:nth-child(4n+3){--r:-.6deg;animation-duration:6.6s;animation-delay:-4s}
@@ -187,8 +188,21 @@ const PHOTOS = [
 ];
 const $ = id => document.getElementById(id);
 const esc = x => x.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-$('montage').innerHTML = PHOTOS.map(([f, c, d]) =>
-  `<figure data-cap="${esc(c)}" data-desc="${esc(d)}"><img src="${encodeURI(PHOTO_DIR + f)}" alt="${esc(c)}" onerror="mediaErr(this)"><button class="view" type="button">View</button></figure>`).join('');
+$('montage').innerHTML = PHOTOS.map(([f, c, d], idx) =>
+  `<figure data-i="${idx}" data-cap="${esc(c)}" data-desc="${esc(d)}"><img src="${encodeURI(PHOTO_DIR + f)}" alt="${esc(c)}" decoding="async" onerror="mediaErr(this)"><button class="view" type="button">View</button></figure>`).join('');
+// photo columns: plain flex columns (no CSS multi-column), so the grid stays even while big photos load
+function layoutMontage() {
+  const box = document.querySelector('.montage'); if (!box) return;
+  const items = [...box.querySelectorAll('figure')].sort((a, b) => a.dataset.i - b.dataset.i);
+  const n = innerWidth < 560 ? 1 : innerWidth < 900 ? 2 : 3;
+  if (box.dataset.n == n && box.dataset.c == items.length) return;
+  box.dataset.n = n; box.dataset.c = items.length;
+  box.innerHTML = '';
+  const cols = Array.from({length: n}, () => box.appendChild(Object.assign(document.createElement('div'), {className: 'mcol'})));
+  items.forEach((f, i) => cols[i % n].appendChild(f));
+}
+let _mt; addEventListener('resize', () => { clearTimeout(_mt); _mt = setTimeout(layoutMontage, 150); });
+layoutMontage();
 function mediaErr(img) {
   // if the file name is slightly off (missing or different extension), try the common ones before hiding the card
   const ex = ['.jpg', '.jpeg', '.png', '.JPG', '.JPEG', '.PNG'], n = +img.dataset.n || 0;
@@ -198,7 +212,7 @@ function mediaErr(img) {
 
 // photo viewer: click a photo or its View button, then arrows (buttons, keyboard or swipe)
 let lbI = 0;
-const figs = () => [...document.querySelectorAll('.montage figure')];
+const figs = () => [...document.querySelectorAll('.montage figure')].sort((a, b) => a.dataset.i - b.dataset.i);
 function lbShow(i) {
   const f = figs(); if (!f.length) return;
   lbI = (i + f.length) % f.length;
