@@ -9,7 +9,6 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Miyauna Copeland | Research Portfolio">
 <meta property="og:description" content="Listening to the ring of spacetime: black-hole ringdown research.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Crect%20x='10'%20y='10'%20width='100'%20height='100'%20rx='22'%20fill='%232a1030'%20stroke='%23ED93B1'%20stroke-width='3'/%3E%3Ctext%20x='60'%20y='54'%20text-anchor='middle'%20font-family='Georgia,Times%20New%20Roman,serif'%20font-size='38'%20fill='%23ffffff'%3EM%3C/text%3E%3Cpath%20d='M26%2064%20C34%2056%2038%2072%2046%2064%20C52%2058%2054%2070%2060%2064%20C64%2060%2066%2068%2070%2064%20L94%2064'%20fill='none'%20stroke='%23ED93B1'%20stroke-width='3'%20stroke-linecap='round'/%3E%3Ctext%20x='60'%20y='100'%20text-anchor='middle'%20font-family='Georgia,Times%20New%20Roman,serif'%20font-size='38'%20fill='%23ffffff'%3EC%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <style>
 /* ---- colors: pick a palette in the SWITCHES section of the script ---- */
@@ -26,6 +25,9 @@ body[data-page="research"] canvas{opacity:.6}
 
 .wrap{max-width:74rem;margin:auto;padding:0 1.25rem 1.25rem;pointer-events:none}
 .card.stack p,.card.stack li{max-width:80ch}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem 2.4rem}
+.cols2.mid{align-items:center}
+@media (min-width:1000px){.cols2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cols2 p,.cols2 li{max-width:none}}
 .twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.4rem;align-items:start}
 @media (max-width:860px){.twocol{grid-template-columns:1fr}}
 .head{max-width:52rem}
@@ -43,6 +45,9 @@ nav a[aria-current]{color:var(--yellow);border-bottom-color:var(--yellow)}
 button{font:inherit;cursor:pointer;background:none;color:var(--ink);border:1px solid var(--dim);border-radius:2rem;padding:.6rem 1.3rem;transition:transform .2s,filter .2s}
 button:hover{transform:translateY(-2px)}
 .lang{padding:.1rem .7rem;margin-left:.9rem;margin-right:-.6rem}
+@media (min-width:1001px){header{flex-wrap:nowrap}nav{flex-wrap:nowrap;white-space:nowrap}}
+@media (max-width:1000px){header{position:sticky;padding-right:4.2rem}.lang{position:absolute;top:.75rem;right:.9rem;margin:0}nav{width:100%;flex-wrap:wrap;gap:.3rem .8rem;font-size:.9rem}}
+@media (max-width:520px){.name{font-size:1.75rem;white-space:nowrap}.mark{width:1.8rem;height:1.8rem}header{padding-right:3.6rem}}
 .mergebtn{padding:.25rem .9rem;font-size:.9rem;border-color:var(--yellow);color:var(--yellow)}
 .mergerow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem .9rem}
 .yellow{background:var(--yellow);border-color:var(--yellow);color:#1a1630;font-weight:700}
@@ -142,6 +147,7 @@ ul.meta li:before{content:'— ';color:var(--teal)}
 @media (max-width:640px){#lb{flex-wrap:wrap;align-content:center}#lb figure{max-width:96vw;order:1;width:100%}#lb .lbn{order:2}}
 @media (prefers-reduced-motion:reduce){.montage figure{animation:none}}
 .icons{display:flex;gap:.9rem;margin-top:.2rem}
+.ctr{text-align:center}.ctr .icons{justify-content:center}
 .icon{width:3.1rem;height:3.1rem;border-radius:50%;border:1px solid var(--dim);display:inline-flex;align-items:center;justify-content:center;color:var(--ink);transition:transform .2s,border-color .2s,color .2s}
 .icon:hover{transform:translateY(-3px);border-color:var(--teal);color:var(--teal);text-decoration:none}
 .icon svg{width:1.4rem;height:1.4rem;display:block}
@@ -258,7 +264,7 @@ en: {
     ['May 2024 – December 2026','Associate of Science in Physics','Austin Community College','Austin, Texas','Coursework completed December 2026 · Associate of Science in progress'],
     ['August 2022 – April 2023','Associate of Science in Computer Programming and Analysis','Valencia College','','Coursework completed · President’s List, Spring 2023']
   ],
-  expH: 'NASA programs & memberships',
+  expH: 'NASA Programs & Memberships',
   exp: [
     ['October – December 2026','NASA','Community College Aerospace Scholars (NCAS), Part 1: Cohort Experience','Completed the Cohort Phase of a NASA program that connects community college students with aerospace career pathways. Next: the NCAS Career Fair in April 2027.'],
     ['May 2026 – Aug 2026','NASA L’SPACE','Proposal Writing and Evaluation Experience (NPWEE)','A NASA L’SPACE academy, sponsored by NASA Marshall Space Flight Center, where student teams write a proposal to a specific NASA solicitation and compete for a $10,000 team prize. Participants are also trained as proposal reviewers and score other teams’ proposals. My team’s proposal, LUNA-CAST, was selected for $10,000 in seed funding. I served as Engineering Physicist on the Instrument Development Team, working on probes, the electric-field sensor and its calibration, and as Computational Scientist on the Modeling and Data Analysis team, working on patch-charge modeling, field reconstruction and algorithms.'],
@@ -573,8 +579,9 @@ const researchView = r => {
   return head(r.eyebrow, r.title, r.lede)
     + `<h2>${r.rdH}</h2>` + split(`<div class="card stack"><ul class="meta">${r.rdMeta.map(x => `<li>${x}</li>`).join('')}</ul>${r.rd.map(p => `<p>${p}</p>`).join('')}<p style="color:var(--ink)"><b>${r.principle[0]}</b> ${r.principle[1]}</p>${NOTEBOOK_URL ? link([r.nbLink, NOTEBOOK_URL]) : ''}</div>`, r.pics.rd, false)
     + `<h2>${r.csH}</h2><div class="grid">${r.cs.map(([h, x, st]) => `<div class="card">${status(st)}<h3>${h}</h3><p>${x}</p></div>`).join('')}</div>`
-    + `<h2>${r.exH}</h2>` + split(`<div class="card stack">${status(r.lc.status)}<h3>${r.lc.title}</h3><p class="org">${r.lc.role}</p><p>${r.lc.p1}</p><p><b style="color:var(--ink)">${r.lc.contribH}</b></p>${ul(r.lc.contrib)}<p style="margin-top:1rem">${r.lc.p2}</p>${link(r.lc.link)}</div>`, r.pics.lc, true)
-    + `<div class="card stack">${status(r.lg.status)}<h3>${r.lg.title}</h3><p class="org">${r.lg.role}</p><p>${r.lg.p}</p></div>`
+    + `<h2>${r.exH}</h2>`
+    + `<div class="card stack">${status(r.lc.status)}<h3>${r.lc.title}</h3><p class="org">${r.lc.role}</p><div class="cols2"><div><p>${r.lc.p1}</p><p style="margin-top:1rem">${r.lc.p2}</p>${link(r.lc.link)}</div><div><p><b style="color:var(--ink)">${r.lc.contribH}</b></p>${ul(r.lc.contrib)}</div></div></div>`
+    + `<div class="card stack"><div class="cols2 mid"><div>${status(r.lg.status)}<h3>${r.lg.title}</h3><p class="org" style="margin-bottom:0">${r.lg.role}</p></div><div><p>${r.lg.p}</p></div></div></div>`
     + `<h2>${r.pvH}</h2><div class="grid">${[r.mca, r.npwee].map(c => `<div class="card"><h3>${c.title}</h3><p class="org">${c.role}</p><p>${c.sh}</p><p style="margin-top:.8rem"><a href="#education">${r.pvMore}</a></p></div>`).join('')}</div>`
     + `<p class="fine" style="margin-top:2.5rem">${r.ack}</p>`;
 };
@@ -606,21 +613,25 @@ function draw() {
       <div class="grid">${t.peaks.map(card).join('')}</div>
       <div class="rowhead"><h2>${t.beyondH}</h2><a href="#media">${t.beyondLink}</a></div>${pairs(t.beyond.concat(featCards(t)))}
       <h2>${t.thanksH}</h2><div class="card static"><p>${t.thanks}</p>${t.mentors ? `<p>${t.mentors}</p>` : ''}</div>
-      <h2>${t.contactH}</h2><div class="icons">${iconRow()}</div>`,
+      <div class="ctr"><h2>${t.contactH}</h2><div class="icons">${iconRow()}</div></div>`,
 
     education: head(t.eduEyebrow, t.eduTitle, t.eduIntro)
       + t.edu.map(([d, deg, sch, place, note]) => tlRow(d,
           `<h3>${deg}</h3><p class="org" ${place || note ? '' : 'style="margin-bottom:0!important"'}>${sch}</p>${place ? `<p>${place}</p>` : ''}${note ? `<p class="small">${note}</p>` : ''}`)).join('')
       + `<h2>${t.expH}</h2>`
-      + t.exp.map(([d, org, title, note]) => tlRow(d,
-          `<h3>${title}</h3>${org ? `<p class="org" ${note ? '' : 'style="margin-bottom:0!important"'}>${org}</p>` : ''}${note ? `<p>${note}</p>` : ''}`)).join('')
+      + t.exp.map(([d, org, title, note]) => {
+          const ls = /\(NPWEE\)/.test(title) ? ['NPWEE', 'https://www.lspace.asu.edu/proposal-writing-academy']
+                   : /\(MCA\)/.test(title) ? ['MCA', 'https://www.lspace.asu.edu/mission-concept-academy'] : null;
+          return tlRow(d,
+          `<h3>${title}</h3>${org ? `<p class="org" ${note ? '' : 'style="margin-bottom:0!important"'}>${org}</p>` : ''}${note ? `<p>${note}</p>` : ''}${ls ? lk((lang === 'en' ? `Learn about ${ls[0]} on NASA L’SPACE →` : `En savoir plus sur ${ls[0]} (NASA L’SPACE) →`), ls[1]) : ''}`);
+        }).join('')
       + `<div class="twocol"><div><h2>${t.honorsH}</h2><div class="card">${ul(honorsList(t))}</div></div>`
-      + `<div><h2>${t.focusAH}</h2><div class="card">${ul(t.focusA)}</div></div></div>`,
+      + `<div><h2>${t.focusAH}</h2><div class="floaters sm">${t.focusA.map(x => `<span>${x}</span>`).join('')}</div></div></div>`,
 
     research: researchView(t.rp),
 
     conferences: head(t.confEyebrow, t.confTitle, t.confIntro)
-      + `<h2>${t.confUpH}</h2><article class="card stack"><span class="eyebrow">${t.confTalk.when} · ${t.confTalk.status}</span><h3>${t.confTalk.title}</h3><p class="org">${t.confTalk.num} · ${t.confTalk.presenter}</p><dl class="meta">${t.confTalk.meta.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><h3>${t.confTalk.abstractH}</h3><p>${t.confTalk.abstract}</p><h3 style="margin-top:1rem">${t.confTalk.authorsH}</h3><p>${t.confTalk.authors}</p><details><summary>${t.confTalk.affilH}</summary><p class="small">${t.confTalk.affil}</p></details><details><summary>${t.confTalk.fundH}</summary><p class="small">${t.confTalk.fund}</p></details><p class="small">${t.confTalk.note}</p><div class="floaters sm">${t.confTalk.tags.map(x => `<span>${x}</span>`).join('')}</div><p class="small">${t.confTalk.updated}</p></article>`,
+      + `<h2>${t.confUpH}</h2><article class="card stack"><span class="eyebrow">${t.confTalk.when} · ${t.confTalk.status}</span><h3>${t.confTalk.title}</h3><p class="org">${t.confTalk.num} · ${t.confTalk.presenter}</p><dl class="meta">${t.confTalk.meta.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><h3>${t.confTalk.abstractH}</h3><p>${t.confTalk.abstract}</p><h3 style="margin-top:1rem">${t.confTalk.authorsH}</h3><p>${t.confTalk.authors}</p><details><summary>${t.confTalk.affilH}</summary><p class="small">${t.confTalk.affil}</p></details><details><summary>${t.confTalk.fundH}</summary><p class="small">${t.confTalk.fund}</p></details><p class="small">${t.confTalk.note}</p><div class="floaters sm">${t.confTalk.tags.map(x => `<span>${x}</span>`).join('')}</div>${lk(lang === 'en' ? 'APS Global Physics Summit 2027: official website →' : 'APS Global Physics Summit 2027 : site officiel →', 'https://www.aps.org/events/2027/summit')}<p class="small">${t.confTalk.updated}</p></article>`,
 
     media: head(t.mediaEyebrow, t.mediaTitle, t.mediaIntro)
       + `<div class="montage">${PHOTOS.map(([f, cEn, cFr, dEn, dFr]) => { const c = lang === 'en' ? cEn : cFr, d = lang === 'en' ? dEn : dFr; return `<figure data-cap="${c.replace(/"/g,'&quot;')}" data-desc="${d.replace(/"/g,'&quot;')}"><img src="${encodeURI(PHOTO_DIR + f)}" alt="${c || 'Photo'}" onerror="mediaErr(this)">${c ? `<figcaption>${c}</figcaption>` : ''}<button class="view" type="button">${t.view}</button></figure>`; }).join('')}</div><p class="lede" id="mediaEmpty" hidden>${t.mediaEmpty}</p>`,
