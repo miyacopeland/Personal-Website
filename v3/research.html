@@ -25,7 +25,6 @@ a{color:var(--teal);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:3px}
 :focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 
-body:not([data-page="home"]) 
 .wrap{max-width:60rem;margin:auto;padding:0 1.25rem 1.25rem;pointer-events:none}
 .wrap a,.wrap button,.wrap .card,.wrap .tl time,footer{pointer-events:auto}
 
@@ -105,6 +104,10 @@ footer a{margin:0 .4rem}
     radial-gradient(ellipse at 70% 0%,#1d1530 0,var(--bg) 60%);
     background-attachment:fixed}
   .page{max-width:60rem;margin:auto;padding:0 1.25rem 1.25rem}
+  ol.steps{margin:.4rem 0 0;padding-left:1.3rem;display:grid;gap:.6rem;color:var(--dim)}
+  ol.steps b{color:var(--ink)}
+  .card .principle{color:var(--ink)}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:rgba(255,255,255,.07);border-radius:.3rem;padding:.05rem .35rem}
 </style>
 </head>
 <body>
@@ -112,12 +115,12 @@ footer a{margin:0 .4rem}
   <header>
     <a class="name" href="index.html#home">miyauna copeland</a>
     <nav aria-label="Main">
-      <a href="index.html#home">Home</a>
       <a href="index.html#education">Education</a>
       <a href="research.html" aria-current="page">Research</a>
       <a href="talks.html">Conferences</a>
+      <a href="media.html">Media</a>
       <a href="about.html">About</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="contact.html">Contact</a>
     </nav>
   </header>
 
@@ -137,7 +140,7 @@ footer a{margin:0 .4rem}
 
     <h2>Computational Approach</h2>
     <div class="card stack">
-      <p><span class="tag">Ongoing</span>Independent Research · October 2026–present</p>
+      <span class="eyebrow">Ongoing · Independent Research · October 2026–present</span>
       <ol class="steps">
         <li><b>Event selection.</b> Identify gravitational-wave events using publicly available catalog information from the Gravitational Wave Open Science Center (GWOSC).</li>
         <li><b>Remnant characterization.</b> Use catalog remnant mass, spin, and redshift parameters as inputs for theoretical calculations.</li>
@@ -156,8 +159,9 @@ footer a{margin:0 .4rem}
 
     <h2>Experimental research and instrumentation</h2>
     <div class="card stack">
-      <p><span class="tag">Ongoing</span><b>LUNA-CAST: Lunar Dust Nowcasting and Forecasting Architecture</b></p>
-      <p><i>Lead Scientist · Experimental / Instrumentation Scientist · September 2026–present</i></p>
+      <span class="eyebrow">Ongoing</span>
+      <h3>LUNA-CAST: Lunar Dust Nowcasting and Forecasting Architecture</h3>
+      <p class="org"><i>Lead Scientist · Experimental / Instrumentation Scientist · September 2026–present</i></p>
       <p>LUNA-CAST is an interdisciplinary research initiative investigating lunar dust behavior and the development of monitoring and forecasting methods for lunar surface operations. I lead the science sub-team and specialize in science instrumentation function, measurables, and outputs, and I help coordinate the experimental setup with the engineering team and the instrument selection for our science goals.</p>
       <p><b>My contributions include:</b></p>
       <ul class="list">
@@ -172,7 +176,8 @@ footer a{margin:0 .4rem}
     </div>
 
     <div class="card stack">
-      <p><span class="tag">Ongoing</span><b>Lunar Grounding Challenge (NASA)</b></p>
+      <span class="eyebrow">Ongoing</span>
+      <h3>Lunar Grounding Challenge (NASA)</h3>
       <p class="org"><i>Computational Scientist · Mission Operations Specialist · November 2026–present</i></p>
       <p>Team entry in preparation. On the science sub-team I work on the lunar environment, plasma and charge transport, regolith properties, dust mobilization, and computational modeling. In programmatics I support the concept of operations, human factors, mission assurance, risk and requirements tracking, and proposal organization.</p>
     </div>
