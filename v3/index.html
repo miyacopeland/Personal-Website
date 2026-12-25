@@ -102,6 +102,9 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:rgba(255
 .split.solo{grid-template-columns:1fr}
 .split>.card{margin-bottom:0}
 .split{margin-bottom:1rem}
+ul.meta{display:block!important;columns:1!important;list-style:none;margin:0 0 .9rem;padding:0;color:var(--dim);font-size:.88rem;line-height:1.6}
+ul.meta li{display:block;margin:0 0 .15rem;padding:0}
+ul.meta li:before{content:'— ';color:var(--teal)}
 .rpic{display:grid;gap:1rem;pointer-events:auto}
 .rpic figure{margin:0;padding:.5rem .5rem .4rem;background:rgba(var(--cr),.92);border:1px solid var(--line);border-radius:.8rem;cursor:zoom-in;transition:border-color .25s ease,translate .25s ease}
 .rpic figure:hover{border-color:var(--teal);translate:0 -4px}
@@ -273,9 +276,10 @@ en: {
            lc: [['luna-cast.jpg', 'LUNA-CAST']],
            mca: [['mca-concept.png', 'Mission Concept Academy: mission concept']]},
     rdH: 'Black-hole ringdown',
-    rd: ['When two black holes merge, the resulting remnant settles toward a stable Kerr state through a process known as ringdown. During this stage, it emits gravitational waves with characteristic oscillation frequencies and damping times determined by its mass and spin.',
-         'My independent computational research examines Kerr quasinormal-mode (QNM) predictions in the context of publicly available gravitational-wave observations. I investigate how remnant properties influence theoretical ringdown behavior and how those predictions relate to catalog measurements.'],
-    principle: ['Guiding principle.', 'A theoretical prediction is not an observational measurement. I keep model-derived quantities, catalog parameters, and observational results distinct throughout the analysis.'],
+    rdMeta: ['Independent computational research', 'Started October 2026 · public LIGO–Virgo–KAGRA data (GWOSC)', 'GW150914 complete · GW200129 and GW170814 in progress'],
+    rd: ['When two black holes merge, the remnant settles toward a stable Kerr state in a process called ringdown, emitting gravitational waves at frequencies and damping times set by its mass and spin.',
+         'I’m computing Kerr ringdown predictions for gravitational-wave events from the LIGO–Virgo catalog. For each event, I use the catalog final mass, spin and redshift with the <a href="https://github.com/duetosymmetry/qnm" target="_blank" rel="noopener">qnm</a> package to predict the Kerr (2,2,0) frequency and damping time a detector would see, then compare that with public H1 strain data from <a href="https://gwosc.org" target="_blank" rel="noopener">GWOSC</a> using <a href="https://gwpy.github.io" target="_blank" rel="noopener">GWpy</a>. For GW150914, the central prediction is about 248 Hz, within a range of roughly 222–280 Hz.'],
+    principle: ['Guiding principle.', 'A theoretical prediction is not an observational measurement. These are catalog-informed predictions, not independent ringdown-only measurements; a fuller Bayesian ringdown analysis is a planned extension.'],
     caH: 'Computational Approach', caStatus: 'Ongoing · Independent Research · October 2026–present',
     ca: [['Event selection.','Identify gravitational-wave events using publicly available catalog information from the Gravitational Wave Open Science Center (GWOSC).'],
          ['Remnant characterization.','Use catalog remnant mass, spin, and redshift parameters as inputs for theoretical calculations.'],
@@ -417,9 +421,10 @@ fr: {
            lc: [['luna-cast.jpg', 'LUNA-CAST']],
            mca: [['mca-concept.png', 'Mission Concept Academy : concept de mission']]},
     rdH: 'Ringdown des trous noirs',
-    rd: ['Quand deux trous noirs fusionnent, le résidu se stabilise vers un état de Kerr par un processus appelé ringdown. À ce stade, il émet des ondes gravitationnelles dont les fréquences d’oscillation et les temps d’amortissement caractéristiques dépendent de sa masse et de son spin.',
-         'Ma recherche numérique indépendante examine les prédictions de modes quasi normaux (QNM) de Kerr à la lumière des observations publiques d’ondes gravitationnelles. J’étudie comment les propriétés du résidu influencent le ringdown théorique et comment ces prédictions se rapportent aux mesures du catalogue.'],
-    principle: ['Principe directeur.', 'Une prédiction théorique n’est pas une mesure observationnelle. Je garde distinctes, tout au long de l’analyse, les grandeurs issues du modèle, les paramètres du catalogue et les résultats observationnels.'],
+    rdMeta: ['Recherche numérique indépendante', 'Débutée en octobre 2026 · données publiques LIGO–Virgo–KAGRA (GWOSC)', 'GW150914 terminé · GW200129 et GW170814 en cours'],
+    rd: ['Quand deux trous noirs fusionnent, le résidu se stabilise vers un état de Kerr par un processus appelé ringdown, en émettant des ondes gravitationnelles dont les fréquences et les temps d’amortissement dépendent de sa masse et de son spin.',
+         'Je calcule des prédictions de ringdown de Kerr pour des événements d’ondes gravitationnelles du catalogue LIGO–Virgo. Pour chaque événement, j’utilise la masse finale, le spin et le décalage vers le rouge du catalogue avec le paquet <a href="https://github.com/duetosymmetry/qnm" target="_blank" rel="noopener">qnm</a> pour prédire la fréquence et le temps d’amortissement de Kerr (2,2,0) tels qu’un détecteur les verrait, puis je les compare aux données H1 publiques de <a href="https://gwosc.org" target="_blank" rel="noopener">GWOSC</a> avec <a href="https://gwpy.github.io" target="_blank" rel="noopener">GWpy</a>. Pour GW150914, la prédiction centrale est d’environ 248 Hz, dans une plage d’environ 222 à 280 Hz.'],
+    principle: ['Principe directeur.', 'Une prédiction théorique n’est pas une mesure observationnelle. Ce sont des prédictions informées par le catalogue, pas des mesures indépendantes du ringdown seul ; une analyse bayésienne plus complète est une extension prévue.'],
     caH: 'Démarche de calcul', caStatus: 'En cours · Recherche indépendante · octobre 2026 – aujourd’hui',
     ca: [['Choix des événements.','Identifier les événements d’ondes gravitationnelles à partir des informations publiques du Gravitational Wave Open Science Center (GWOSC).'],
          ['Caractérisation du résidu.','Utiliser la masse, le spin et le décalage vers le rouge du résidu, tirés du catalogue, comme données d’entrée des calculs théoriques.'],
@@ -554,7 +559,7 @@ const researchView = r => {
   const status = x => `<span class="eyebrow">${x}</span>`;
   const link = ([txt, href]) => `<p style="margin-top:.8rem"><a href="${href}" target="_blank" rel="noopener">${txt}</a></p>`;
   return head(r.eyebrow, r.title, r.lede)
-    + `<h2>${r.rdH}</h2>` + split(`<div class="card stack">${r.rd.map(p => `<p>${p}</p>`).join('')}<p style="color:var(--ink)"><b>${r.principle[0]}</b> ${r.principle[1]}</p>${NOTEBOOK_URL ? link([r.nbLink, NOTEBOOK_URL]) : ''}</div>`, r.pics.rd, false)
+    + `<h2>${r.rdH}</h2>` + split(`<div class="card stack"><ul class="meta">${r.rdMeta.map(x => `<li>${x}</li>`).join('')}</ul>${r.rd.map(p => `<p>${p}</p>`).join('')}<p style="color:var(--ink)"><b>${r.principle[0]}</b> ${r.principle[1]}</p>${NOTEBOOK_URL ? link([r.nbLink, NOTEBOOK_URL]) : ''}</div>`, r.pics.rd, false)
     + `<h2>${r.caH}</h2><div class="card stack">${status(r.caStatus)}<ol class="steps">${r.ca.map(([b, x]) => `<li><b>${b}</b> ${x}</li>`).join('')}</ol></div>`
     + `<h2>${r.csH}</h2><div class="grid">${r.cs.map(([h, x, st]) => `<div class="card">${status(st)}<h3>${h}</h3><p>${x}</p></div>`).join('')}</div>`
     + `<h2>${r.exH}</h2>` + split(`<div class="card stack">${status(r.lc.status)}<h3>${r.lc.title}</h3><p class="org">${r.lc.role}</p><p>${r.lc.p1}</p><p><b style="color:var(--ink)">${r.lc.contribH}</b></p>${ul(r.lc.contrib)}<p style="margin-top:1rem">${r.lc.p2}</p>${link(r.lc.link)}</div>`, r.pics.lc, true)
