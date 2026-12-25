@@ -12,8 +12,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%2307070c'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23ff8fa3'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <style>
-/* ---- change colors here ---- */
-:root{--bg:#07070c;--card:#17121f;--ink:#fbf5ee;--dim:#c9bcc4;--teal:#ff8fa3;--violet:#ffb38a;--yellow:#ffd65a;--line:#3a2c3f}
+/* ---- colors: pick a palette in the SWITCHES section of the script ---- */
+:root{--bg:#07070c;--ink:#fbf5ee;--dim:#c9bcc4;--teal:#ff8fa3;--violet:#ffb38a;--yellow:#ffd65a;--line:#3a2c3f;--cr:23,18,31;--ar:255,143,163}
 html{background:var(--bg);scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font:1.05rem/1.6 Karla,system-ui,sans-serif}
@@ -27,7 +27,7 @@ body:not([data-page="home"]) canvas{opacity:.6}
 .wrap{max-width:60rem;margin:auto;padding:0 1.25rem 1.25rem;pointer-events:none}
 .wrap a,.wrap button,.wrap .card,.wrap .tl time,footer{pointer-events:auto}
 
-header{position:sticky;top:.6rem;z-index:10;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1rem;margin-top:.6rem;padding:.55rem 1.2rem;border:1px solid var(--line);border-radius:2rem;background:rgba(23,18,31,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:auto}
+header{position:sticky;top:.6rem;z-index:10;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1rem;margin-top:.6rem;padding:.55rem 1.2rem;border:1px solid var(--line);border-radius:2rem;background:rgba(var(--cr),.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:auto}
 .name{font:2.2rem/1 'Reenie Beanie',cursive;color:var(--ink)}
 .name:hover{text-decoration:none}
 nav{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center}
@@ -65,8 +65,8 @@ h2{margin:3rem 0 1rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
 
 /* every card lifts on hover (except .static) */
-.card{background:rgba(23,18,31,.88);border:1px solid var(--line);border-radius:1rem;padding:1.2rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-.card:hover{transform:translateY(-5px);border-color:var(--teal);box-shadow:0 14px 32px -14px rgba(255,143,163,.45)}
+.card{background:rgba(var(--cr),.88);border:1px solid var(--line);border-radius:1rem;padding:1.2rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-5px);border-color:var(--teal);box-shadow:0 14px 32px -14px rgba(var(--ar),.45)}
 .card.static:hover{transform:none;border-color:var(--line);box-shadow:none}
 .card h3{margin:0 0 .4rem}
 .card p{margin:0;color:var(--dim)}
@@ -85,6 +85,7 @@ h2{margin:3rem 0 1rem}
 .meta dt{color:var(--teal);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .2rem}
 .meta dd{margin:0;color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.chips.big span{font-size:.95rem;padding:.3rem .9rem}
 .chips span{border:1px solid var(--line);border-radius:2rem;padding:.15rem .7rem;font-size:.82rem;color:var(--dim)}
 footer{margin-top:4rem;padding:2rem 0 4rem;border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:.9rem}
 footer a{margin:0 .4rem}
@@ -105,6 +106,17 @@ footer a{margin:0 .4rem}
 
 <script>
 // ---------- SWITCHES ----------
+const PALETTE = 'rose';          // 'rose' | 'aurora' | 'lunar' | 'ember'  (change this one word to recolor the site)
+const PALETTES = {
+  rose:   {bg:'#07070c', ink:'#fbf5ee', dim:'#c9bcc4', teal:'#ff8fa3', violet:'#ffb38a', yellow:'#ffd65a', line:'#3a2c3f', cr:'23,18,31', ar:'255,143,163', gr:'255,143,163', rr:'255,214,90'},
+  aurora: {bg:'#050b0f', ink:'#effaf7', dim:'#b4c9c6', teal:'#5eead4', violet:'#a78bfa', yellow:'#fde68a', line:'#1f3a3c', cr:'12,24,28', ar:'94,234,212', gr:'94,234,212', rr:'253,230,138'},
+  lunar:  {bg:'#06080e', ink:'#f1f4fb', dim:'#b9c2d6', teal:'#8ab4ff', violet:'#c4b5fd', yellow:'#ffd65a', line:'#28324a', cr:'16,21,34', ar:'138,180,255', gr:'138,180,255', rr:'255,214,90'},
+  ember:  {bg:'#0a0706', ink:'#fdf3ea', dim:'#d1bfb2', teal:'#ff9f5a', violet:'#f4c27a', yellow:'#9be3ff', line:'#43302a', cr:'28,18,15', ar:'255,159,90', gr:'255,159,90', rr:'155,227,255'}
+};
+const P = PALETTES[PALETTE] || PALETTES.rose;
+{ const r = document.documentElement.style, set = (k,v) => r.setProperty(k,v);
+  set('--bg',P.bg); set('--ink',P.ink); set('--dim',P.dim); set('--teal',P.teal); set('--violet',P.violet);
+  set('--yellow',P.yellow); set('--line',P.line); set('--cr',P.cr); set('--ar',P.ar); }
 const SHOW_CONFERENCE = false;   // set true once the APS poster is formally accepted
 const SHOW_FEATURES   = false;   // set true once the ACC / The Cosmic Current features are published
 
@@ -136,6 +148,14 @@ en: {
   memb: ['Professional memberships','American Astronomical Society (AAS) · American Physical Society (APS) · Society of Physics Students (SPS)'],
   feat: ['Outreach & media','Featured by Austin Community College and The Cosmic Current'],
   featLine: 'Featured by Austin Community College and The Cosmic Current',
+
+  sumH: 'Professional summary',
+  sum: ['I’m a physics undergraduate studying black holes and gravitational waves. I compute Kerr quasinormal-mode predictions for LIGO–Virgo catalog events from public GWOSC data, and I document every input and assumption so each result can be reproduced.',
+        'I’m also a member of LUNA-CAST, a NASA L’SPACE proposal team working on lunar dust. I serve as Lead Scientist for the science sub-team and Experimental / Instrumentation Scientist.'],
+  eduHomeH: 'Education', eduHomeLink: 'Full education →',
+  intH: 'Interests',
+  ints: ['Black holes','Gravitational waves','General relativity','Lunar dust','Instrumentation','Computational physics'],
+  talksH: 'Recent & upcoming talks', talksLink: 'All conferences →',
 
   thanksH: 'Thank you',
   thanks: 'Thank you to my teammates and to our Principal Investigator, Rishika Porandla, for the collaboration, trust, and long hours behind this work. LUNA-CAST was selected for $10,000 in seed funding through the Lucy Student Pipeline Accelerator and Competency Program (L’SPACE) NASA Proposal Writing and Evaluation Experience (NPWEE). We are also grateful to the Space Environmental Effects Team at NASA Marshall Space Flight Center for the facilities, technical expertise, and resources for our experimental campaign.',
@@ -193,7 +213,7 @@ en: {
            ['Location','Georgia World Congress Center<br>Building B, Exhibit Hall<br>Atlanta, Georgia']],
     note: 'The session is sponsored by the APS Topical Group on Instrument and Measurement Science (GIMS).',
     tags: ['Granular Matter','Imaging','Sensing','Measurement','Geophysics'],
-    updated: 'Last updated December 2026'},
+    updated: 'Last updated December 24, 2026'},
 
   aboutH: 'About me',
   about: [
@@ -233,6 +253,14 @@ fr: {
   memb: ['Associations professionnelles','American Astronomical Society (AAS) · American Physical Society (APS) · Society of Physics Students (SPS)'],
   feat: ['Médiation et presse','Portraits par l’Austin Community College et The Cosmic Current'],
   featLine: 'Portraits par l’Austin Community College et The Cosmic Current',
+
+  sumH: 'Résumé professionnel',
+  sum: ['Je suis étudiante de premier cycle en physique et j’étudie les trous noirs et les ondes gravitationnelles. Je calcule des prédictions de modes quasi normaux de Kerr pour des événements du catalogue LIGO–Virgo avec les données publiques du GWOSC, et je documente chaque donnée et chaque hypothèse pour que chaque résultat soit reproductible.',
+        'Je fais aussi partie de LUNA-CAST, une équipe de proposition NASA L’SPACE qui travaille sur la poussière lunaire. Je suis scientifique principale de l’équipe scientifique et scientifique expérimentale / instrumentation.'],
+  eduHomeH: 'Formation', eduHomeLink: 'Formation complète →',
+  intH: 'Centres d’intérêt',
+  ints: ['Trous noirs','Ondes gravitationnelles','Relativité générale','Poussière lunaire','Instrumentation','Physique numérique'],
+  talksH: 'Présentations récentes et à venir', talksLink: 'Toutes les conférences →',
 
   thanksH: 'Remerciements',
   thanks: 'Merci à mes coéquipiers et à notre responsable scientifique (PI), Rishika Porandla, pour la collaboration, la confiance et les longues heures derrière ce travail. LUNA-CAST a été retenu pour 10 000 $ de financement initial via le NASA Proposal Writing and Evaluation Experience (NPWEE) du programme L’SPACE. Nous remercions aussi l’équipe Space Environmental Effects du NASA Marshall Space Flight Center pour les installations, l’expertise technique et les ressources de notre campagne expérimentale.',
@@ -288,7 +316,7 @@ fr: {
            ['Lieu','Georgia World Congress Center<br>Building B, Exhibit Hall<br>Atlanta, Géorgie']],
     note: 'La session est parrainée par le groupe thématique de l’APS sur l’instrumentation et la science de la mesure (GIMS).',
     tags: ['Matière granulaire','Imagerie','Détection','Mesure','Géophysique'],
-    updated: 'Dernière mise à jour : décembre 2026'},
+    updated: 'Dernière mise à jour : 24 décembre 2026'},
 
   aboutH: 'À propos de moi',
   about: [
@@ -345,12 +373,19 @@ function draw() {
     home: `<section class="hero"><p class="titles">${t.titles}</p><h1>${t.title}</h1><p style="max-width:44rem">${t.intro}</p>
       <div class="actions"><button class="yellow" id="follow">${t.cta1}</button><a class="btn" href="#about">${t.cta2}</a></div>
       <div class="bottom"><p class="note">${t.how}</p><div class="mergerow"><button class="mergebtn" id="mergeBtn">${t.merge}</button></div></div></section>
+      <h2>${t.sumH}</h2><div class="card static">${t.sum.map(p => `<p>${p}</p>`).join('')}</div>
+      <div class="rowhead"><h2>${t.eduHomeH}</h2><a href="#education">${t.eduHomeLink}</a></div>
+      <div class="grid">${t.edu.slice(0,2).map(([d,deg,sch]) => `<div class="card"><span class="eyebrow">${d}</span><h3>${deg}</h3><p>${sch}</p></div>`).join('')}</div>
+      <h2>${t.intH}</h2><div class="chips big">${t.ints.map(x => `<span>${x}</span>`).join('')}</div>
+      <div class="rowhead"><h2>${t.talksH}</h2><a href="#conferences">${t.talksLink}</a></div>
+      <a href="#conferences" style="display:block;color:inherit"><article class="card"><span class="eyebrow">${t.confTalk.when} · ${t.confTalk.status}</span><h3>${t.confTalk.title}</h3><p class="org">${t.confTalk.num} · ${t.confTalk.presenter}</p><p class="small">${t.confTalk.meta[1][1].replace('<br>',' · ')} · ${t.confTalk.meta[2][1].split('<br>')[2]}</p></article></a>
       <div class="rowhead"><h2 id="focus">${t.focusH}</h2><a href="#research">${t.focusLink}</a></div>
       <div class="grid">${t.focus.map(card).join('')}</div>
       <div class="rowhead"><h2>${t.peaksH}</h2><a href="#education">${t.peaksLink}</a></div>
       <div class="grid">${t.peaks.map(card).join('')}</div>
       <h2>${t.commH}</h2>${pairs([t.memb].concat(featCards(t)))}
-      <h2>${t.thanksH}</h2><div class="card static"><p>${t.thanks}</p>${t.mentors ? `<p>${t.mentors}</p>` : ''}</div>`,
+      <h2>${t.thanksH}</h2><div class="card static"><p>${t.thanks}</p>${t.mentors ? `<p>${t.mentors}</p>` : ''}</div>
+      <h2>${t.contactH}</h2><div class="card"><p>${t.contactText} <a href="mailto:${EMAIL}">${EMAIL}</a></p><div class="links">${linkRow()}</div></div>`,
 
     education: head(t.eduEyebrow, t.eduTitle, t.eduIntro)
       + t.edu.map(([d, deg, sch, place, note]) => tlRow(d,
@@ -510,12 +545,12 @@ function blackHoles(c) {
       for (let i = 0; i <= n; i++) g.lineTo(...warp(x0+(x1-x0)*i/n, y0+(y1-y0)*i/n));
       g.stroke();
     };
-    g.strokeStyle = 'rgba(255,143,163,.28)'; g.lineWidth = 1;
+    g.strokeStyle = `rgba(${P.gr},.28)`; g.lineWidth = 1;
     for (let x = 0; x <= W; x += 44) line(x, 0, x, H);
     for (let y = 0; y <= H; y += 44) line(0, y, W, y);
 
     for (const r of ripples) {
-      g.strokeStyle = `rgba(255,214,90,${.35*Math.exp(-r.age/50)})`;
+      g.strokeStyle = `rgba(${P.rr},${.35*Math.exp(-r.age/50)})`;
       g.lineWidth = 1.5; g.beginPath(); g.arc(r.x, r.y, r.age*3.2, 0, 7); g.stroke();
     }
 
@@ -531,7 +566,7 @@ function blackHoles(c) {
     ambient.forEach(a => drawHole(a.fx*W, a.fy*H, a.r, a.glow));
 
     const wy = H*.72;
-    g.strokeStyle = '#ffd65a'; g.lineWidth = 2; g.beginPath();
+    g.strokeStyle = P.yellow; g.lineWidth = 2; g.beginPath();
     wave.forEach((v, i) => g.lineTo(W - (wave.length-i)*2, wy + v*30));
     g.stroke();
     requestAnimationFrame(tick);
