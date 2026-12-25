@@ -30,13 +30,13 @@ body:not([data-page="home"]) canvas{opacity:.6}
 header{position:sticky;top:.6rem;z-index:10;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1rem;margin-top:.6rem;padding:.55rem 1.2rem;border:1px solid var(--line);border-radius:2rem;background:rgba(var(--cr),.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:auto}
 .name{font:2.2rem/1 'Reenie Beanie',cursive;color:var(--ink)}
 .name:hover{text-decoration:none}
-nav{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center}
+nav{display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:center}
 nav a{color:var(--dim);padding:.1rem 0;border-bottom:2px solid transparent}
 nav a:hover{color:var(--ink);text-decoration:none}
 nav a[aria-current]{color:var(--yellow);border-bottom-color:var(--yellow)}
 button{font:inherit;cursor:pointer;background:none;color:var(--ink);border:1px solid var(--dim);border-radius:2rem;padding:.6rem 1.3rem;transition:transform .2s,filter .2s}
 button:hover{transform:translateY(-2px)}
-.lang{padding:.1rem .7rem;margin-left:1.2rem;margin-right:-.6rem}
+.lang{padding:.1rem .7rem;margin-left:.9rem;margin-right:-.6rem}
 .mergebtn{padding:.25rem .9rem;font-size:.9rem;border-color:var(--yellow);color:var(--yellow)}
 .mergerow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem .9rem}
 .yellow{background:var(--yellow);border-color:var(--yellow);color:#1a1630;font-weight:700}
@@ -93,6 +93,20 @@ h2{margin:3rem 0 1rem}
 .ticket .tbody{padding:1.2rem}
 .ticket h3{margin:.2rem 0 .4rem}
 @media (max-width:640px){.ticket{grid-template-columns:1fr}.ticket .stub{border-right:0;border-bottom:2px dashed var(--line)}}
+/* media montage */
+.montage{columns:3 15rem;column-gap:1.2rem;padding:.5rem 0 1rem}
+.montage figure{break-inside:avoid;margin:0 0 1.4rem;padding:.55rem .55rem .2rem;background:rgba(var(--cr),.92);border:1px solid var(--line);border-radius:.6rem;box-shadow:0 10px 26px -14px #000;transition:transform .25s ease,border-color .25s ease;cursor:zoom-in;pointer-events:auto}
+.montage figure:nth-child(4n+1){transform:rotate(-1.6deg)}
+.montage figure:nth-child(4n+2){transform:rotate(1.2deg)}
+.montage figure:nth-child(4n+3){transform:rotate(-.6deg)}
+.montage figure:nth-child(4n){transform:rotate(1.8deg)}
+.montage figure:hover{transform:rotate(0) scale(1.03);border-color:var(--teal);z-index:2;position:relative}
+.montage img{display:block;width:100%;height:auto;border-radius:.3rem}
+.montage figcaption{font:1.45rem/1.2 'Reenie Beanie',cursive;color:var(--violet);text-align:center;padding:.5rem .3rem .6rem}
+#lb{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;background:rgba(5,4,9,.92);padding:1rem;cursor:zoom-out}
+#lb[hidden]{display:none}
+#lb img{max-width:min(92vw,60rem);max-height:80vh;border-radius:.5rem}
+#lb p{margin:0;font:1.8rem/1.2 'Reenie Beanie',cursive;color:var(--violet)}
 .chips.big span{font-size:.95rem;padding:.3rem .9rem}
 .chips span{border:1px solid var(--line);border-radius:2rem;padding:.15rem .7rem;font-size:.82rem;color:var(--dim)}
 footer{margin-top:4rem;padding:2rem 0 4rem;border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:.9rem}
@@ -111,6 +125,7 @@ footer a{margin:0 .4rem}
   <main id="page"></main>
   <footer id="foot"></footer>
 </div>
+<div id="lb" hidden role="dialog" aria-label="Photo"><img alt=""><p></p></div>
 
 <script>
 // ---------- SWITCHES ----------
@@ -131,7 +146,7 @@ const SHOW_FEATURES   = false;   // set true once the ACC / The Cosmic Current f
 // ---------- YOUR WORDS (English, then French) ----------
 const T = {
 en: {
-  nav: ['Home','Education','Research','Conferences','About','Contact'],
+  nav: ['Home','Education','Research','Conferences','Media','About','Contact'],
   titles: 'Undergraduate Researcher · Gravitational-Wave Astrophysics',
   title: 'Listening to the ring of spacetime.',
   intro: 'My name is Miyauna (Miya) Copeland, and I’m a physics undergraduate in Austin, Texas, transferring to The University of Texas at Dallas in August 2027. I study the final moments of a black-hole merger. I compute quasinormal-mode predictions for LIGO–Virgo catalog events and document every input and assumption.',
@@ -222,6 +237,10 @@ en: {
     tags: ['Granular Matter','Imaging','Sensing','Measurement','Geophysics'],
     updated: 'Last updated December 24, 2026'},
 
+  mediaEyebrow: 'Snapshots', mediaTitle: 'Me, Tux and a lot of food.',
+  mediaIntro: 'A little montage: the vet clinic, the dog who supervises everything, and whatever I was eating at the time.',
+  mediaEmpty: 'Photos coming soon.',
+
   aboutH: 'About me',
   about: [
     'I’m Miyauna (Miya) Copeland, a physics undergraduate in Austin, Texas. I completed my coursework at Austin Community College in December 2026 and will begin the B.S. in Physics at The University of Texas at Dallas in August 2027. I conduct independent research on black-hole ringdown, and I am currently computing Kerr quasinormal-mode predictions for GW150914, GW200129 and GW170814 from public GWOSC data. I document every input and assumption so each result can be reproduced.',
@@ -234,7 +253,7 @@ en: {
   top: 'Back to top'
 },
 fr: {
-  nav: ['Accueil','Formation','Recherche','Conférences','À propos','Contact'],
+  nav: ['Accueil','Formation','Recherche','Conférences','Médias','À propos','Contact'],
   titles: 'Chercheuse de premier cycle · Astrophysique des ondes gravitationnelles',
   title: 'À l’écoute de la résonance de l’espace-temps.',
   intro: 'Je m’appelle Miyauna (Miya) Copeland, étudiante de premier cycle en physique à Austin, au Texas, et je serai transférée à The University of Texas at Dallas en août 2027. J’étudie les derniers instants de la fusion de deux trous noirs. Je calcule des prédictions de modes quasi normaux pour des événements du catalogue LIGO–Virgo et je documente chaque donnée d’entrée et chaque hypothèse.',
@@ -323,6 +342,10 @@ fr: {
     tags: ['Matière granulaire','Imagerie','Détection','Mesure','Géophysique'],
     updated: 'Dernière mise à jour : 24 décembre 2026'},
 
+  mediaEyebrow: 'Instantanés', mediaTitle: 'Moi, Tux et beaucoup de nourriture.',
+  mediaIntro: 'Un petit montage : la clinique vétérinaire, le chien qui supervise tout, et ce que j’étais en train de manger.',
+  mediaEmpty: 'Photos à venir.',
+
   aboutH: 'À propos de moi',
   about: [
     'Je m’appelle Miyauna (Miya) Copeland, étudiante de premier cycle en physique à Austin, au Texas. J’ai terminé mes cours à l’Austin Community College en décembre 2026 et je commencerai le baccalauréat en physique à The University of Texas at Dallas en août 2027. Je mène une recherche indépendante sur le ringdown des trous noirs et je calcule actuellement des prédictions de modes quasi normaux de Kerr pour GW150914, GW200129 et GW170814 à partir des données publiques du GWOSC. Je documente chaque donnée et chaque hypothèse pour que chaque résultat soit reproductible.',
@@ -334,6 +357,26 @@ fr: {
   foot: '© 2026 Miyauna Copeland',
   top: 'Haut de page'
 }};
+// ---- YOUR PHOTOS (Media tab): [file in the same folder as index.html, English caption, French caption] ----
+// A photo that isn't uploaded yet simply doesn't show. Add, remove or reorder lines freely.
+const PHOTOS = [
+  ['vet-tech.jpg', 'On the job as a vet tech',       'Au travail comme technicienne vétérinaire'],
+  ['tux.jpg',      'Tux, supervising',               'Tux, en pleine supervision'],
+  ['food-1.jpg',   'Fuel for physics',               'Du carburant pour la physique'],
+  ['me-1.jpg',     'Me, mid-adventure',              'Moi, en pleine aventure'],
+  ['food-2.jpg',   'Exhibit A: dinner',              'Pièce à conviction n° 1 : le dîner'],
+  ['tux-2.jpg',    'Tux, again',                     'Tux, encore'],
+  ['food-3.jpg',   'Second helping',                 'Un deuxième service'],
+  ['me-2.jpg',     'Me, very happy',                 'Moi, très heureuse'],
+  ['food-4.jpg',   'Research snacks',                'Collations de recherche'],
+  ['food-5.jpg',   'Worth it',                       'Ça en valait la peine'],
+  ['me-3.jpg',     'Me, again',                      'Moi, encore'],
+  ['food-6.jpg',   'Dessert is a core subject',      'Le dessert est une matière principale']
+];
+function mediaErr(img) {
+  img.closest('figure').remove();
+  if (!document.querySelector('.montage figure')) document.getElementById('mediaEmpty').hidden = false;
+}
 const EMAIL = 'copelandmiya958@gmail.com';
 const LINKS = [                            // [label, url]; empty urls are hidden
   ['LinkedIn','https://www.linkedin.com/in/miyauna-copeland-aa10552ab'],
@@ -343,7 +386,7 @@ const LINKS = [                            // [label, url]; empty urls are hidde
 ];
 
 // ---------- PAGES ----------
-const IDS = ['home','education','research','conferences','about','contact'];
+const IDS = ['home','education','research','conferences','media','about','contact'];
 const $ = id => document.getElementById(id);
 let lang = 'en', sim;
 const lk = (txt, href) => !href ? '' :
@@ -405,6 +448,9 @@ function draw() {
 
     conferences: head(t.confEyebrow, t.confTitle, t.confIntro)
       + `<h2>${t.confUpH}</h2><article class="card stack"><span class="eyebrow">${t.confTalk.when} · ${t.confTalk.status}</span><h3>${t.confTalk.title}</h3><p class="org">${t.confTalk.num} · ${t.confTalk.presenter}</p><dl class="meta">${t.confTalk.meta.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><h3>${t.confTalk.abstractH}</h3><p>${t.confTalk.abstract}</p><h3 style="margin-top:1rem">${t.confTalk.authorsH}</h3><p>${t.confTalk.authors}</p><p class="small">${t.confTalk.affil}</p><h3 style="margin-top:1rem">${t.confTalk.fundH}</h3><p class="small">${t.confTalk.fund}</p><p class="small">${t.confTalk.note}</p><div class="chips">${t.confTalk.tags.map(x => `<span>${x}</span>`).join('')}</div><p class="small">${t.confTalk.updated}</p></article>`,
+
+    media: head(t.mediaEyebrow, t.mediaTitle, t.mediaIntro)
+      + `<div class="montage">${PHOTOS.map(([f, en, fr]) => { const c = lang === 'en' ? en : fr; return `<figure><img src="${f}" alt="${c}" onerror="mediaErr(this)"><figcaption>${c}</figcaption></figure>`; }).join('')}</div><p class="lede" id="mediaEmpty" hidden>${t.mediaEmpty}</p>`,
 
     about: `<h2>${t.aboutH}</h2>${t.about.map(p => `<div class="card stack"><p style="color:var(--ink)">${p}</p></div>`).join('')}`
       + (SHOW_FEATURES ? `<h2>${t.featH}</h2>${pairs([t.feat])}` : ''),
@@ -580,6 +626,12 @@ function blackHoles(c) {
   return { merge: () => { if (ring) reset(); else falling = true; } };
 }
 
+$('page').addEventListener('click', e => {
+  const img = e.target.closest('.montage figure img'); if (!img) return;
+  const lb = $('lb'); lb.querySelector('img').src = img.src; lb.querySelector('p').textContent = img.alt; lb.hidden = false;
+});
+$('lb').addEventListener('click', () => $('lb').hidden = true);
+addEventListener('keydown', e => { if (e.key === 'Escape') $('lb').hidden = true; });
 addEventListener('hashchange', () => { draw(); scrollTo({top:0, behavior:'instant'}); });
 sim = blackHoles($('sky'));
 draw();
