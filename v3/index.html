@@ -22,7 +22,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 :focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 
 canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;transition:opacity .6s}
-body:not([data-page="home"]) canvas{opacity:.6}
+body[data-page="research"] canvas{opacity:.6}
 
 .wrap{max-width:60rem;margin:auto;padding:0 1.25rem 1.25rem;pointer-events:none}
 .wrap a,.wrap button,.wrap .card,.wrap .tl time,footer{pointer-events:auto}
@@ -50,7 +50,7 @@ main{animation:pf .5s ease both}
 .hero .bottom{margin-top:auto;padding-bottom:.8rem;max-width:40rem}
 .titles{color:var(--teal);letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
 h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:.5rem 0 1rem;text-shadow:0 2px 20px #000}
-h2{margin:3rem 0 1rem}
+h2{margin:3.6rem 0 1.1rem}
 .hero p{text-shadow:0 1px 12px #000}
 .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:1.5rem}
 .note{font:1.6rem/1.2 'Reenie Beanie',cursive;color:var(--violet);text-align:center;margin:0 0 .4rem}
@@ -84,7 +84,6 @@ h2{margin:3rem 0 1rem}
 .meta div{border-left:2px solid var(--line);padding-left:.8rem}
 .meta dt{color:var(--teal);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .2rem}
 .meta dd{margin:0;color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
 .ticket{display:grid;grid-template-columns:10rem minmax(0,1fr);background:rgba(var(--cr),.88);border:1px solid var(--line);border-radius:1rem;overflow:hidden;color:inherit;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .ticket:hover{transform:translateY(-5px);border-color:var(--teal);box-shadow:0 14px 32px -14px rgba(var(--ar),.45);text-decoration:none}
 .ticket .stub{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1rem;border-right:2px dashed var(--line)}
@@ -114,8 +113,15 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:rgba(255
 .icon{width:3.1rem;height:3.1rem;border-radius:50%;border:1px solid var(--dim);display:inline-flex;align-items:center;justify-content:center;color:var(--ink);transition:transform .2s,border-color .2s,color .2s}
 .icon:hover{transform:translateY(-3px);border-color:var(--teal);color:var(--teal);text-decoration:none}
 .icon svg{width:1.4rem;height:1.4rem;display:block}
-.chips.big span{font-size:.95rem;padding:.3rem .9rem}
-.chips span{border:1px solid var(--line);border-radius:2rem;padding:.15rem .7rem;font-size:.82rem;color:var(--dim)}
+.scribble{font:2.1rem/1.45 'Reenie Beanie',cursive;color:var(--violet);margin:.2rem 0 0;text-shadow:0 1px 12px #000}
+.scribble i{font-style:normal;color:var(--yellow);margin:0 .55em;font-size:.7em;vertical-align:.12em}
+.scribble.sm{font-size:1.5rem;margin-top:1rem}
+details{margin-top:1rem;border-top:1px solid var(--line);padding-top:.7rem}
+details summary{cursor:pointer;color:var(--teal);font-weight:600;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";display:inline-block;width:1.2rem;color:var(--yellow)}
+details[open] summary::before{content:"–"}
+details p{margin-top:.6rem!important}
 footer{margin-top:4rem;padding:2rem 0 4rem;border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:.9rem}
 footer a{margin:0 .4rem}
 @media (max-width:640px){.tl{grid-template-columns:1fr;gap:.3rem}.tl time{padding-top:0}}
@@ -135,18 +141,26 @@ footer a{margin:0 .4rem}
 <div id="lb" hidden role="dialog" aria-label="Photo"><img alt=""><p></p></div>
 
 <script>
-// ---------- SWITCHES ----------
-const PALETTE = 'rose';          // 'rose' | 'aurora' | 'lunar' | 'ember'  (change this one word to recolor the site)
+// Each tab has its own color palette. Change a word below to recolor that tab.
+// Palettes: 'rose' | 'aurora' | 'lunar' | 'ember' | 'dusk'
+const PAGE_PALETTE = {home:'rose', education:'lunar', research:'aurora', conferences:'ember', media:'dusk', about:'rose', contact:'lunar'};
 const PALETTES = {
   rose:   {bg:'#07070c', ink:'#fbf5ee', dim:'#c9bcc4', teal:'#ff8fa3', violet:'#ffb38a', yellow:'#ffd65a', line:'#3a2c3f', cr:'23,18,31', ar:'255,143,163', gr:'255,143,163', rr:'255,214,90'},
   aurora: {bg:'#050b0f', ink:'#effaf7', dim:'#b4c9c6', teal:'#5eead4', violet:'#a78bfa', yellow:'#fde68a', line:'#1f3a3c', cr:'12,24,28', ar:'94,234,212', gr:'94,234,212', rr:'253,230,138'},
   lunar:  {bg:'#06080e', ink:'#f1f4fb', dim:'#b9c2d6', teal:'#8ab4ff', violet:'#c4b5fd', yellow:'#ffd65a', line:'#28324a', cr:'16,21,34', ar:'138,180,255', gr:'138,180,255', rr:'255,214,90'},
-  ember:  {bg:'#0a0706', ink:'#fdf3ea', dim:'#d1bfb2', teal:'#ff9f5a', violet:'#f4c27a', yellow:'#9be3ff', line:'#43302a', cr:'28,18,15', ar:'255,159,90', gr:'255,159,90', rr:'155,227,255'}
+  ember:  {bg:'#0a0706', ink:'#fdf3ea', dim:'#d1bfb2', teal:'#ff9f5a', violet:'#f4c27a', yellow:'#9be3ff', line:'#43302a', cr:'28,18,15', ar:'255,159,90', gr:'255,159,90', rr:'155,227,255'},
+  dusk:   {bg:'#0a0612', ink:'#f8f1ff', dim:'#cbbfd9', teal:'#c4a1ff', violet:'#ff9fd2', yellow:'#ffe08a', line:'#3a2a52', cr:'22,15,34', ar:'196,161,255', gr:'196,161,255', rr:'255,159,210'}
 };
-const P = PALETTES[PALETTE] || PALETTES.rose;
-{ const r = document.documentElement.style, set = (k,v) => r.setProperty(k,v);
+let P = PALETTES.rose;
+function theme(page) {
+  P = PALETTES[PAGE_PALETTE[page]] || PALETTES.rose;
+  const set = (k, v) => document.documentElement.style.setProperty(k, v);
   set('--bg',P.bg); set('--ink',P.ink); set('--dim',P.dim); set('--teal',P.teal); set('--violet',P.violet);
-  set('--yellow',P.yellow); set('--line',P.line); set('--cr',P.cr); set('--ar',P.ar); }
+  set('--yellow',P.yellow); set('--line',P.line); set('--cr',P.cr); set('--ar',P.ar);
+}
+theme('home');
+
+// ---------- SWITCHES ----------
 const SHOW_CONFERENCE = false;   // set true once the APS poster is formally accepted
 const SHOW_FEATURES   = false;   // set true once the ACC / The Cosmic Current features are published
 
@@ -286,7 +300,7 @@ en: {
   about: [
     'I’m Miyauna (Miya) Copeland, a physics undergraduate in Austin, Texas. I completed my coursework at Austin Community College in December 2026 and will begin the B.S. in Physics at The University of Texas at Dallas in August 2027. I conduct independent research on black-hole ringdown, and I am currently computing Kerr quasinormal-mode predictions for GW150914, GW200129 and GW170814 from public GWOSC data. I document every input and assumption so each result can be reproduced.',
     'I serve as Lead Scientist for the science sub-team and as Experimental / Instrumentation Scientist on LUNA-CAST, a NASA L’SPACE proposal team awarded $10,000 in seed funding for lunar dust research at NASA Marshall Space Flight Center. My work spans ultraviolet imaging analysis, optical flow methods, dust tracking and experimental design. I am a co-author on the team’s poster at the American Physical Society Global Physics Summit. I also served as Astrobiologist and then Chief Scientist in NASA L’SPACE’s Mission Concept Academy, completed the first phase of NASA’s Community College Aerospace Scholars program, and received a CSMA mini grant from the American Astronomical Society. I am a member of the American Astronomical Society, the American Physical Society and the Society of Physics Students.',
-    'Outside of research, I’m learning French toward B2 proficiency and cooking French food at home, supervised by my Rat Terrier, Tux. I plan to continue in gravitational physics and black-hole astrophysics through graduate study.'],
+    'Outside of research, I speak conversational French and I’m working toward B2. My Rat Terrier, Tux, supervises all of it. I plan to continue in gravitational physics and black-hole astrophysics through graduate study.'],
   featH: 'Features',
   contactH: 'Contact',
   contactText: 'Say hello:',
@@ -425,7 +439,7 @@ fr: {
   about: [
     'Je m’appelle Miyauna (Miya) Copeland, étudiante de premier cycle en physique à Austin, au Texas. J’ai terminé mes cours à l’Austin Community College en décembre 2026 et je commencerai le baccalauréat en physique à The University of Texas at Dallas en août 2027. Je mène une recherche indépendante sur le ringdown des trous noirs et je calcule actuellement des prédictions de modes quasi normaux de Kerr pour GW150914, GW200129 et GW170814 à partir des données publiques du GWOSC. Je documente chaque donnée et chaque hypothèse pour que chaque résultat soit reproductible.',
     'Je suis scientifique principale de l’équipe scientifique et scientifique expérimentale / instrumentation au sein de LUNA-CAST, une équipe de proposition NASA L’SPACE dotée de 10 000 $ de financement initial pour la recherche sur la poussière lunaire au NASA Marshall Space Flight Center. Mon travail couvre l’analyse d’images ultraviolettes, le flux optique, le suivi de poussière et la conception expérimentale. Je suis co-autrice du poster de l’équipe au American Physical Society Global Physics Summit. J’ai aussi été astrobiologiste puis scientifique en chef à la Mission Concept Academy de NASA L’SPACE, terminé la première phase du programme NASA Community College Aerospace Scholars et reçu une CSMA mini grant de l’American Astronomical Society. Je suis membre de l’American Astronomical Society, de l’American Physical Society et de la Society of Physics Students.',
-    'En dehors de la recherche, j’apprends le français vers le niveau B2 et je cuisine français à la maison, sous la supervision de Tux, mon rat terrier. Je souhaite poursuivre en physique gravitationnelle et en astrophysique des trous noirs par des études supérieures.'],
+    'En dehors de la recherche, je parle français de façon conversationnelle et je travaille vers le niveau B2. Tux, mon rat terrier, supervise tout. Je souhaite poursuivre en physique gravitationnelle et en astrophysique des trous noirs par des études supérieures.'],
   featH: 'Presse',
   contactH: 'Contact',
   contactText: 'Écrivez-moi :',
@@ -506,6 +520,7 @@ function draw() {
   const here = IDS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
   document.documentElement.lang = lang;
   document.body.dataset.page = here;
+  theme(here);
   document.title = 'Miyauna Copeland | ' + t.nav[IDS.indexOf(here)];
   $('nav').innerHTML = IDS.map((id,i) => id === 'home' ? '' : `<a href="#${id}" ${id===here?'aria-current="page"':''}>${t.nav[i]}</a>`).join('')
     + `<button class="lang" id="swap" aria-label="Switch language">${lang === 'en' ? 'FR' : 'EN'}</button>`;
@@ -518,7 +533,7 @@ function draw() {
       <div class="bottom"><p class="note">${t.how}</p><div class="mergerow"><button class="mergebtn" id="mergeBtn">${t.merge}</button></div></div></section>
       <div class="rowhead"><h2>${t.eduHomeH}</h2><a href="#education">${t.eduHomeLink}</a></div>
       <div class="grid">${t.edu.slice(0,2).map(([d,deg,sch]) => `<div class="card"><span class="eyebrow">${d}</span><h3>${deg}</h3><p>${sch}</p></div>`).join('')}</div>
-      <h2>${t.intH}</h2><div class="chips big">${t.ints.map(x => `<span>${x}</span>`).join('')}</div>
+      <h2>${t.intH}</h2><p class="scribble">${t.ints.join('<i>✦</i>')}</p>
       <div class="rowhead"><h2>${t.talksH}</h2><a href="#conferences">${t.talksLink}</a></div>
       <a class="ticket" href="#conferences"><div class="stub"><small>${t.stubTop}</small>${daysLeft() >= 0 ? `<b>${daysLeft()}</b><small>${t.stubDays}</small>` : `<b>✓</b><small>${t.stubDone}</small>`}</div><div class="tbody"><span class="eyebrow">${t.confTalk.when} · ${t.confTalk.meta[2][1].split('<br>')[2]}</span><h3>${t.confTalk.title}</h3><p class="org">${t.confTalk.num} · ${t.confTalk.presenter}</p><p class="small">${t.confTalk.meta[1][1].replace('<br>',' · ')}</p></div></a>
       <div class="rowhead"><h2 id="focus">${t.focusH}</h2><a href="#research">${t.focusLink}</a></div>
@@ -541,7 +556,7 @@ function draw() {
     research: researchView(t.rp),
 
     conferences: head(t.confEyebrow, t.confTitle, t.confIntro)
-      + `<h2>${t.confUpH}</h2><article class="card stack"><span class="eyebrow">${t.confTalk.when} · ${t.confTalk.status}</span><h3>${t.confTalk.title}</h3><p class="org">${t.confTalk.num} · ${t.confTalk.presenter}</p><dl class="meta">${t.confTalk.meta.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><h3>${t.confTalk.abstractH}</h3><p>${t.confTalk.abstract}</p><h3 style="margin-top:1rem">${t.confTalk.authorsH}</h3><p>${t.confTalk.authors}</p><p class="small">${t.confTalk.affil}</p><h3 style="margin-top:1rem">${t.confTalk.fundH}</h3><p class="small">${t.confTalk.fund}</p><p class="small">${t.confTalk.note}</p><div class="chips">${t.confTalk.tags.map(x => `<span>${x}</span>`).join('')}</div><p class="small">${t.confTalk.updated}</p></article>`,
+      + `<h2>${t.confUpH}</h2><article class="card stack"><span class="eyebrow">${t.confTalk.when} · ${t.confTalk.status}</span><h3>${t.confTalk.title}</h3><p class="org">${t.confTalk.num} · ${t.confTalk.presenter}</p><dl class="meta">${t.confTalk.meta.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><h3>${t.confTalk.abstractH}</h3><p>${t.confTalk.abstract}</p><h3 style="margin-top:1rem">${t.confTalk.authorsH}</h3><p>${t.confTalk.authors}</p><details><summary>${t.confTalk.affilH}</summary><p class="small">${t.confTalk.affil}</p></details><details><summary>${t.confTalk.fundH}</summary><p class="small">${t.confTalk.fund}</p></details><p class="small">${t.confTalk.note}</p><p class="scribble sm">${t.confTalk.tags.join('<i>✦</i>')}</p><p class="small">${t.confTalk.updated}</p></article>`,
 
     media: head(t.mediaEyebrow, t.mediaTitle, t.mediaIntro)
       + `<div class="montage">${PHOTOS.map(([f, en, fr]) => { const c = lang === 'en' ? en : fr; return `<figure><img src="${f}" alt="${c}" onerror="mediaErr(this)"><figcaption>${c}</figcaption></figure>`; }).join('')}</div><p class="lede" id="mediaEmpty" hidden>${t.mediaEmpty}</p>`,
@@ -598,7 +613,8 @@ function blackHoles(c) {
   // The page sits above the canvas, so pointer input is read from the window.
   // Presses on cards, links, buttons, the nav and the footer are ignored.
   const free = e => !e.target.closest('a,button,.card,header,footer,.tl time,input,textarea');
-  const nearHole = (x, y) => holes().some(([hx, hy, R]) => Math.hypot(x-hx, y-hy) < R*2.4 + 22);
+  const classic = () => ['home','research'].includes(document.body.dataset.page);
+  const nearHole = (x, y) => classic() && holes().some(([hx, hy, R]) => Math.hypot(x-hx, y-hy) < R*2.4 + 22);
 
   addEventListener('pointerdown', e => {
     mouse = {x:e.clientX, y:e.clientY};
@@ -635,6 +651,43 @@ function blackHoles(c) {
     }
   }
 
+  // a different background for each tab
+  function scene(page) {
+    const t = performance.now()/1000, cx = W*.5, cy = H*.5;
+    if (page === 'education') {                       // transfer orbits
+      for (let k = 0; k < 4; k++) {
+        const rx = Math.min(W, 1100)*(.16 + .11*k), ry = rx*.36, tilt = -.38 + k*.09;
+        g.strokeStyle = `rgba(${P.gr},${.34 - k*.05})`; g.lineWidth = 1;
+        g.beginPath(); g.ellipse(W*.5, H*.55, rx, ry, tilt, 0, 7); g.stroke();
+        const a = t*(.5 - k*.09) + k*1.7, ex = Math.cos(a)*rx, ey = Math.sin(a)*ry;
+        const x = W*.5 + ex*Math.cos(tilt) - ey*Math.sin(tilt), y = H*.55 + ex*Math.sin(tilt) + ey*Math.cos(tilt);
+        g.fillStyle = P.yellow; g.beginPath(); g.arc(x, y, 3.2, 0, 7); g.fill();
+      }
+      g.fillStyle = '#000'; g.beginPath(); g.arc(W*.5, H*.55, 12, 0, 7); g.fill();
+      g.strokeStyle = `rgba(${P.rr},.5)`; g.beginPath(); g.arc(W*.5, H*.55, 13, 0, 7); g.stroke();
+    } else if (page === 'conferences') {              // signal rings spreading out
+      const ox = W*.78, oy = H*.3, maxR = Math.hypot(W, H)*.8;
+      for (let i = 0; i < 7; i++) {
+        const r = ((t*55 + i*maxR/7) % maxR), al = Math.max(0, 1 - r/maxR);
+        g.strokeStyle = `rgba(${P.gr},${al*.4})`; g.lineWidth = 1.2;
+        g.beginPath(); g.arc(ox, oy, r, 0, 7); g.stroke();
+      }
+      g.fillStyle = P.yellow; g.beginPath(); g.arc(ox, oy, 3.5, 0, 7); g.fill();
+    } else if (page === 'media') {                    // drifting soft light
+      for (let i = 0; i < 6; i++) {
+        const x = W*(.5 + .42*Math.sin(t*.07 + i*1.9)), y = H*(.5 + .4*Math.cos(t*.05 + i*2.3)), r = Math.min(W, H)*(.22 + .05*i%3);
+        const gr = g.createRadialGradient(x, y, 0, x, y, r);
+        gr.addColorStop(0, `rgba(${i%2 ? P.gr : P.rr},.16)`); gr.addColorStop(1, `rgba(${i%2 ? P.gr : P.rr},0)`);
+        g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+      }
+    } else {                                          // about / contact: a slow drifting star lane
+      for (let i = 0; i < 70; i++) {
+        const sp = .01 + (i%5)*.006, x = ((i*149.3 + t*sp*W*.6) % (W + 20)) - 10, y = (i*83.7 % H);
+        g.fillStyle = `rgba(255,242,230,${.25 + (i%4)*.15})`; g.fillRect(x, y, 1.2 + (i%3)*.5, 1.2 + (i%3)*.5);
+      }
+    }
+  }
+
   function tick() {
     let h = 0;
     if (ring) { ring++; h = Math.exp(-ring/35)*Math.sin(ring*.7); }
@@ -664,6 +717,9 @@ function blackHoles(c) {
       if (x < -4 || y < -4 || x > W+4 || y > H+4) continue;
       g.fillRect(x, y, s, s);
     }
+
+    const page = document.body.dataset.page;
+    if (page !== 'home' && page !== 'research') { scene(page); requestAnimationFrame(tick); return; }
 
     const amp = ring ? 14*Math.exp(-ring/90) : 9*Math.min(1, .4/sep);
     const phase = ring ? ring*.25 : angle*2;
