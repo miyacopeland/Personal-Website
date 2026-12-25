@@ -113,9 +113,17 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:rgba(255
 .icon{width:3.1rem;height:3.1rem;border-radius:50%;border:1px solid var(--dim);display:inline-flex;align-items:center;justify-content:center;color:var(--ink);transition:transform .2s,border-color .2s,color .2s}
 .icon:hover{transform:translateY(-3px);border-color:var(--teal);color:var(--teal);text-decoration:none}
 .icon svg{width:1.4rem;height:1.4rem;display:block}
-.scribble{font:2.1rem/1.45 'Reenie Beanie',cursive;color:var(--violet);margin:.2rem 0 0;text-shadow:0 1px 12px #000}
-.scribble i{font-style:normal;color:var(--yellow);margin:0 .55em;font-size:.7em;vertical-align:.12em}
-.scribble.sm{font-size:1.5rem;margin-top:1rem}
+/* floating words (interests, topics) */
+.floaters{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin:.4rem 0 0;padding:.5rem 0}
+.floaters span{position:relative;display:inline-block;padding-left:1.05rem;font:2rem/1.2 'Reenie Beanie',cursive;color:var(--violet);text-shadow:0 1px 12px #000;animation:bob 5s ease-in-out infinite alternate}
+.floaters span::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--yellow);box-shadow:0 0 10px 1px var(--yellow)}
+.floaters span:nth-child(3n+1){font-size:2.3rem;animation-duration:6.4s}
+.floaters span:nth-child(3n+2){animation-duration:5.4s;animation-delay:-1.8s}
+.floaters span:nth-child(3n){font-size:1.8rem;animation-duration:7.2s;animation-delay:-3.5s}
+.floaters.sm{margin-top:1rem}
+.floaters.sm span{font-size:1.45rem!important}
+@keyframes bob{from{transform:translateY(-5px)}to{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.floaters span{animation:none}}
 details{margin-top:1rem;border-top:1px solid var(--line);padding-top:.7rem}
 details summary{cursor:pointer;color:var(--teal);font-weight:600;list-style:none}
 details summary::-webkit-details-marker{display:none}
@@ -533,7 +541,7 @@ function draw() {
       <div class="bottom"><p class="note">${t.how}</p><div class="mergerow"><button class="mergebtn" id="mergeBtn">${t.merge}</button></div></div></section>
       <div class="rowhead"><h2>${t.eduHomeH}</h2><a href="#education">${t.eduHomeLink}</a></div>
       <div class="grid">${t.edu.slice(0,2).map(([d,deg,sch]) => `<div class="card"><span class="eyebrow">${d}</span><h3>${deg}</h3><p>${sch}</p></div>`).join('')}</div>
-      <h2>${t.intH}</h2><p class="scribble">${t.ints.join('<i>✦</i>')}</p>
+      <h2>${t.intH}</h2><div class="floaters">${t.ints.map(x => `<span>${x}</span>`).join('')}</div>
       <div class="rowhead"><h2>${t.talksH}</h2><a href="#conferences">${t.talksLink}</a></div>
       <a class="ticket" href="#conferences"><div class="stub"><small>${t.stubTop}</small>${daysLeft() >= 0 ? `<b>${daysLeft()}</b><small>${t.stubDays}</small>` : `<b>✓</b><small>${t.stubDone}</small>`}</div><div class="tbody"><span class="eyebrow">${t.confTalk.when} · ${t.confTalk.meta[2][1].split('<br>')[2]}</span><h3>${t.confTalk.title}</h3><p class="org">${t.confTalk.num} · ${t.confTalk.presenter}</p><p class="small">${t.confTalk.meta[1][1].replace('<br>',' · ')}</p></div></a>
       <div class="rowhead"><h2 id="focus">${t.focusH}</h2><a href="#research">${t.focusLink}</a></div>
@@ -556,7 +564,7 @@ function draw() {
     research: researchView(t.rp),
 
     conferences: head(t.confEyebrow, t.confTitle, t.confIntro)
-      + `<h2>${t.confUpH}</h2><article class="card stack"><span class="eyebrow">${t.confTalk.when} · ${t.confTalk.status}</span><h3>${t.confTalk.title}</h3><p class="org">${t.confTalk.num} · ${t.confTalk.presenter}</p><dl class="meta">${t.confTalk.meta.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><h3>${t.confTalk.abstractH}</h3><p>${t.confTalk.abstract}</p><h3 style="margin-top:1rem">${t.confTalk.authorsH}</h3><p>${t.confTalk.authors}</p><details><summary>${t.confTalk.affilH}</summary><p class="small">${t.confTalk.affil}</p></details><details><summary>${t.confTalk.fundH}</summary><p class="small">${t.confTalk.fund}</p></details><p class="small">${t.confTalk.note}</p><p class="scribble sm">${t.confTalk.tags.join('<i>✦</i>')}</p><p class="small">${t.confTalk.updated}</p></article>`,
+      + `<h2>${t.confUpH}</h2><article class="card stack"><span class="eyebrow">${t.confTalk.when} · ${t.confTalk.status}</span><h3>${t.confTalk.title}</h3><p class="org">${t.confTalk.num} · ${t.confTalk.presenter}</p><dl class="meta">${t.confTalk.meta.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><h3>${t.confTalk.abstractH}</h3><p>${t.confTalk.abstract}</p><h3 style="margin-top:1rem">${t.confTalk.authorsH}</h3><p>${t.confTalk.authors}</p><details><summary>${t.confTalk.affilH}</summary><p class="small">${t.confTalk.affil}</p></details><details><summary>${t.confTalk.fundH}</summary><p class="small">${t.confTalk.fund}</p></details><p class="small">${t.confTalk.note}</p><div class="floaters sm">${t.confTalk.tags.map(x => `<span>${x}</span>`).join('')}</div><p class="small">${t.confTalk.updated}</p></article>`,
 
     media: head(t.mediaEyebrow, t.mediaTitle, t.mediaIntro)
       + `<div class="montage">${PHOTOS.map(([f, en, fr]) => { const c = lang === 'en' ? en : fr; return `<figure><img src="${f}" alt="${c}" onerror="mediaErr(this)"><figcaption>${c}</figcaption></figure>`; }).join('')}</div><p class="lede" id="mediaEmpty" hidden>${t.mediaEmpty}</p>`,
