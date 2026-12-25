@@ -95,20 +95,43 @@ h2{margin:3.6rem 0 1.1rem}
 ol.steps{margin:.4rem 0 0;padding-left:1.3rem;display:grid;gap:.6rem;color:var(--dim)}
 ol.steps b{color:var(--ink)}
 code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:rgba(255,255,255,.07);border-radius:.3rem;padding:.05rem .35rem}
-/* media montage */
-.montage{columns:3 15rem;column-gap:1.2rem;padding:.5rem 0 1rem}
-.montage figure{break-inside:avoid;margin:0 0 1.4rem;padding:.55rem .55rem .2rem;background:rgba(var(--cr),.92);border:1px solid var(--line);border-radius:.6rem;box-shadow:0 10px 26px -14px #000;transition:transform .25s ease,border-color .25s ease;cursor:zoom-in;pointer-events:auto}
-.montage figure:nth-child(4n+1){transform:rotate(-1.6deg)}
-.montage figure:nth-child(4n+2){transform:rotate(1.2deg)}
-.montage figure:nth-child(4n+3){transform:rotate(-.6deg)}
-.montage figure:nth-child(4n){transform:rotate(1.8deg)}
-.montage figure:hover{transform:rotate(0) scale(1.03);border-color:var(--teal);z-index:2;position:relative}
+/* research: text beside a picture or chart */
+.split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:1.4rem;align-items:center}
+.split.flip{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.split.flip .rpic{order:-1}
+.split.solo{grid-template-columns:1fr}
+.split>.card{margin-bottom:0}
+.split{margin-bottom:1rem}
+.rpic{display:grid;gap:1rem;pointer-events:auto}
+.rpic figure{margin:0;padding:.5rem .5rem .4rem;background:rgba(var(--cr),.92);border:1px solid var(--line);border-radius:.8rem;cursor:zoom-in;transition:border-color .25s ease,translate .25s ease}
+.rpic figure:hover{border-color:var(--teal);translate:0 -4px}
+.rpic img{display:block;width:100%;height:auto;border-radius:.4rem}
+.rpic figcaption{color:var(--dim);font-size:.82rem;padding:.5rem .3rem .1rem;text-align:center}
+@media (max-width:760px){.split,.split.flip{grid-template-columns:1fr}.split.flip .rpic{order:0}}
+/* media montage (floating cards + viewer) */
+.montage{columns:3 15rem;column-gap:1.4rem;padding:.8rem 0 1rem}
+.montage figure{break-inside:avoid;margin:0 0 1.6rem;padding:.55rem .55rem .5rem;background:rgba(var(--cr),.92);border:1px solid var(--line);border-radius:.6rem;box-shadow:0 14px 30px -16px #000;cursor:zoom-in;pointer-events:auto;rotate:var(--r,0deg);animation:drift 6s ease-in-out infinite alternate;transition:rotate .3s ease,scale .3s ease,border-color .25s ease}
+.montage figure:nth-child(4n+1){--r:-1.6deg}
+.montage figure:nth-child(4n+2){--r:1.2deg;animation-duration:7.4s;animation-delay:-2s}
+.montage figure:nth-child(4n+3){--r:-.6deg;animation-duration:6.6s;animation-delay:-4s}
+.montage figure:nth-child(4n){--r:1.8deg;animation-duration:8s;animation-delay:-1s}
+.montage figure:hover{rotate:0deg;scale:1.04;border-color:var(--teal);animation-play-state:paused;z-index:2;position:relative}
+@keyframes drift{from{translate:0 -7px}to{translate:0 8px}}
 .montage img{display:block;width:100%;height:auto;border-radius:.3rem}
-.montage figcaption{font:1.45rem/1.2 'Reenie Beanie',cursive;color:var(--violet);text-align:center;padding:.5rem .3rem .6rem}
-#lb{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;background:rgba(5,4,9,.92);padding:1rem;cursor:zoom-out}
+.montage figcaption{font:1.45rem/1.2 'Reenie Beanie',cursive;color:var(--violet);text-align:center;padding:.5rem .3rem .2rem}
+.montage .view{display:block;margin:.3rem auto .1rem;padding:.15rem .9rem;font-size:.85rem;border-color:var(--teal);color:var(--teal)}
+#lb{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;gap:.6rem;background:rgba(5,4,9,.94);padding:3rem .5rem 1rem}
 #lb[hidden]{display:none}
-#lb img{max-width:min(92vw,60rem);max-height:80vh;border-radius:.5rem}
-#lb p{margin:0;font:1.8rem/1.2 'Reenie Beanie',cursive;color:var(--violet)}
+#lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:.7rem;max-width:min(80vw,60rem)}
+#lb img{max-width:100%;max-height:68vh;border-radius:.5rem;box-shadow:0 20px 50px -20px #000}
+#lb figcaption{text-align:center;max-width:42rem}
+#lb figcaption b{display:block;font:2rem/1.2 'Reenie Beanie',cursive;color:var(--violet);font-weight:400}
+#lb figcaption span{display:block;color:var(--dim);font-size:1rem}
+#lb figcaption small{display:block;margin-top:.4rem;color:var(--dim);font-size:.8rem;letter-spacing:.1em}
+#lb .lbn,#lb .lbx{border-radius:50%;padding:0;width:2.8rem;height:2.8rem;font-size:1.6rem;line-height:1;display:flex;align-items:center;justify-content:center;flex:none;background:rgba(var(--cr),.9)}
+#lb .lbx{position:absolute;top:.8rem;right:.8rem;font-size:1.4rem}
+@media (max-width:640px){#lb{flex-wrap:wrap;align-content:center}#lb figure{max-width:96vw;order:1;width:100%}#lb .lbn{order:2}}
+@media (prefers-reduced-motion:reduce){.montage figure{animation:none}}
 .icons{display:flex;gap:.9rem;margin-top:.2rem}
 .icon{width:3.1rem;height:3.1rem;border-radius:50%;border:1px solid var(--dim);display:inline-flex;align-items:center;justify-content:center;color:var(--ink);transition:transform .2s,border-color .2s,color .2s}
 .icon:hover{transform:translateY(-3px);border-color:var(--teal);color:var(--teal);text-decoration:none}
@@ -146,7 +169,7 @@ footer a{margin:0 .4rem}
   <main id="page"></main>
   <footer id="foot"></footer>
 </div>
-<div id="lb" hidden role="dialog" aria-label="Photo"><img alt=""><p></p></div>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lbx" aria-label="Close">×</button><button class="lbn" id="lbPrev" aria-label="Previous photo">‹</button><figure><img alt=""><figcaption><b></b><span></span><small></small></figcaption></figure><button class="lbn" id="lbNext" aria-label="Next photo">›</button></div>
 
 <script>
 // Each tab has its own color palette. Change a word below to recolor that tab.
@@ -246,6 +269,9 @@ en: {
   rp: {
     eyebrow: 'Research', title: 'What the final moments of a merger can tell us.',
     lede: 'My research interests span gravitational physics, black-hole astrophysics, and planetary surface environments. I approach these questions through computational analysis and experimental investigation, with an emphasis on connecting theoretical predictions to measurable physical behavior.',
+    pics: {rd: [['ringdown-chart.png', 'Kerr (2,2,0) ringdown prediction from catalog remnant parameters']],
+           lc: [['luna-cast.jpg', 'LUNA-CAST']],
+           mca: [['mca-concept.png', 'Mission Concept Academy: mission concept']]},
     rdH: 'Black-hole ringdown',
     rd: ['When two black holes merge, the resulting remnant settles toward a stable Kerr state through a process known as ringdown. During this stage, it emits gravitational waves with characteristic oscillation frequencies and damping times determined by its mass and spin.',
          'My independent computational research examines Kerr quasinormal-mode (QNM) predictions in the context of publicly available gravitational-wave observations. I investigate how remnant properties influence theoretical ringdown behavior and how those predictions relate to catalog measurements.'],
@@ -302,7 +328,7 @@ en: {
 
   mediaEyebrow: 'Media', mediaTitle: 'Beyond the lab.',
   mediaIntro: 'What I get up to outside of physics: time outdoors, good food, and appreciating other cultures.',
-  mediaEmpty: 'Photos coming soon.',
+  mediaEmpty: 'Photos coming soon.', view: 'View',
 
   aboutH: 'About me',
   about: [
@@ -385,6 +411,9 @@ fr: {
   rp: {
     eyebrow: 'Recherche', title: 'Ce que les derniers instants d’une fusion peuvent nous apprendre.',
     lede: 'Mes intérêts de recherche couvrent la physique gravitationnelle, l’astrophysique des trous noirs et les environnements de surface planétaires. J’aborde ces questions par l’analyse numérique et l’investigation expérimentale, en reliant les prédictions théoriques à des comportements physiques mesurables.',
+    pics: {rd: [['ringdown-chart.png', 'Prédiction de ringdown de Kerr (2,2,0) à partir des paramètres du résidu du catalogue']],
+           lc: [['luna-cast.jpg', 'LUNA-CAST']],
+           mca: [['mca-concept.png', 'Mission Concept Academy : concept de mission']]},
     rdH: 'Ringdown des trous noirs',
     rd: ['Quand deux trous noirs fusionnent, le résidu se stabilise vers un état de Kerr par un processus appelé ringdown. À ce stade, il émet des ondes gravitationnelles dont les fréquences d’oscillation et les temps d’amortissement caractéristiques dépendent de sa masse et de son spin.',
          'Ma recherche numérique indépendante examine les prédictions de modes quasi normaux (QNM) de Kerr à la lumière des observations publiques d’ondes gravitationnelles. J’étudie comment les propriétés du résidu influencent le ringdown théorique et comment ces prédictions se rapportent aux mesures du catalogue.'],
@@ -441,7 +470,7 @@ fr: {
 
   mediaEyebrow: 'Médias', mediaTitle: 'En dehors du labo.',
   mediaIntro: 'Ce que je fais en dehors de la physique : du temps dehors, de la bonne cuisine et l’appréciation d’autres cultures.',
-  mediaEmpty: 'Photos à venir.',
+  mediaEmpty: 'Photos à venir.', view: 'Voir',
 
   aboutH: 'À propos de moi',
   about: [
@@ -454,17 +483,18 @@ fr: {
   foot: '© 2026 Miyauna Copeland',
   top: 'Haut de page'
 }};
-// ---- YOUR PHOTOS (Media tab): ['file name', 'English caption', 'French caption'] ----
+// ---- YOUR PHOTOS (Media tab): ['file name', 'English caption', 'French caption', 'English story (optional)', 'French story (optional)'] ----
+// The caption shows on the card. The story shows under the big picture when someone clicks View.
 // Upload the photos into the folder named in PHOTO_DIR (inside v3). File names must match exactly (capital letters count).
 // Leave a caption as '' for no caption. A photo that isn't uploaded simply doesn't show.
 const PHOTO_DIR = 'photos/';   // folder inside v3 that holds the pictures (use '' for the main folder)
 const PHOTOS = [
-  ['Celebrating Bangladeshi culture.jpeg', 'Celebrating Bangladeshi culture',  'Célébrer la culture bangladaise'],
-  ['hiking.jpg',                           'Out on a hike',                    'En randonnée'],
-  ['lady-bird-lake-caneoing.jpg',          'Canoeing on Lady Bird Lake',       'En canoë sur le lac Lady Bird'],
-  ['irish-pub!.jpg',                       'At an Irish pub',                  'Dans un pub irlandais'],
-  ['ramen.jpeg',                           'Ramen',                            'Ramen'],
-  ['sushi.jpeg',                           'Sushi',                            'Sushi']
+  ['Celebrating Bangladeshi culture.jpeg', 'Celebrating Bangladeshi culture',  'Célébrer la culture bangladaise', '', ''],
+  ['hiking.jpg',                           'Out on a hike',                    'En randonnée',                    '', ''],
+  ['lady-bird-lake-caneoing.jpg',          'Canoeing on Lady Bird Lake',       'En canoë sur le lac Lady Bird',   '', ''],
+  ['irish-pub!.jpg',                       'At an Irish pub',                  'Dans un pub irlandais',           '', ''],
+  ['ramen.jpeg',                           'Ramen',                            'Ramen',                           '', ''],
+  ['sushi.jpeg',                           'Sushi',                            'Sushi',                           '', '']
 ];
 function mediaErr(img) {
   img.closest('figure').remove();
@@ -506,17 +536,26 @@ const TALK_DATE = new Date('2027-04-14T12:15:00-04:00');
 const daysLeft = () => Math.ceil((TALK_DATE - Date.now()) / 864e5);
 const featCards = t => SHOW_FEATURES ? [t.feat] : [];
 
+const FIG_DIR = 'figures/';   // folder inside v3 for charts and research pictures
+function figErr(img) {
+  const box = img.closest('.rpic'); img.closest('figure').remove();
+  if (!box.children.length) { box.closest('.split').classList.add('solo'); box.remove(); }
+}
+const split = (cardHtml, pics, flip) => {
+  const figs = (pics || []).map(([f, c]) => `<figure data-cap="${c.replace(/"/g,'&quot;')}" data-desc=""><img src="${encodeURI(FIG_DIR + f)}" alt="${c.replace(/"/g,'&quot;')}" onerror="figErr(this)"><figcaption>${c}</figcaption></figure>`).join('');
+  return `<div class="split${flip ? ' flip' : ''}">${cardHtml}<div class="rpic">${figs}</div></div>`;
+};
 const researchView = r => {
   const status = x => `<span class="eyebrow">${x}</span>`;
   const link = ([txt, href]) => `<p style="margin-top:.8rem"><a href="${href}" target="_blank" rel="noopener">${txt}</a></p>`;
   return head(r.eyebrow, r.title, r.lede)
-    + `<h2>${r.rdH}</h2><div class="card stack">${r.rd.map(p => `<p>${p}</p>`).join('')}<p style="color:var(--ink)"><b>${r.principle[0]}</b> ${r.principle[1]}</p></div>`
+    + `<h2>${r.rdH}</h2>` + split(`<div class="card stack">${r.rd.map(p => `<p>${p}</p>`).join('')}<p style="color:var(--ink)"><b>${r.principle[0]}</b> ${r.principle[1]}</p></div>`, r.pics.rd, false)
     + `<h2>${r.caH}</h2><div class="card stack">${status(r.caStatus)}<ol class="steps">${r.ca.map(([b, x]) => `<li><b>${b}</b> ${x}</li>`).join('')}</ol></div>`
     + `<h2>${r.csH}</h2><div class="grid">${r.cs.map(([h, x]) => `<div class="card"><h3>${h}</h3><p>${x}</p></div>`).join('')}</div>`
-    + `<h2>${r.exH}</h2><div class="card stack">${status(r.lc.status)}<h3>${r.lc.title}</h3><p class="org">${r.lc.role}</p><p>${r.lc.p1}</p><p><b style="color:var(--ink)">${r.lc.contribH}</b></p>${ul(r.lc.contrib)}<p style="margin-top:1rem">${r.lc.p2}</p>${link(r.lc.link)}</div>`
+    + `<h2>${r.exH}</h2>` + split(`<div class="card stack">${status(r.lc.status)}<h3>${r.lc.title}</h3><p class="org">${r.lc.role}</p><p>${r.lc.p1}</p><p><b style="color:var(--ink)">${r.lc.contribH}</b></p>${ul(r.lc.contrib)}<p style="margin-top:1rem">${r.lc.p2}</p>${link(r.lc.link)}</div>`, r.pics.lc, true)
     + `<div class="card stack">${status(r.lg.status)}<h3>${r.lg.title}</h3><p class="org">${r.lg.role}</p><p>${r.lg.p}</p></div>`
     + `<h2>${r.pvH}</h2><p class="lede" style="margin-bottom:1rem">${r.pvLede}</p>`
-    + [r.mca, r.npwee].map(c => `<div class="card stack"><h3>${c.title}</h3><p class="org">${c.role}</p><p>${c.p}</p>${link(c.link)}</div>`).join('');
+    + [[r.mca, r.pics.mca], [r.npwee, null]].map(([c, pics]) => split(`<div class="card stack"><h3>${c.title}</h3><p class="org">${c.role}</p><p>${c.p}</p>${link(c.link)}</div>`, pics, false)).join('');
 };
 
 function draw() {
@@ -563,7 +602,7 @@ function draw() {
       + `<h2>${t.confUpH}</h2><article class="card stack"><span class="eyebrow">${t.confTalk.when} · ${t.confTalk.status}</span><h3>${t.confTalk.title}</h3><p class="org">${t.confTalk.num} · ${t.confTalk.presenter}</p><dl class="meta">${t.confTalk.meta.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><h3>${t.confTalk.abstractH}</h3><p>${t.confTalk.abstract}</p><h3 style="margin-top:1rem">${t.confTalk.authorsH}</h3><p>${t.confTalk.authors}</p><details><summary>${t.confTalk.affilH}</summary><p class="small">${t.confTalk.affil}</p></details><details><summary>${t.confTalk.fundH}</summary><p class="small">${t.confTalk.fund}</p></details><p class="small">${t.confTalk.note}</p><div class="floaters sm">${t.confTalk.tags.map(x => `<span>${x}</span>`).join('')}</div><p class="small">${t.confTalk.updated}</p></article>`,
 
     media: head(t.mediaEyebrow, t.mediaTitle, t.mediaIntro)
-      + `<div class="montage">${PHOTOS.map(([f, en, fr]) => { const c = lang === 'en' ? en : fr; return `<figure><img src="${encodeURI(PHOTO_DIR + f)}" alt="${c || 'Photo'}" onerror="mediaErr(this)">${c ? `<figcaption>${c}</figcaption>` : ''}</figure>`; }).join('')}</div><p class="lede" id="mediaEmpty" hidden>${t.mediaEmpty}</p>`,
+      + `<div class="montage">${PHOTOS.map(([f, cEn, cFr, dEn, dFr]) => { const c = lang === 'en' ? cEn : cFr, d = lang === 'en' ? dEn : dFr; return `<figure data-cap="${c.replace(/"/g,'&quot;')}" data-desc="${d.replace(/"/g,'&quot;')}"><img src="${encodeURI(PHOTO_DIR + f)}" alt="${c || 'Photo'}" onerror="mediaErr(this)">${c ? `<figcaption>${c}</figcaption>` : ''}<button class="view" type="button">${t.view}</button></figure>`; }).join('')}</div><p class="lede" id="mediaEmpty" hidden>${t.mediaEmpty}</p>`,
 
     about: `<h2>${t.aboutH}</h2>${t.about.map(p => `<div class="card stack"><p style="color:var(--ink)">${p}</p></div>`).join('')}`
       + (SHOW_FEATURES ? `<h2>${t.featH}</h2>${pairs([t.feat])}` : ''),
@@ -780,12 +819,38 @@ function blackHoles(c) {
   return { merge: () => { if (ring) reset(); else falling = true; } };
 }
 
+// photo viewer: View button or click on a photo, then arrows (buttons, keyboard or swipe)
+let lbI = 0;
+const FIG_SEL = '.montage figure, .rpic figure';
+const figs = () => [...document.querySelectorAll(FIG_SEL)];
+function lbShow(i) {
+  const f = figs(); if (!f.length) return;
+  lbI = (i + f.length) % f.length;
+  const el = f[lbI], lb = $('lb'), cap = el.dataset.cap, desc = el.dataset.desc;
+  lb.querySelector('img').src = el.querySelector('img').src; lb.querySelector('img').alt = cap || 'Photo';
+  lb.querySelector('b').textContent = cap; lb.querySelector('span').textContent = desc;
+  lb.querySelector('small').textContent = (lbI + 1) + ' / ' + f.length;
+  const multi = f.length > 1; $('lbPrev').style.visibility = $('lbNext').style.visibility = multi ? 'visible' : 'hidden';
+  lb.hidden = false;
+}
 $('page').addEventListener('click', e => {
-  const img = e.target.closest('.montage figure img'); if (!img) return;
-  const lb = $('lb'); lb.querySelector('img').src = img.src; lb.querySelector('p').textContent = img.alt; lb.hidden = false;
+  const fig = e.target.closest(FIG_SEL); if (!fig) return;
+  lbShow(figs().indexOf(fig));
 });
-$('lb').addEventListener('click', () => $('lb').hidden = true);
-addEventListener('keydown', e => { if (e.key === 'Escape') $('lb').hidden = true; });
+$('lbPrev').onclick = e => { e.stopPropagation(); lbShow(lbI - 1); };
+$('lbNext').onclick = e => { e.stopPropagation(); lbShow(lbI + 1); };
+$('lb').querySelector('.lbx').onclick = () => $('lb').hidden = true;
+$('lb').addEventListener('click', e => { if (e.target === $('lb')) $('lb').hidden = true; });
+addEventListener('keydown', e => {
+  if ($('lb').hidden) return;
+  if (e.key === 'Escape') $('lb').hidden = true;
+  if (e.key === 'ArrowLeft') lbShow(lbI - 1);
+  if (e.key === 'ArrowRight') lbShow(lbI + 1);
+});
+let tx = null;
+$('lb').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+$('lb').addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 50) lbShow(lbI + (dx < 0 ? 1 : -1)); });
+addEventListener('hashchange', () => { $('lb').hidden = true; });
 addEventListener('hashchange', () => { draw(); scrollTo({top:0, behavior:'instant'}); });
 sim = blackHoles($('sky'));
 draw();
