@@ -24,7 +24,11 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;transition:opacity .6s}
 body[data-page="research"] canvas{opacity:.6}
 
-.wrap{max-width:60rem;margin:auto;padding:0 1.25rem 1.25rem;pointer-events:none}
+.wrap{max-width:74rem;margin:auto;padding:0 1.25rem 1.25rem;pointer-events:none}
+.card.stack p,.card.stack li{max-width:80ch}
+.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.4rem;align-items:start}
+@media (max-width:860px){.twocol{grid-template-columns:1fr}}
+.head{max-width:52rem}
 .wrap a,.wrap button,.wrap .card,.wrap .tl time,footer{pointer-events:auto}
 
 header{position:sticky;top:.6rem;z-index:10;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1rem;margin-top:.6rem;padding:.55rem 1.2rem;border:1px solid var(--line);border-radius:2rem;background:rgba(var(--cr),.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:auto}
@@ -58,7 +62,7 @@ h2{margin:3.6rem 0 1.1rem}
 .note{font:1.6rem/1.2 'Reenie Beanie',cursive;color:var(--violet);text-align:center;margin:0 0 .4rem}
 .fine{font-size:.8rem;color:var(--dim);margin:0}
 .eyebrow{display:block;color:var(--teal);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.3rem}
-.head{max-width:46rem;padding:2rem 0 .5rem}
+.head{padding:2rem 0 .5rem}
 .head h1{font-size:clamp(2rem,5vw,3rem);margin:.3rem 0 .8rem}
 .lede{color:var(--dim);margin:0;text-shadow:0 1px 12px #000}
 .rowhead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.4rem 1rem;margin:3rem 0 1rem}
@@ -610,8 +614,8 @@ function draw() {
       + `<h2>${t.expH}</h2>`
       + t.exp.map(([d, org, title, note]) => tlRow(d,
           `<h3>${title}</h3>${org ? `<p class="org" ${note ? '' : 'style="margin-bottom:0!important"'}>${org}</p>` : ''}${note ? `<p>${note}</p>` : ''}`)).join('')
-      + `<h2>${t.honorsH}</h2><div class="card">${ul(honorsList(t))}</div>`
-      + `<h2>${t.focusAH}</h2><div class="card">${ul(t.focusA)}</div>`,
+      + `<div class="twocol"><div><h2>${t.honorsH}</h2><div class="card">${ul(honorsList(t))}</div></div>`
+      + `<div><h2>${t.focusAH}</h2><div class="card">${ul(t.focusA)}</div></div></div>`,
 
     research: researchView(t.rp),
 
