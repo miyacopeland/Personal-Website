@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media | Miyauna Copeland</title>
+<meta name="description" content="Snapshots of Miyauna Copeland, her dog Tux, and a lot of food.">
+<link rel="canonical" href="https://miyacopeland.github.io/Personal-Website/v3/media.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Media | Miyauna Copeland">
+<meta property="og:description" content="Listening to the ring of spacetime.">
+<meta property="og:url" content="https://miyacopeland.github.io/Personal-Website/v3/media.html">
+<meta property="og:image" content="https://miyacopeland.github.io/Personal-Website/v3/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%2307070c'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23ff8fa3'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+/* site styles (same as index.html) */
+/* ---- change colors here ---- */
+:root{--bg:#0a0612;--card:#17121f;--ink:#f8f1ff;--dim:#cbbfd9;--teal:#c4a1ff;--violet:#ff9fd2;--yellow:#ffe08a;--line:#3a2a52;--cr:22,15,34;--ar:196,161,255;--glow:#241440}
+html{background:var(--bg);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:1.05rem/1.6 Karla,system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+
+body:not([data-page="home"]) 
+.wrap{max-width:60rem;margin:auto;padding:0 1.25rem 1.25rem;pointer-events:none}
+.wrap a,.wrap button,.wrap .card,.wrap .tl time,footer{pointer-events:auto}
+
+header{position:sticky;top:.6rem;z-index:10;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1rem;margin-top:.6rem;padding:.55rem 1.2rem;border:1px solid var(--line);border-radius:2rem;background:rgba(var(--cr),.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:auto}
+.name{font:2.2rem/1 'Reenie Beanie',cursive;color:var(--ink)}
+.name:hover{text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center}
+nav a{color:var(--dim);padding:.1rem 0;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink);text-decoration:none}
+nav a[aria-current]{color:var(--yellow);border-bottom-color:var(--yellow)}
+button{font:inherit;cursor:pointer;background:none;color:var(--ink);border:1px solid var(--dim);border-radius:2rem;padding:.6rem 1.3rem;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px)}
+.lang{padding:.1rem .7rem;margin-left:1.2rem;margin-right:-.6rem}
+.mergebtn{padding:.25rem .9rem;font-size:.9rem;border-color:var(--yellow);color:var(--yellow)}
+.mergerow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem .9rem}
+.yellow{background:var(--yellow);border-color:var(--yellow);color:#1a1630;font-weight:700}
+.btn{display:inline-block;border:1px solid var(--dim);border-radius:2rem;padding:.6rem 1.3rem;color:var(--ink);transition:transform .2s}
+.btn:hover{transform:translateY(-2px);text-decoration:none}
+
+main{animation:pf .5s ease both}
+@keyframes pf{from{opacity:0;transform:translateY(16px)}}
+
+.hero{text-align:center;padding:2rem 0 1rem;min-height:calc(100svh - 6rem);display:flex;flex-direction:column;align-items:center}
+.hero .bottom{margin-top:auto;padding-bottom:.8rem;max-width:40rem}
+.titles{color:var(--teal);letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:.5rem 0 1rem;text-shadow:0 2px 20px #000}
+h2{margin:3rem 0 1rem}
+.hero p{text-shadow:0 1px 12px #000}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:1.5rem}
+.note{font:1.6rem/1.2 'Reenie Beanie',cursive;color:var(--violet);text-align:center;margin:0 0 .4rem}
+.fine{font-size:.8rem;color:var(--dim);margin:0}
+.eyebrow{display:block;color:var(--teal);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.3rem}
+.head{max-width:46rem;padding:2rem 0 .5rem}
+.head h1{font-size:clamp(2rem,5vw,3rem);margin:.3rem 0 .8rem}
+.lede{color:var(--dim);margin:0;text-shadow:0 1px 12px #000}
+.rowhead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.4rem 1rem;margin:3rem 0 1rem}
+.rowhead h2{margin:0}
+.rowhead a{text-decoration:underline;text-underline-offset:4px;text-shadow:0 1px 12px #000}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+
+/* every card lifts on hover (except .static) */
+.card{background:rgba(var(--cr),.88);border:1px solid var(--line);border-radius:1rem;padding:1.2rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-5px);border-color:var(--teal);box-shadow:0 14px 32px -14px rgba(var(--ar),.45)}
+.card.static:hover{transform:none;border-color:var(--line);box-shadow:none}
+.card h3{margin:0 0 .4rem}
+.card p{margin:0;color:var(--dim)}
+.card p+p{margin-top:.8rem}
+.stack{margin-bottom:1rem}
+.org{color:var(--ink)!important;font-weight:600;margin:.2rem 0 .6rem!important}
+.small{font-size:.88rem;margin-top:.6rem!important}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.list li{padding-left:1.2rem;position:relative;color:var(--dim)}
+.list li::before{content:"";position:absolute;left:0;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.tl{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:1.1rem;margin-bottom:1rem}
+.tl time{color:var(--teal);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding-top:1.3rem;text-shadow:0 1px 12px #000}
+.links{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1rem}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin:1rem 0}
+.meta div{border-left:2px solid var(--line);padding-left:.8rem}
+.meta dt{color:var(--teal);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .2rem}
+.meta dd{margin:0;color:var(--ink)}
+footer{margin-top:4rem;padding:2rem 0 4rem;border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:.9rem}
+footer a{margin:0 .4rem}
+@media (max-width:640px){.tl{grid-template-columns:1fr;gap:.3rem}.tl time{padding-top:0}}
+@media (prefers-reduced-motion:reduce){main{animation:none}*{transition:none!important}}
+</style>
+<style>
+  /* standalone page: no canvas, so give it a quiet starfield */
+  body{background:
+    radial-gradient(1.5px 1.5px at 12% 18%,#fff2e6 50%,transparent 51%),
+    radial-gradient(1px 1px at 28% 62%,#fff2e6 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 46% 30%,#fff2e6 50%,transparent 51%),
+    radial-gradient(1px 1px at 63% 78%,#fff2e6 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 81% 22%,#fff2e6 50%,transparent 51%),
+    radial-gradient(1px 1px at 92% 55%,#fff2e6 50%,transparent 51%),
+    radial-gradient(ellipse at 70% 0%,var(--glow) 0,var(--bg) 60%);
+    background-attachment:fixed}
+  .page{max-width:60rem;margin:auto;padding:0 1.25rem 1.25rem}
+  .headshot{float:right;width:min(11rem,38vw);aspect-ratio:1;object-fit:cover;border-radius:50%;border:1px solid var(--line);margin:0 0 .8rem 1.2rem}
+  .quote{border-left:3px solid var(--yellow);padding-left:1rem;color:var(--ink)}
+  .montage{columns:3 15rem;column-gap:1.2rem;padding:.5rem 0 1rem}
+  .montage figure{break-inside:avoid;margin:0 0 1.4rem;padding:.55rem .55rem .2rem;background:rgba(var(--cr),.92);border:1px solid var(--line);border-radius:.6rem;box-shadow:0 10px 26px -14px #000;transition:transform .25s ease,border-color .25s ease;cursor:zoom-in}
+  .montage figure:nth-child(4n+1){transform:rotate(-1.6deg)}
+  .montage figure:nth-child(4n+2){transform:rotate(1.2deg)}
+  .montage figure:nth-child(4n+3){transform:rotate(-.6deg)}
+  .montage figure:nth-child(4n){transform:rotate(1.8deg)}
+  .montage figure:hover{transform:rotate(0) scale(1.03);border-color:var(--teal);z-index:2;position:relative}
+  .montage img{display:block;width:100%;height:auto;border-radius:.3rem}
+  .montage figcaption{font:1.45rem/1.2 'Reenie Beanie',cursive;color:var(--violet);text-align:center;padding:.5rem .3rem .6rem}
+  #lb{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;background:rgba(5,4,9,.92);padding:1rem;cursor:zoom-out}
+  #lb[hidden]{display:none}
+  #lb img{max-width:min(92vw,60rem);max-height:80vh;border-radius:.5rem}
+  #lb p{margin:0;font:1.8rem/1.2 'Reenie Beanie',cursive;color:var(--violet)}
+  @media (prefers-reduced-motion:reduce){.montage figure{transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <a class="name" href="index.html#home">miyauna copeland</a>
+    <nav aria-label="Main">
+      <a href="index.html#education">Education</a>
+      <a href="research.html">Research</a>
+      <a href="talks.html">Conferences</a>
+      <a href="media.html" aria-current="page">Media</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="head">
+      <span class="eyebrow">Snapshots</span>
+      <h1>Me, Tux and a lot of food.</h1>
+      <p class="lede">A little montage: the vet clinic, the dog who supervises everything, and whatever I was eating at the time.</p>
+    </div>
+    <div class="montage" id="montage"></div>
+    <p id="empty" class="lede" hidden>Photos coming soon.</p>
+  </main>
+
+  <footer>
+    <p>© 2026 Miyauna Copeland.</p>
+    <a href="index.html#home">Back to home</a>
+  </footer>
+</div>
+<div id="lb" hidden role="dialog" aria-label="Photo"><img alt=""><p></p></div>
+<script>
+// ---- YOUR PHOTOS: [file in the same folder as this page, caption] ----
+// A photo that isn't uploaded yet simply doesn't show. Add or remove lines freely.
+const PHOTOS = [
+  ['vet-tech.jpg',  'On the job as a vet tech'],
+  ['tux.jpg',       'Tux, supervising'],
+  ['food-1.jpg',    'Fuel for physics'],
+  ['me-1.jpg',      'Me, mid-adventure'],
+  ['food-2.jpg',    'Exhibit A: dinner'],
+  ['tux-2.jpg',     'Tux, again'],
+  ['food-3.jpg',    'Second helping'],
+  ['me-2.jpg',      'Me, very happy'],
+  ['food-4.jpg',    'Research snacks'],
+  ['food-5.jpg',    'Worth it'],
+  ['me-3.jpg',      'Me, again'],
+  ['food-6.jpg',    'Dessert is a core subject']
+];
+const $ = id => document.getElementById(id);
+$('montage').innerHTML = PHOTOS.map(([f, c]) =>
+  `<figure><img src="${f}" alt="${c}" onerror="mediaErr(this)"><figcaption>${c}</figcaption></figure>`).join('');
+function mediaErr(img) { img.closest('figure').remove(); if (!$('montage').children.length) $('empty').hidden = false; }
+$('montage').addEventListener('click', e => {
+  const img = e.target.closest('figure img'); if (!img) return;
+  $('lb').querySelector('img').src = img.src; $('lb').querySelector('p').textContent = img.alt; $('lb').hidden = false;
+});
+$('lb').addEventListener('click', () => $('lb').hidden = true);
+addEventListener('keydown', e => { if (e.key === 'Escape') $('lb').hidden = true; });
+</script>
+</body>
+</html>
