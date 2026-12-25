@@ -17,7 +17,7 @@
 <style>
 /* site styles (same as index.html) */
 /* ---- change colors here ---- */
-:root{--bg:#07070c;--card:#17121f;--ink:#fbf5ee;--dim:#c9bcc4;--teal:#ff8fa3;--violet:#ffb38a;--yellow:#ffd65a;--line:#3a2c3f}
+:root{--bg:#07070c;--card:#17121f;--ink:#fbf5ee;--dim:#c9bcc4;--teal:#ff8fa3;--violet:#ffb38a;--yellow:#ffd65a;--line:#3a2c3f;--cr:23,18,31;--ar:255,143,163;--glow:#1d1530}
 html{background:var(--bg);scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font:1.05rem/1.6 Karla,system-ui,sans-serif}
@@ -29,7 +29,7 @@ body:not([data-page="home"])
 .wrap{max-width:60rem;margin:auto;padding:0 1.25rem 1.25rem;pointer-events:none}
 .wrap a,.wrap button,.wrap .card,.wrap .tl time,footer{pointer-events:auto}
 
-header{position:sticky;top:.6rem;z-index:10;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1rem;margin-top:.6rem;padding:.55rem 1.2rem;border:1px solid var(--line);border-radius:2rem;background:rgba(23,18,31,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:auto}
+header{position:sticky;top:.6rem;z-index:10;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1rem;margin-top:.6rem;padding:.55rem 1.2rem;border:1px solid var(--line);border-radius:2rem;background:rgba(var(--cr),.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:auto}
 .name{font:2.2rem/1 'Reenie Beanie',cursive;color:var(--ink)}
 .name:hover{text-decoration:none}
 nav{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center}
@@ -67,8 +67,8 @@ h2{margin:3rem 0 1rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
 
 /* every card lifts on hover (except .static) */
-.card{background:rgba(23,18,31,.88);border:1px solid var(--line);border-radius:1rem;padding:1.2rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-.card:hover{transform:translateY(-5px);border-color:var(--teal);box-shadow:0 14px 32px -14px rgba(255,143,163,.45)}
+.card{background:rgba(var(--cr),.88);border:1px solid var(--line);border-radius:1rem;padding:1.2rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-5px);border-color:var(--teal);box-shadow:0 14px 32px -14px rgba(var(--ar),.45)}
 .card.static:hover{transform:none;border-color:var(--line);box-shadow:none}
 .card h3{margin:0 0 .4rem}
 .card p{margin:0;color:var(--dim)}
@@ -86,8 +86,6 @@ h2{margin:3rem 0 1rem}
 .meta div{border-left:2px solid var(--line);padding-left:.8rem}
 .meta dt{color:var(--teal);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .2rem}
 .meta dd{margin:0;color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
-.chips span{border:1px solid var(--line);border-radius:2rem;padding:.15rem .7rem;font-size:.82rem;color:var(--dim)}
 footer{margin-top:4rem;padding:2rem 0 4rem;border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:.9rem}
 footer a{margin:0 .4rem}
 @media (max-width:640px){.tl{grid-template-columns:1fr;gap:.3rem}.tl time{padding-top:0}}
@@ -102,7 +100,7 @@ footer a{margin:0 .4rem}
     radial-gradient(1px 1px at 63% 78%,#fff2e6 50%,transparent 51%),
     radial-gradient(1.5px 1.5px at 81% 22%,#fff2e6 50%,transparent 51%),
     radial-gradient(1px 1px at 92% 55%,#fff2e6 50%,transparent 51%),
-    radial-gradient(ellipse at 70% 0%,#1d1530 0,var(--bg) 60%);
+    radial-gradient(ellipse at 70% 0%,var(--glow) 0,var(--bg) 60%);
     background-attachment:fixed}
   .page{max-width:60rem;margin:auto;padding:0 1.25rem 1.25rem}
   .headshot{float:right;width:min(11rem,38vw);aspect-ratio:1;object-fit:cover;border-radius:50%;border:1px solid var(--line);margin:0 0 .8rem 1.2rem}
@@ -114,10 +112,10 @@ footer a{margin:0 .4rem}
   <header>
     <a class="name" href="index.html#home">miyauna copeland</a>
     <nav aria-label="Main">
-      <a href="index.html#home">Home</a>
       <a href="index.html#education">Education</a>
       <a href="research.html">Research</a>
       <a href="talks.html">Conferences</a>
+      <a href="media.html">Media</a>
       <a href="about.html" aria-current="page">About</a>
       <a href="contact.html">Contact</a>
     </nav>
@@ -130,20 +128,22 @@ footer a{margin:0 .4rem}
       <p class="lede">A physics student who builds a record instead of winning arguments.</p>
     </div>
 
+    <h2>Hi, I’m Miya</h2>
+    <div class="card stack">
+      <p>I’m Miyauna (Miya) Copeland, a physics undergraduate in Austin, Texas. I completed my coursework at Austin Community College in December 2026 and will begin the B.S. in Physics at The University of Texas at Dallas in August 2027. I conduct independent research on black-hole ringdown, and I am currently computing Kerr quasinormal-mode predictions for GW150914, GW200129 and GW170814 from public GWOSC data. I document every input and assumption so each result can be reproduced.</p>
+      <p>I serve as Lead Scientist for the science sub-team and as Experimental / Instrumentation Scientist on LUNA-CAST, a NASA L’SPACE proposal team awarded $10,000 in seed funding for lunar dust research at NASA Marshall Space Flight Center. My work spans ultraviolet imaging analysis, optical flow methods, dust tracking and experimental design. I am a co-author on the team’s poster at the American Physical Society Global Physics Summit. I also served as Astrobiologist and then Chief Scientist in NASA L’SPACE’s Mission Concept Academy, completed the first phase of NASA’s Community College Aerospace Scholars program, and received a CSMA mini grant from the American Astronomical Society. I am a member of the American Astronomical Society, the American Physical Society and the Society of Physics Students.</p>
+      <p>Outside of research, I speak conversational French and I’m working toward B2.</p>
+    </div>
+
     <h2>Launch site</h2>
     <div class="card stack">
       <img class="headshot" src="miya.jpeg" alt="Miyauna Copeland" onerror="this.style.display='none'">
       <p>I’m from Pensacola, Florida, the oldest of three: two brothers and one sister. My family calls me the impulsive one, a reputation built largely on the one time I boarded a skydiving plane.</p>
     </div>
 
-    <h2>Current trajectory</h2>
-    <div class="card stack">
-      <p>I’m a physics undergraduate studying the final moments of a black-hole merger. I compute quasinormal-mode predictions for LIGO–Virgo catalog events and document every input and assumption. I’m also Lead Scientist for the science sub-team of LUNA-CAST, a NASA L’SPACE proposal team awarded $10,000 in seed funding, where I work on instrumentation for lunar dust research. I work as a Project Coordinator at Parkhill, Smith &amp; Cooper, and I bring the same care to every project.</p>
-    </div>
-
     <h2>Present coordinates</h2>
     <div class="card stack">
-      <p>At 18 I moved to Austin, Texas, having sacrificed the beach for dry heat (I know, the audacity), and I live there now. My Rat Terrier, Tuxedo “Tux” Copeland, supervises all of it.</p>
+      <p>At 18 I moved to Austin, Texas, having sacrificed the beach for dry heat (I know, the audacity), and I live there now. My Rat Terrier, Tuxedo “Tux” Copeland, supervises all of it. By day I work as a Project Coordinator at Parkhill, Smith &amp; Cooper, and I bring the same care to every project.</p>
     </div>
 
     <h2>Signal wanted</h2>
@@ -161,12 +161,12 @@ footer a{margin:0 .4rem}
     <h2>Education</h2>
     <div class="grid">
       <div class="card">
-        <span class="tag">Completed</span>
+        <span class="eyebrow">Completed</span>
         <h3>Physics, A.S. track</h3>
         <p>Austin Community College, May 2024 – December 2026.</p>
       </div>
       <div class="card">
-        <span class="tag">Next</span>
+        <span class="eyebrow">Next</span>
         <h3>B.S. Physics</h3>
         <p>The University of Texas at Dallas, August 2027.</p>
       </div>
@@ -175,7 +175,7 @@ footer a{margin:0 .4rem}
     <h2>The path so far</h2>
     <div class="card stack">
       <ol class="steps">
-        <li><b>May 2024.</b> Began studying physics at Austin Community College and started teaching myself general relativity, differential geometry and tensor calculus.</li>
+        <li><b>May 2024.</b> Began studying physics at Austin Community College and started teaching myself general relativity.</li>
         <li><b>Sept 2025 – Jan 2026.</b> NASA L’SPACE Mission Concept Academy: Astrobiologist, then Chief Scientist.</li>
         <li><b>Mar 2026.</b> Project Coordinator, Parkhill, Smith &amp; Cooper.</li>
         <li><b>May – Aug 2026.</b> NASA L’SPACE NPWEE. The LUNA-CAST proposal was selected for $10,000 in NASA seed funding.</li>
