@@ -269,7 +269,7 @@ en: {
   rp: {
     eyebrow: 'Research', title: 'What the final moments of a merger can tell us.',
     lede: 'My research interests span gravitational physics, black-hole astrophysics, and planetary surface environments. I approach these questions through computational analysis and experimental investigation, with an emphasis on connecting theoretical predictions to measurable physical behavior.',
-    pics: {rd: [['ringdown-chart.png', 'Kerr (2,2,0) ringdown prediction from catalog remnant parameters']],
+    pics: {rd: [['ringdown-chart.png', 'GW150914 (H1) data with the Kerr ringdown prediction band. The band is a model prediction, not a measurement.']],
            lc: [['luna-cast.jpg', 'LUNA-CAST']],
            mca: [['mca-concept.png', 'Mission Concept Academy: mission concept']]},
     rdH: 'Black-hole ringdown',
@@ -283,9 +283,11 @@ en: {
          ['Frame conversion.','Apply source-frame to detector-frame conversions using catalog redshift information.'],
          ['Reproducibility.','Maintain event-specific Jupyter notebooks and document computational methods, assumptions, and results through GitHub.']],
     csH: 'Gravitational-wave case studies',
-    cs: [['GW150914','The first direct detection of gravitational waves from a binary black-hole merger.'],
-         ['GW200129','A binary black-hole merger examined through its catalog remnant parameters and predicted ringdown properties.'],
-         ['GW170814','A binary black-hole merger observed by three gravitational-wave detectors.']],
+    cs: [['GW150914','The first direct detection of gravitational waves from a binary black-hole merger.','Prediction computed'],
+         ['GW200129','A binary black-hole merger examined through its catalog remnant parameters and predicted ringdown properties.','In progress'],
+         ['GW170814','A binary black-hole merger observed by three gravitational-wave detectors.','In progress']],
+    nbLink: 'View the GW150914 notebook on GitHub →',
+    ack: 'This research has made use of data or software obtained from the Gravitational Wave Open Science Center (gwosc.org), a service of the LIGO Scientific Collaboration, the Virgo Collaboration, and KAGRA. Software: GWpy, qnm, NumPy, Matplotlib.',
     exH: 'Experimental research and instrumentation',
     lc: {status: 'Ongoing', title: 'LUNA-CAST: Lunar Dust Nowcasting and Forecasting Architecture',
          role: 'Lead Scientist · Experimental / Instrumentation Scientist · September 2026–present',
@@ -411,7 +413,7 @@ fr: {
   rp: {
     eyebrow: 'Recherche', title: 'Ce que les derniers instants d’une fusion peuvent nous apprendre.',
     lede: 'Mes intérêts de recherche couvrent la physique gravitationnelle, l’astrophysique des trous noirs et les environnements de surface planétaires. J’aborde ces questions par l’analyse numérique et l’investigation expérimentale, en reliant les prédictions théoriques à des comportements physiques mesurables.',
-    pics: {rd: [['ringdown-chart.png', 'Prédiction de ringdown de Kerr (2,2,0) à partir des paramètres du résidu du catalogue']],
+    pics: {rd: [['ringdown-chart.png', 'Données H1 de GW150914 avec la bande de prédiction de ringdown de Kerr. La bande est une prédiction du modèle, pas une mesure.']],
            lc: [['luna-cast.jpg', 'LUNA-CAST']],
            mca: [['mca-concept.png', 'Mission Concept Academy : concept de mission']]},
     rdH: 'Ringdown des trous noirs',
@@ -425,9 +427,11 @@ fr: {
          ['Changement de référentiel.','Convertir du référentiel de la source à celui du détecteur avec le décalage vers le rouge du catalogue.'],
          ['Reproductibilité.','Tenir un notebook Jupyter par événement et documenter méthodes, hypothèses et résultats sur GitHub.']],
     csH: 'Études de cas d’ondes gravitationnelles',
-    cs: [['GW150914','La première détection directe d’ondes gravitationnelles issues de la fusion de deux trous noirs.'],
-         ['GW200129','Une fusion de trous noirs examinée à travers les paramètres du résidu du catalogue et ses propriétés de ringdown prédites.'],
-         ['GW170814','Une fusion de trous noirs observée par trois détecteurs d’ondes gravitationnelles.']],
+    cs: [['GW150914','La première détection directe d’ondes gravitationnelles issues de la fusion de deux trous noirs.','Prédiction calculée'],
+         ['GW200129','Une fusion de trous noirs examinée à travers les paramètres du résidu du catalogue et ses propriétés de ringdown prédites.','En cours'],
+         ['GW170814','Une fusion de trous noirs observée par trois détecteurs d’ondes gravitationnelles.','En cours']],
+    nbLink: 'Voir le notebook GW150914 sur GitHub →',
+    ack: 'Cette recherche a utilisé des données ou des logiciels du Gravitational Wave Open Science Center (gwosc.org), un service de la LIGO Scientific Collaboration, de la Virgo Collaboration et de KAGRA. Logiciels : GWpy, qnm, NumPy, Matplotlib.',
     exH: 'Recherche expérimentale et instrumentation',
     lc: {status: 'En cours', title: 'LUNA-CAST : architecture de prévision et de suivi en temps réel de la poussière lunaire',
          role: 'Scientifique principale · Scientifique expérimentale / instrumentation · septembre 2026 – aujourd’hui',
@@ -536,6 +540,7 @@ const TALK_DATE = new Date('2027-04-14T12:15:00-04:00');
 const daysLeft = () => Math.ceil((TALK_DATE - Date.now()) / 864e5);
 const featCards = t => SHOW_FEATURES ? [t.feat] : [];
 
+const NOTEBOOK_URL = '';      // paste your GitHub notebook link here, e.g. 'https://github.com/miyacopeland/gw150914-ringdown'. Empty = no link.
 const FIG_DIR = 'figures/';   // folder inside v3 for charts and research pictures
 function figErr(img) {
   const box = img.closest('.rpic'); img.closest('figure').remove();
@@ -549,13 +554,14 @@ const researchView = r => {
   const status = x => `<span class="eyebrow">${x}</span>`;
   const link = ([txt, href]) => `<p style="margin-top:.8rem"><a href="${href}" target="_blank" rel="noopener">${txt}</a></p>`;
   return head(r.eyebrow, r.title, r.lede)
-    + `<h2>${r.rdH}</h2>` + split(`<div class="card stack">${r.rd.map(p => `<p>${p}</p>`).join('')}<p style="color:var(--ink)"><b>${r.principle[0]}</b> ${r.principle[1]}</p></div>`, r.pics.rd, false)
+    + `<h2>${r.rdH}</h2>` + split(`<div class="card stack">${r.rd.map(p => `<p>${p}</p>`).join('')}<p style="color:var(--ink)"><b>${r.principle[0]}</b> ${r.principle[1]}</p>${NOTEBOOK_URL ? link([r.nbLink, NOTEBOOK_URL]) : ''}</div>`, r.pics.rd, false)
     + `<h2>${r.caH}</h2><div class="card stack">${status(r.caStatus)}<ol class="steps">${r.ca.map(([b, x]) => `<li><b>${b}</b> ${x}</li>`).join('')}</ol></div>`
-    + `<h2>${r.csH}</h2><div class="grid">${r.cs.map(([h, x]) => `<div class="card"><h3>${h}</h3><p>${x}</p></div>`).join('')}</div>`
+    + `<h2>${r.csH}</h2><div class="grid">${r.cs.map(([h, x, st]) => `<div class="card">${status(st)}<h3>${h}</h3><p>${x}</p></div>`).join('')}</div>`
     + `<h2>${r.exH}</h2>` + split(`<div class="card stack">${status(r.lc.status)}<h3>${r.lc.title}</h3><p class="org">${r.lc.role}</p><p>${r.lc.p1}</p><p><b style="color:var(--ink)">${r.lc.contribH}</b></p>${ul(r.lc.contrib)}<p style="margin-top:1rem">${r.lc.p2}</p>${link(r.lc.link)}</div>`, r.pics.lc, true)
     + `<div class="card stack">${status(r.lg.status)}<h3>${r.lg.title}</h3><p class="org">${r.lg.role}</p><p>${r.lg.p}</p></div>`
     + `<h2>${r.pvH}</h2><p class="lede" style="margin-bottom:1rem">${r.pvLede}</p>`
-    + [[r.mca, r.pics.mca], [r.npwee, null]].map(([c, pics]) => split(`<div class="card stack"><h3>${c.title}</h3><p class="org">${c.role}</p><p>${c.p}</p>${link(c.link)}</div>`, pics, false)).join('');
+    + [[r.mca, r.pics.mca], [r.npwee, null]].map(([c, pics]) => split(`<div class="card stack"><h3>${c.title}</h3><p class="org">${c.role}</p><p>${c.p}</p>${link(c.link)}</div>`, pics, false)).join('')
+    + `<p class="fine" style="margin-top:2.5rem">${r.ack}</p>`;
 };
 
 function draw() {
