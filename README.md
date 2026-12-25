@@ -2,16 +2,22 @@
 
 **Physics Student | Aspiring Researcher | Computational & Gravitational Physics**
 
-Welcome to my personal website and academic portfolio. I'm a physics student interested in gravitational physics, astrophysics, and computational approaches to understanding physical systems.
+Welcome to my personal website and academic portfolio. I'm a physics undergraduate in Austin, Texas, transferring to The University of Texas at Dallas in August 2027. I'm interested in gravitational physics, black holes and gravitational waves, and computational approaches to understanding physical systems.
 
-This website serves as a collection of my academic background, research interests, ongoing projects, and professional development.
+This repository holds the source for my personal website, where I share my education, research, conference presentations, and more.
 
 ## Website
 
-- [Home](https://miyacopeland.github.io/Personal-Website/v2/index.html)
-- [Research](https://miyacopeland.github.io/Personal-Website/v2/research.html)
-- [About](https://miyacopeland.github.io/Personal-Website/v2/about.html)
-- [Contact](https://miyacopeland.github.io/Personal-Website/v2/contact.html)
+**[miyacopeland.github.io/Personal-Website/v3](https://miyacopeland.github.io/Personal-Website/v3/)**
+
+- [Education](https://miyacopeland.github.io/Personal-Website/v3/#education)
+- [Research](https://miyacopeland.github.io/Personal-Website/v3/#research)
+- [Conferences](https://miyacopeland.github.io/Personal-Website/v3/#conferences)
+- [Media](https://miyacopeland.github.io/Personal-Website/v3/#media)
+- [About](https://miyacopeland.github.io/Personal-Website/v3/#about)
+- [Contact](https://miyacopeland.github.io/Personal-Website/v3/#contact)
+
+The site is available in English and French.
 
 ## Research Interests
 
@@ -23,12 +29,18 @@ This website serves as a collection of my academic background, research interest
 
 ## Current Research
 
-**LUNA-CAST**  
-Experimental research into lunar dust dynamics, photoelectric charging, and lunar dust nowcasting and forecasting.
+**Black-hole ringdown (independent research)**  
+Computing Kerr ringdown predictions for public LIGO–Virgo–KAGRA gravitational-wave events using open data from the Gravitational Wave Open Science Center (GWOSC) and the Python `qnm` and GWpy packages. These are catalog-informed model predictions, not independent ringdown measurements.
 
-**Independent Research**  
-Exploring black hole ringdown and gravitational-wave physics.
+**LUNA-CAST**  
+Experimental research into lunar dust dynamics, photoelectric charging, and lunar dust nowcasting and forecasting, developed through NASA's L'SPACE program.
+
+## Acknowledgements
+
+This research has made use of data or software obtained from the Gravitational Wave Open Science Center (gwosc.org), a service of the LIGO Scientific Collaboration, the Virgo Collaboration, and KAGRA.
 
 ---
 
 *Exploring the universe through physics, computation, and research.*
+
+© 2026 Miyauna Copeland. All rights reserved.
