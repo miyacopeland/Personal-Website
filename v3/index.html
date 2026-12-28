@@ -95,6 +95,8 @@ h2{margin:3.6rem 0 1.1rem}
 .list li::before{content:"";position:absolute;left:0;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--teal)}
 .tl{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:1.1rem;margin-bottom:1rem}
 .tl time{color:var(--teal);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding-top:1.3rem;text-shadow:0 1px 12px #000}
+.smallmail{color:var(--ink);font-size:1.1rem;text-decoration:none;border-bottom:1px solid var(--line)}
+.smallmail:hover{border-color:var(--teal)}
 .bigmail{display:inline-block;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(1.5rem,4.2vw,2.4rem);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);word-break:break-all}
 .bigmail:hover{border-color:var(--teal)}
 .cmail .links{margin-top:1.1rem}
@@ -393,7 +395,7 @@ en: {
   contactH: 'Contact',
   contactText: 'Say hello:',
   contactEye: 'Contact',
-  contactTitle: 'Let’s talk about black holes, lunar dust or both.',
+  contactTitle: 'Let’s talk about black holes, lunar dust, or even good eats in Austin or Pensacola.',
   contactLead: 'I’m always glad to hear from fellow researchers, students and anyone curious about gravitational waves or space instrumentation.',
   cWhy: 'Good reasons to write',
   cWhyList: [['Research', 'Questions or ideas about black-hole ringdown, gravitational waves or my notebook and methods.'],
@@ -401,7 +403,7 @@ en: {
              ['Students and mentoring', 'Community college and transfer students, or anyone starting out in physics and astronomy.'],
              ['Talks and press', 'Invitations to speak, interviews and features.']],
   cFind: 'Find me elsewhere',
-  cWhere: 'Based in Austin, Texas (Central Time)',
+  cWhere: 'Based in Austin, Texas',
   cCopy: 'Copy email',
   cCopied: 'Copied!',
   foot: '© 2026 Miyauna Copeland',
@@ -572,7 +574,7 @@ fr: {
   contactH: 'Contact',
   contactText: 'Écrivez-moi :',
   contactEye: 'Contact',
-  contactTitle: 'Parlons de trous noirs, de poussière lunaire, ou des deux.',
+  contactTitle: 'Parlons de trous noirs, de poussière lunaire, ou même de bonnes adresses à Austin ou à Pensacola.',
   contactLead: 'Je suis toujours heureuse d’échanger avec des chercheurs, des étudiants et toute personne curieuse des ondes gravitationnelles ou de l’instrumentation spatiale.',
   cWhy: 'Pourquoi m’écrire',
   cWhyList: [['Recherche', 'Questions ou idées sur le ringdown des trous noirs, les ondes gravitationnelles, mon carnet et mes méthodes.'],
@@ -580,7 +582,7 @@ fr: {
              ['Étudiants et mentorat', 'Étudiants de community college et en transfert, ou toute personne qui débute en physique et en astronomie.'],
              ['Conférences et presse', 'Invitations à parler, entretiens et articles.']],
   cFind: 'Me retrouver ailleurs',
-  cWhere: 'Basée à Austin, au Texas (heure du Centre)',
+  cWhere: 'Basée à Austin, au Texas',
   cCopy: 'Copier l’adresse',
   cCopied: 'Copié !',
   foot: '© 2026 Miyauna Copeland',
@@ -654,6 +656,8 @@ const tlRow = (d, inner) => `<div class="tl"><time>${d}</time><article class="ca
 const resCard = ([d, t, org, desc, small, lt, lh]) =>
   `<article class="card stack"><span class="eyebrow">${d}</span><h3>${t}</h3><p class="org">${org}</p><p>${desc}</p>${small ? `<p class="small">${small}</p>` : ''}${lk(lt, lh)}</article>`;
 const ICONS = {
+  github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
+  orcid: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>',
   mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg>',
   linkedin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>'
 };
@@ -747,12 +751,12 @@ function draw() {
       + (SHOW_FEATURES ? `<h2>${t.featH}</h2>${pairs([t.feat])}` : ''),
 
     contact: head(t.contactEye, t.contactTitle, t.contactLead)
-      + `<div class="card stack cmail"><p class="small" style="margin:0 0 .4rem">${t.contactText}</p><a class="bigmail" href="mailto:${EMAIL}">${EMAIL}</a><div class="links"><a class="btn" href="mailto:${EMAIL}">Email</a><button class="btn" type="button" id="copyMail" data-ok="${t.cCopied}">${t.cCopy}</button></div><p class="small">${t.cWhere}</p></div>`
-      + `<h2>${t.cWhy}</h2><div class="grid">${t.cWhyList.map(([h, p]) => `<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>`
-      + `<h2>${t.cFind}</h2><div class="card"><div class="links" style="margin-top:0">${linkRow()}</div></div>`
+      + `<div class="card stack cmail"><a class="smallmail" href="mailto:${EMAIL}">${EMAIL}</a><p class="small">${t.cWhere} · <span id="atxTime"></span></p></div>`
+      + `<div class="ctr" style="margin-top:2.2rem"><div class="icons"><a class="icon" href="mailto:${EMAIL}" aria-label="Email" title="Email">${ICONS.mail}</a>${LINKS.filter(l => l[1] && ICONS[l[0].toLowerCase()]).map(([n, u]) => `<a class="icon" href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}">${ICONS[n.toLowerCase()]}</a>`).join('')}</div></div>`
   };
   const pg = $('page');
   pg.innerHTML = views[here];
+  { const el = document.getElementById('atxTime'); if (el) { const tick = () => { const e = document.getElementById('atxTime'); if (!e) return; e.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'America/Chicago' }).format(new Date()) + ' CT'; setTimeout(tick, 10000); }; tick(); } }
   { const cb = document.getElementById('copyMail'); if (cb) cb.onclick = () => { const done = () => { const o = cb.textContent; cb.textContent = cb.dataset.ok; setTimeout(() => cb.textContent = o, 1600); }; try { navigator.clipboard.writeText(EMAIL).then(done, done); } catch (e) { done(); } }; }
   pg.style.animation = 'none'; pg.offsetHeight; pg.style.animation = '';
   if (here === 'home') {
