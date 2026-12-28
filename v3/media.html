@@ -111,6 +111,10 @@ footer a{margin:0 .4rem}
   .headshot{float:right;width:min(11rem,38vw);aspect-ratio:1;object-fit:cover;border-radius:50%;border:1px solid var(--line);margin:0 0 .8rem 1.2rem}
   .quote{border-left:3px solid var(--yellow);padding-left:1rem;color:var(--ink)}
 /* media montage (floating cards + viewer) */
+.press{list-style:none;margin:.4rem 0 1.6rem;padding:0;display:grid;gap:.7rem}
+.press li{color:var(--dim);line-height:1.5}
+.press a{color:var(--teal);font-weight:600}
+.press a:hover{text-decoration:underline}
 .montage{display:flex;gap:1.4rem;align-items:flex-start;padding:.8rem 0 1rem}
 .mcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:1.6rem}
 .montage figure{margin:0;padding:.55rem .55rem .5rem;background:rgba(var(--cr),.92);border:1px solid var(--line);border-radius:.6rem;box-shadow:0 14px 30px -16px #000;cursor:zoom-in;pointer-events:auto;rotate:var(--r,0deg);animation:drift 6s ease-in-out infinite alternate;transition:rotate .3s ease,scale .3s ease,border-color .25s ease}
@@ -158,6 +162,7 @@ footer a{margin:0 .4rem}
       <h1>Beyond the lab.</h1>
       <p class="lede">What I get up to outside of physics: time outdoors, good food, and appreciating other cultures.</p>
     </div>
+    <div id="artSection" hidden><h2>Press &amp; Articles</h2><ul class="press" id="arts"></ul><h2>Pictures</h2></div>
     <div class="montage" id="montage"></div>
     <p id="empty" class="lede" hidden>Photos coming soon.</p>
   </main>
@@ -169,6 +174,16 @@ footer a{margin:0 .4rem}
 </div>
 <div id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lbx" aria-label="Close">×</button><button class="lbn" id="lbPrev" aria-label="Previous photo">‹</button><figure><img alt=""><figcaption><b></b><span></span><small></small></figcaption></figure><button class="lbn" id="lbNext" aria-label="Next photo">›</button></div>
 <script>
+// ---- YOUR PRESS & ARTICLES: [outlet, title, date, link] ----
+// Add one line per article, newest first. Leave the list empty and the section stays hidden.
+const ARTICLES = [
+  ['The Cosmic Current, South Texas Astronomical Society (by Mykel Del Angel)', 'A different equation', 'Dec 25, 2026', 'https://starsocietyrgv.org/the-cosmic-current-archive/a-different-equation'],
+];
+if (ARTICLES.length) {
+  document.getElementById('arts').innerHTML = ARTICLES.map(([o, t, d, u]) =>
+    `<li><a href="${u}" target="_blank" rel="noopener">“${t}”</a> — ${o} · ${d}</li>`).join('');
+  document.getElementById('artSection').hidden = false;
+}
 // ---- YOUR PHOTOS: [file name, caption (shown when opened), description] ----
 // File names must match exactly (capital letters count).
 const PHOTO_DIR = 'photos/';   // folder inside v3 that holds the pictures
