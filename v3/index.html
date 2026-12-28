@@ -95,6 +95,9 @@ h2{margin:3.6rem 0 1.1rem}
 .list li::before{content:"";position:absolute;left:0;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--teal)}
 .tl{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:1.1rem;margin-bottom:1rem}
 .tl time{color:var(--teal);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding-top:1.3rem;text-shadow:0 1px 12px #000}
+.bigmail{display:inline-block;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(1.5rem,4.2vw,2.4rem);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);word-break:break-all}
+.bigmail:hover{border-color:var(--teal)}
+.cmail .links{margin-top:1.1rem}
 .links{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1rem}
 .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin:1rem 0}
 .meta div{border-left:2px solid var(--line);padding-left:.8rem}
@@ -365,7 +368,7 @@ en: {
   aboutEyebrow: 'About', aboutTitle: 'I’m a physics student who studies how black holes ring.',
   aboutH: 'About me',
   about: [
-    'I am a physics undergraduate in Austin, Texas. I completed my coursework at Austin Community College in December 2026 and will transfer to The University of Texas at Dallas in August 2027 to finish my B.S. in Physics, with the intention of continuing into the Fast Track M.S. program. I am Lead Scientist for the science sub-team of LUNA-CAST, the NASA L’SPACE proposal team that won $10,000 in seed funding for lunar dust research.',
+    'I am a physics undergraduate in Austin, Texas. I completed my coursework at Austin Community College in December 2026 and will transfer to The University of Texas at Dallas in August 2027 to finish my B.S. in Physics. I am Lead Scientist for the science sub-team of LUNA-CAST, the NASA L’SPACE proposal team that won $10,000 in seed funding for lunar dust research.',
     'My independent research computes Kerr ringdown predictions for events from the LIGO–Virgo catalog, using public GWOSC data, the qnm package and GWpy. Through LUNA-CAST, I work on instrumentation function, measurables and outputs for lunar dust research, including computational image-analysis workflows that track how dust moves under ultraviolet light.',
     'My work has been supported by a CSMA AAS Mini Grant ($867) from the American Astronomical Society. Within NASA’s L’SPACE program, I served as Chief Scientist for a student-developed Mars subsurface cave mission concept, and in 2026 I completed the cohort phase of NASA’s Community College Aerospace Scholars. I am a member of the American Astronomical Society, the American Physical Society and the Society of Physics Students.',
     'Looking ahead, I want to keep working where black-hole physics meets space instrumentation.'],
@@ -389,6 +392,18 @@ en: {
   featH: 'Features',
   contactH: 'Contact',
   contactText: 'Say hello:',
+  contactEye: 'Contact',
+  contactTitle: 'Let’s talk about black holes, lunar dust or both.',
+  contactLead: 'I’m always glad to hear from fellow researchers, students and anyone curious about gravitational waves or space instrumentation.',
+  cWhy: 'Good reasons to write',
+  cWhyList: [['Research', 'Questions or ideas about black-hole ringdown, gravitational waves or my notebook and methods.'],
+             ['Lunar dust and instruments', 'Collaboration or advice on dust behavior, particle tracking and instrumentation.'],
+             ['Students and mentoring', 'Community college and transfer students, or anyone starting out in physics and astronomy.'],
+             ['Talks and press', 'Invitations to speak, interviews and features.']],
+  cFind: 'Find me elsewhere',
+  cWhere: 'Based in Austin, Texas (Central Time)',
+  cCopy: 'Copy email',
+  cCopied: 'Copied!',
   foot: '© 2026 Miyauna Copeland',
   top: 'Back to top'
 },
@@ -532,7 +547,7 @@ fr: {
   aboutEyebrow: 'À propos', aboutTitle: 'Je suis étudiante en physique et j’étudie la façon dont les trous noirs résonnent.',
   aboutH: 'À propos de moi',
   about: [
-    'Je suis étudiante de premier cycle en physique à Austin, au Texas. J’ai terminé mes cours à l’Austin Community College en décembre 2026 et je serai transférée à The University of Texas at Dallas en août 2027 pour terminer mon baccalauréat en physique, avec l’intention de poursuivre dans le programme Fast Track de master. Je suis scientifique principale de l’équipe scientifique de LUNA-CAST, l’équipe de proposition NASA L’SPACE qui a obtenu 10 000 $ de financement initial pour la recherche sur la poussière lunaire.',
+    'Je suis étudiante de premier cycle en physique à Austin, au Texas. J’ai terminé mes cours à l’Austin Community College en décembre 2026 et je serai transférée à The University of Texas at Dallas en août 2027 pour terminer mon baccalauréat en physique. Je suis scientifique principale de l’équipe scientifique de LUNA-CAST, l’équipe de proposition NASA L’SPACE qui a obtenu 10 000 $ de financement initial pour la recherche sur la poussière lunaire.',
     'Ma recherche indépendante calcule des prédictions de ringdown de Kerr pour des événements du catalogue LIGO–Virgo, à partir des données publiques du GWOSC, du paquet qnm et de GWpy. Avec LUNA-CAST, je travaille sur la fonction des instruments, les grandeurs mesurables et les sorties pour la recherche sur la poussière lunaire, y compris des méthodes d’analyse d’images qui suivent le mouvement de la poussière sous lumière ultraviolette.',
     'Mon travail a été soutenu par une CSMA AAS Mini Grant (867 $) de l’American Astronomical Society. Dans le programme L’SPACE de la NASA, j’ai été scientifique en chef d’un concept de mission martienne conçu par des étudiants pour explorer des grottes souterraines, et en 2026 j’ai terminé la phase de cohorte des Community College Aerospace Scholars de la NASA. Je suis membre de l’American Astronomical Society, de l’American Physical Society et de la Society of Physics Students.',
     'Pour la suite, je veux continuer à travailler là où la physique des trous noirs rencontre l’instrumentation spatiale.'],
@@ -556,6 +571,18 @@ fr: {
   featH: 'Presse',
   contactH: 'Contact',
   contactText: 'Écrivez-moi :',
+  contactEye: 'Contact',
+  contactTitle: 'Parlons de trous noirs, de poussière lunaire, ou des deux.',
+  contactLead: 'Je suis toujours heureuse d’échanger avec des chercheurs, des étudiants et toute personne curieuse des ondes gravitationnelles ou de l’instrumentation spatiale.',
+  cWhy: 'Pourquoi m’écrire',
+  cWhyList: [['Recherche', 'Questions ou idées sur le ringdown des trous noirs, les ondes gravitationnelles, mon carnet et mes méthodes.'],
+             ['Poussière lunaire et instruments', 'Collaboration ou conseils sur le comportement de la poussière, le suivi de particules et l’instrumentation.'],
+             ['Étudiants et mentorat', 'Étudiants de community college et en transfert, ou toute personne qui débute en physique et en astronomie.'],
+             ['Conférences et presse', 'Invitations à parler, entretiens et articles.']],
+  cFind: 'Me retrouver ailleurs',
+  cWhere: 'Basée à Austin, au Texas (heure du Centre)',
+  cCopy: 'Copier l’adresse',
+  cCopied: 'Copié !',
   foot: '© 2026 Miyauna Copeland',
   top: 'Haut de page'
 }};
@@ -719,10 +746,14 @@ function draw() {
 
       + (SHOW_FEATURES ? `<h2>${t.featH}</h2>${pairs([t.feat])}` : ''),
 
-    contact: `<h2>${t.contactH}</h2><div class="card"><p>${t.contactText} <a href="mailto:${EMAIL}">${EMAIL}</a></p><div class="links">${linkRow()}</div></div>`
+    contact: head(t.contactEye, t.contactTitle, t.contactLead)
+      + `<div class="card stack cmail"><p class="small" style="margin:0 0 .4rem">${t.contactText}</p><a class="bigmail" href="mailto:${EMAIL}">${EMAIL}</a><div class="links"><a class="btn" href="mailto:${EMAIL}">Email</a><button class="btn" type="button" id="copyMail" data-ok="${t.cCopied}">${t.cCopy}</button></div><p class="small">${t.cWhere}</p></div>`
+      + `<h2>${t.cWhy}</h2><div class="grid">${t.cWhyList.map(([h, p]) => `<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>`
+      + `<h2>${t.cFind}</h2><div class="card"><div class="links" style="margin-top:0">${linkRow()}</div></div>`
   };
   const pg = $('page');
   pg.innerHTML = views[here];
+  { const cb = document.getElementById('copyMail'); if (cb) cb.onclick = () => { const done = () => { const o = cb.textContent; cb.textContent = cb.dataset.ok; setTimeout(() => cb.textContent = o, 1600); }; try { navigator.clipboard.writeText(EMAIL).then(done, done); } catch (e) { done(); } }; }
   pg.style.animation = 'none'; pg.offsetHeight; pg.style.animation = '';
   if (here === 'home') {
     $('follow').onclick = () => $('focus').scrollIntoView({behavior:'smooth'});
