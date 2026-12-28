@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miyauna Copeland</title>
-
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
-<link rel="shortcut icon" href="favicon-32.png?v=3">
-<link rel="apple-touch-icon" href="favicon-32.png?v=3">
-
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Crect%20x='10'%20y='10'%20width='100'%20height='100'%20rx='22'%20fill='%232a1030'%20stroke='%23ED93B1'%20stroke-width='3'/%3E%3Ctext%20x='60'%20y='54'%20text-anchor='middle'%20font-family='Georgia,Times%20New%20Roman,serif'%20font-size='38'%20fill='%23ffffff'%3EM%3C/text%3E%3Cpath%20d='M26%2064%20C34%2056%2038%2072%2046%2064%20C52%2058%2054%2070%2060%2064%20C64%2060%2066%2068%2070%2064%20L94%2064'%20fill='none'%20stroke='%23ED93B1'%20stroke-width='3'%20stroke-linecap='round'/%3E%3Ctext%20x='60'%20y='100'%20text-anchor='middle'%20font-family='Georgia,Times%20New%20Roman,serif'%20font-size='38'%20fill='%23ffffff'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="favicon-192.png">
 <meta name="description" content="Research portfolio of Miyauna Copeland, physics undergraduate studying black-hole ringdown with gravitational-wave data.">
 <meta property="og:type" content="website">
+<meta property="og:title" content="Miyauna Copeland | Research Portfolio">
 <meta property="og:description" content="Listening to the ring of spacetime: black-hole ringdown research.">
 <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <style>
@@ -50,9 +50,9 @@ nav a[aria-current]{color:var(--yellow);border-bottom-color:var(--yellow)}
 button{font:inherit;cursor:pointer;background:none;color:var(--ink);border:1px solid var(--dim);border-radius:2rem;padding:.6rem 1.3rem;transition:transform .2s,filter .2s}
 button:hover{transform:translateY(-2px)}
 .lang{padding:.1rem .7rem;margin-left:.9rem;margin-right:-.6rem}
-@media (min-width:1001px){{flex-wrap:nowrap}nav{flex-wrap:nowrap;white-space:nowrap}}
-@media (max-width:1000px){{position:sticky;padding-right:4.2rem}.lang{position:absolute;top:.75rem;right:.9rem;margin:0}nav{width:100%;flex-wrap:wrap;gap:.3rem .8rem;font-size:.9rem}}
-@media (max-width:520px){.name{font-size:1.75rem;white-space:nowrap}.mark{width:1.8rem;height:1.8rem}{padding-right:3.6rem}}
+@media (min-width:1001px){header{flex-wrap:nowrap}nav{flex-wrap:nowrap;white-space:nowrap}}
+@media (max-width:1000px){header{position:sticky;padding-right:4.2rem}.lang{position:absolute;top:.75rem;right:.9rem;margin:0}nav{width:100%;flex-wrap:wrap;gap:.3rem .8rem;font-size:.9rem}}
+@media (max-width:520px){.name{font-size:1.75rem;white-space:nowrap}.mark{width:1.8rem;height:1.8rem}header{padding-right:3.6rem}}
 .mergebtn{padding:.25rem .9rem;font-size:.9rem;border-color:var(--yellow);color:var(--yellow)}
 .mergerow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem .9rem}
 .yellow{background:var(--yellow);border-color:var(--yellow);color:#1a1630;font-weight:700}
@@ -127,6 +127,11 @@ ul.meta li:before{content:'— ';color:var(--teal)}
 .rpic img{display:block;width:100%;height:auto;border-radius:.4rem}
 .rpic figcaption{color:var(--dim);font-size:.82rem;padding:.5rem .3rem .1rem;text-align:center}
 @media (max-width:760px){.split,.split.flip{grid-template-columns:1fr}.split.flip .rpic{order:0}}
+/* media: press list */
+.press{list-style:none;margin:.4rem 0 1.6rem;padding:0;display:grid;gap:.7rem}
+.press li{color:var(--dim);line-height:1.5}
+.press a{color:var(--teal);font-weight:600}
+.press a:hover{text-decoration:underline}
 /* media montage (floating cards + viewer) */
 .montage{display:flex;gap:1.4rem;align-items:flex-start;padding:.8rem 0 1rem}
 .mcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:1.6rem}
@@ -184,7 +189,7 @@ footer a{margin:0 .4rem}
 <canvas id="sky" role="img" aria-label="Two black holes bending a spacetime grid, with a gravitational-wave signal below"></canvas>
 <div class="wrap">
   <header>
-<a class="name" href="#home">miyauna copeland</a>
+    <a class="name" href="#home">miyauna copeland</a>
     <nav id="nav" aria-label="Main"></nav>
   </header>
   <main id="page"></main>
@@ -355,7 +360,7 @@ en: {
 
   mediaEyebrow: 'Media', mediaTitle: 'Beyond the lab.',
   mediaIntro: 'What I get up to outside of physics: time outdoors, good food, and appreciating other cultures.',
-  mediaEmpty: 'Photos coming soon.', view: 'View',
+  mediaEmpty: 'Photos coming soon.', view: 'View', artH: 'Press & Articles', picH: 'Pictures',
 
   aboutEyebrow: 'About', aboutTitle: 'I’m a physics student who studies how black holes ring.',
   aboutH: 'About me',
@@ -521,7 +526,7 @@ fr: {
 
   mediaEyebrow: 'Médias', mediaTitle: 'En dehors du labo.',
   mediaIntro: 'Ce que je fais en dehors de la physique : du temps dehors, de la bonne cuisine et l’appréciation d’autres cultures.',
-  mediaEmpty: 'Photos à venir.', view: 'Voir',
+  mediaEmpty: 'Photos à venir.', view: 'Voir', artH: 'Presse et articles', picH: 'Photos',
 
   aboutEyebrow: 'À propos', aboutTitle: 'Je suis étudiante en physique et j’étudie la façon dont les trous noirs résonnent.',
   aboutH: 'À propos de moi',
@@ -557,6 +562,12 @@ fr: {
 // Upload the photos into the folder named in PHOTO_DIR (inside v3). File names must match exactly (capital letters count).
 // Leave a caption as '' for no caption. A photo that isn't uploaded simply doesn't show.
 const PHOTO_DIR = 'photos/';   // folder inside v3 that holds the pictures (use '' for the main folder)
+
+// ---- YOUR PRESS & ARTICLES: [outlet, title, date, link] ----
+// Add one line per article, newest first. Leave the list empty and the section stays hidden.
+const ARTICLES = [
+  ['The Cosmic Current, South Texas Astronomical Society (by Mykel Del Angel)', 'A different equation', 'Dec 25, 2026', 'https://starsocietyrgv.org/the-cosmic-current-archive/a-different-equation'],
+];
 const PHOTOS = [
   ['Celebrating Bangladeshi culture.jpeg', 'Celebrating Bangladeshi culture', 'Célébrer la culture bangladaise', 'Taking part in a celebration of Bangladeshi culture. I love learning about other cultures through the people, the food, the clothing and the traditions that make each one what it is, and this was a day to be there for all of it.', 'Participer à une célébration de la culture bangladaise. J’aime découvrir d’autres cultures à travers les gens, la cuisine, les vêtements et les traditions qui les définissent, et c’était une journée pour en profiter pleinement.'],
   ['hiking.jpg', 'Hiking at Barton Creek Greenbelt, Austin, Texas', 'Randonnée au Barton Creek Greenbelt, Austin, Texas', 'A day on the trails of the Barton Creek Greenbelt, a long stretch of creek, limestone bluffs and shaded trail that runs through Austin. Time outdoors is how I reset between coursework, research and everything else.', 'Une journée sur les sentiers du Barton Creek Greenbelt, une longue bande de ruisseau, de falaises calcaires et de sentiers ombragés qui traverse Austin. Le temps passé dehors me permet de me ressourcer entre les cours, la recherche et tout le reste.'],
@@ -697,6 +708,7 @@ function draw() {
       + `<h2>${t.confUpH}</h2><article class="card stack"><span class="eyebrow">${t.confTalk.when} · ${t.confTalk.status}</span><h3>${t.confTalk.title}</h3><p class="org">${t.confTalk.num} · ${t.confTalk.presenter}</p><dl class="meta">${t.confTalk.meta.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><h3>${t.confTalk.abstractH}</h3><p>${t.confTalk.abstract}</p><h3 style="margin-top:1rem">${t.confTalk.authorsH}</h3><p>${t.confTalk.authors}</p><details><summary>${t.confTalk.affilH}</summary><p class="small">${t.confTalk.affil}</p></details><details><summary>${t.confTalk.fundH}</summary><p class="small">${t.confTalk.fund}</p></details><p class="small">${t.confTalk.note}</p><div class="floaters sm">${t.confTalk.tags.map(x => `<span>${x}</span>`).join('')}</div>${lk(lang === 'en' ? 'APS Global Physics Summit 2027: official website →' : 'APS Global Physics Summit 2027 : site officiel →', 'https://www.aps.org/events/2027/summit')}<p class="small">${t.confTalk.updated}</p></article>`,
 
     media: head(t.mediaEyebrow, t.mediaTitle, t.mediaIntro)
+      + (ARTICLES.length ? `<h2>${t.artH}</h2><ul class="press">${ARTICLES.map(([o, ti, d, u]) => `<li><a href="${u}" target="_blank" rel="noopener">“${ti}”</a> — ${o} · ${d}</li>`).join('')}</ul><h2>${t.picH}</h2>` : '')
       + `<div class="montage">${PHOTOS.map(([f, cEn, cFr, dEn, dFr], idx) => { const c = lang === 'en' ? cEn : cFr, d = lang === 'en' ? dEn : dFr; return `<figure data-i="${idx}" data-cap="${c.replace(/"/g,'&quot;')}" data-desc="${d.replace(/"/g,'&quot;')}"><img src="${encodeURI(PHOTO_DIR + f)}" alt="${c || 'Photo'}" decoding="async" onerror="mediaErr(this)"><button class="view" type="button">${t.view}</button></figure>`; }).join('')}</div><p class="lede" id="mediaEmpty" hidden>${t.mediaEmpty}</p>`,
 
     about: head(t.aboutEyebrow, t.aboutTitle, '')
